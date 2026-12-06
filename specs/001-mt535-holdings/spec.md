@@ -98,7 +98,7 @@ legacy quirks below, is a requirement unless marked otherwise.
   listed). Otherwise the newest date is shown. No dates and no valid `stmt` → message
   `No statement on file for this date.`
 - **FR-053** No winning statement for the date → `No statement on file for this date.`; winner with no
-  lines → `No holdings on statement.` In both cases no grid and no total.
+  lines → `No holdings on statement.` In both cases no grid; the `Total Mkt Val (GBP):` label is still shown with an empty value.
 - **FR-054** Grid, one row per line in message order: ISIN · Instrument · Qty (`#,##0.####`) ·
   Px (`#,##0.0000`) · Ccy · Mkt Val (`#,##0.00`) · Mkt Val (GBP) (`#,##0.00`). Display rounding is half
   away from zero.

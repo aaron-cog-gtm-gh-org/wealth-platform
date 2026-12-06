@@ -9,7 +9,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
 | Unit tests (`src/model/mt535.test.ts`) | parser, selection, decimals, names | 15 pass |
 | Golden parity (`src/model/holdings.parity.test.ts`) | 10 fixture accounts, 282 legacy pages | identical |
 | Full-archive replay (`scripts/legacy-parity/check-archive.ts`) | 3,073 files, 120 accounts, 3,425 pages, 33,551 rows | 0 mismatches, 0 parse errors |
-| Side by side in Chrome (`scripts/legacy-parity/compare-rendered.mjs`) | legacy :8080 vs modern, 287 pages + select/back/switch flows | 0 differences (1 legacy defect, below) |
+| Side by side in Chrome (`scripts/legacy-parity/compare-rendered.mjs`) | legacy :8080 vs modern, 287 pages + select/back/switch flows | 0 differences (1 legacy defect, below); manual walk-through found 1 layout difference, fixed |
 | `typecheck`, `lint`, `build`, `test:unit` | repo | pass |
 | `visual-diff` | all screens vs. base branch | only the portfolio holdings card changes |
 
@@ -26,7 +26,11 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
    unrealized and day change. MT535 has none of these, so the card now shows the legacy columns, and three
    `visual-diff` flows that clicked chips/holding names (`Bonds 6`, `Alternatives 2`,
    `Royal Bank of Canada`) now only drive the period buttons and allocation hover.
-4. **Harness tooling, not product.** With both apps open in one Chrome, the Vite dev server's HMR
+4. **Empty total label (fixed).** The UI walk-through found that legacy keeps the
+   `Total Mkt Val (GBP):` label, with an empty value, on "No holdings" / "No statement" pages. Modern hid
+   it. Modern now always shows the total row (FR-053). The text-based harness could not catch this
+   because both values were `''`.
+5. **Harness tooling, not product.** With both apps open in one Chrome, the Vite dev server's HMR
    websocket dropped after ~150 reloads and the page stayed blank. The rendered harness therefore runs
    against the production bundle (`vite preview`), which is also what ships.
 

@@ -89,10 +89,10 @@ export function PortfolioDetail({ m }: { m: Model }) {
                 <span data-col="mvGbp" style={{ textAlign: "right", fontWeight: "600" }}>{h.mvGbp}</span>
               </div>
             ))}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 120px", gap: "10px", padding: "6px 12px", borderTop: "1px solid #e1e5eb", background: "#f8f9fb" }}>
-              <span style={{ textAlign: "right", color: "rgba(25,25,25,.56)" }} title={custody.source}>Total Mkt Val (GBP)</span><span data-testid="custody-total" style={{ textAlign: "right", fontWeight: "600" }}>{custody.total}</span>
-            </div>
           </div></div>}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 120px", gap: "10px", padding: "6px 12px", borderTop: "1px solid #e1e5eb", background: "#f8f9fb" }}>
+              <span style={{ textAlign: "right", color: "rgba(25,25,25,.56)" }} title={custody.source}>Total Mkt Val (GBP)</span><span data-testid="custody-total" style={{ textAlign: "right", fontWeight: "600" }}>{custody.total}</span>
+          </div>
         </div>
       </div>
     </>
