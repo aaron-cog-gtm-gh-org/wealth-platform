@@ -2,7 +2,7 @@
 
 export type AssetClass = 'Cash' | 'Equities' | 'Bonds' | 'Funds' | 'Alternatives';
 export type AccountKey = 'NR' | 'RR' | 'CO';
-export type Currency = 'CAD' | 'USD';
+export type Currency = 'CAD' | 'USD' | 'GBP' | 'EUR';
 
 export interface ClientDto {
   id: string; legalName: string; displayName: string; dateOfBirth: string; taxResidency: string; occupation: string;

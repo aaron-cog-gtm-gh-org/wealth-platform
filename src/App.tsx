@@ -1,7 +1,6 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { loadWealthData } from './api/client';
-import { deriveData } from './data';
+import { legacyData } from './data';
 import type { Data } from './data';
 import { buildModel } from './model';
 import { Client360 } from './screens/Client360';
@@ -41,19 +40,11 @@ export function App() {
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
   const [ui, setUi] = useState(INITIAL_UI_STATE);
-  const [data, setData] = useState<Data | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [data, setData] = useState<Data>(legacyData);
 
   const load = useCallback(() => {
-    setLoadFailed(false);
-    setData(null);
-    loadWealthData().then(
-      raw => setData(deriveData(raw)),
-      err => { console.error(err); setLoadFailed(true); },
-    );
+    setData(legacyData);
   }, []);
-
-  useEffect(load, [load]);
 
   useEffect(() => {
     const onPop = () => setLoc(readLocation());
@@ -70,8 +61,7 @@ function LegacyApp() {
     setLoc(l => ({ ...l, screen }));
   }, []);
 
-  const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
-  const dataState = loc.dataState && loc.dataState !== 'Populated' ? loc.dataState : fetched;
+  const dataState: DataState = loc.dataState ?? 'Populated';
   const m = buildModel(loc.screen, dataState, ui, setState, go, data, load);
   const { nav, crumb, title, subtitle, ctx, isClientView, showCtx, userInitials, userName, userRole, show, isLoading, isEmpty, isError, loadingMsg, skeleton, emptyTitle, emptyBody, emptyCta, errTitle, errBody, errAction, errRef } = m;
 
