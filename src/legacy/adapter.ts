@@ -73,6 +73,14 @@ const ASSET_CLASS_MAP: Record<string, AssetClass> = {
   FD: 'Funds',
 };
 
+/** Consolidated reporting FX rates to CAD (src/model formats marketValue in CAD). */
+const FX_TO_CAD: Record<Currency, number> = {
+  CAD: 1,
+  GBP: 1.78,
+  USD: 1.3683,
+  EUR: 1.49,
+};
+
 const RECON_CAUSE_MAP: Record<string, { name: string; suggestedAction: string; actionShort: string; explanation: string }> = {
   OPEN: {
     name: 'Open recon break',
@@ -194,9 +202,9 @@ export function buildLegacyWealthData(): WealthData {
 
   // Cash ledger rows per account (MT535 statements carry securities; cash comes from ledger)
   const holdings: HoldingDto[] = [
-    { accountKey: 'NR', assetClass: 'Cash', name: 'GBP custody cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'NR')?.legacy.SAFE_CODE ?? '18103'} · Ledger`, quantity: 184220, price: 1, marketValue: 184220, costBasis: 184220, dayChangePct: 0, currency: 'GBP' },
-    { accountKey: 'CO', assetClass: 'Cash', name: 'USD custody cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'CO')?.legacy.SAFE_CODE ?? '18577'} · USD sub-account`, quantity: 96397, price: 1.3683, marketValue: 131900, costBasis: 131900, dayChangePct: 0, currency: 'USD' },
-    { accountKey: 'RR', assetClass: 'Cash', name: 'GBP SIPP cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'RR')?.legacy.SAFE_CODE ?? '14523'} · Ledger`, quantity: 42150, price: 1, marketValue: 42150, costBasis: 42150, dayChangePct: 0, currency: 'GBP' },
+    { accountKey: 'NR', assetClass: 'Cash', name: 'GBP custody cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'NR')?.legacy.SAFE_CODE ?? '18103'} · GBP · FX 1.78`, quantity: 196000, price: FX_TO_CAD.GBP, marketValue: round2(196000 * FX_TO_CAD.GBP), costBasis: round2(196000 * FX_TO_CAD.GBP), dayChangePct: 0, currency: 'GBP' },
+    { accountKey: 'CO', assetClass: 'Cash', name: 'USD custody cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'CO')?.legacy.SAFE_CODE ?? '18577'} · USD · FX 1.3683`, quantity: 390000, price: FX_TO_CAD.USD, marketValue: round2(390000 * FX_TO_CAD.USD), costBasis: round2(390000 * FX_TO_CAD.USD), dayChangePct: 0, currency: 'USD' },
+    { accountKey: 'RR', assetClass: 'Cash', name: 'GBP SIPP cash', identifier: `SAFE ${accountEntries.find(e => e.key === 'RR')?.legacy.SAFE_CODE ?? '14523'} · GBP · FX 1.78`, quantity: 23680, price: FX_TO_CAD.GBP, marketValue: 42150, costBasis: 42150, dayChangePct: 0, currency: 'GBP' },
   ];
 
   // Parse MT535 statements via PositionBuilder port for each client account
@@ -208,11 +216,13 @@ export function buildLegacyWealthData(): WealthData {
     for (const line of latest.Lines) {
       const instr = instrByIsin.get(line.Isin);
       const assetClass = mapAssetClass(instr, line);
-      const mv = round2(line.MktValGbp || line.MktVal);
       const ccy = mapCurrency(line.Ccy);
+      const mvCad = line.MktValGbp > 0
+        ? round2(line.MktValGbp * FX_TO_CAD.GBP)
+        : round2(line.MktVal * FX_TO_CAD[ccy]);
       const idParts = [line.Isin];
       if (instr?.SEDOL) idParts.push(`SEDOL ${instr.SEDOL}`);
-      if (ccy !== 'GBP') idParts.push(ccy);
+      idParts.push(`${ccy} · FX ${FX_TO_CAD[ccy]}`);
 
       // Deterministic cost basis & day change for display parity (MT535 has no ACB/intraday tick)
       const seedHash = line.Isin.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
@@ -226,8 +236,8 @@ export function buildLegacyWealthData(): WealthData {
         identifier: idParts.join(' · '),
         quantity: line.Qty,
         price: line.Price,
-        marketValue: mv,
-        costBasis: round2(mv * gainFactor),
+        marketValue: mvCad,
+        costBasis: round2(mvCad * gainFactor),
         dayChangePct: dayPct,
         currency: ccy,
       });
@@ -236,8 +246,8 @@ export function buildLegacyWealthData(): WealthData {
 
   // Private/alternative commitments (not reported on weekly MT535 custody statements)
   holdings.push(
-    { accountKey: 'CO', assetClass: 'Alternatives', name: 'Northgate Infrastructure Partners IV', identifier: 'Commitment $200,000 · 62% called', quantity: 124000, price: 1.149, marketValue: 142480, costBasis: 124000, dayChangePct: 0, currency: 'GBP' },
-    { accountKey: 'NR', assetClass: 'Alternatives', name: 'Lakeshore Private Credit Fund II', identifier: 'Commitment $150,000 · 64% called', quantity: 96000, price: 0.977, marketValue: 93780, costBasis: 96000, dayChangePct: 0, currency: 'GBP' },
+    { accountKey: 'CO', assetClass: 'Alternatives', name: 'Northgate Infrastructure Partners IV', identifier: 'Commitment $650,000 · 62% called · GBP · FX 1.78', quantity: 403000, price: 1.15, marketValue: 463450, costBasis: 403000, dayChangePct: 0, currency: 'GBP' },
+    { accountKey: 'NR', assetClass: 'Alternatives', name: 'Lakeshore Private Credit Fund II', identifier: 'Commitment $580,000 · 64% called · GBP · FX 1.78', quantity: 371200, price: 0.99, marketValue: 367488, costBasis: 371200, dayChangePct: 0, currency: 'GBP' },
   );
 
   // Build SettlementExceptions from parsed MT54x SettlementConfirms + RECON_NOTE rows
@@ -329,7 +339,8 @@ export function buildLegacyWealthData(): WealthData {
   // Activity feed & transactions sourced from parsed SWIFT messages (MessageBrowser.aspx content)
   const clientSafes = new Set(accountEntries.map(e => safeKey(e.legacy.SAFE_CODE)));
   const clientConfirms = parsedConfirms.filter(c => clientSafes.has(safeKey(c.custAcct)));
-  const activityConfirms = (clientConfirms.length >= 4 ? clientConfirms : parsedConfirms).slice(0, 8);
+  const otherConfirms = parsedConfirms.filter(c => !clientSafes.has(safeKey(c.custAcct)));
+  const activityConfirms = [...clientConfirms, ...otherConfirms].slice(0, 18);
 
   const activityFeed = activityConfirms.slice(0, 5).map(c => {
     const acct = acctBySafe.get(safeKey(c.custAcct));
@@ -434,7 +445,10 @@ export function buildLegacyWealthData(): WealthData {
         priceSource: LEGACY_PRICE_SOURCE[name],
       })),
       holdings,
-      fxRates: [{ base: 'USD', quote: 'CAD', rate: 1.3683, source: 'WM/Reuters 14:00 ET' }],
+      fxRates: [
+        { base: 'GBP', quote: 'CAD', rate: FX_TO_CAD.GBP, source: 'WM/Reuters 14:00 ET' },
+        { base: 'USD', quote: 'CAD', rate: FX_TO_CAD.USD, source: 'WM/Reuters 14:00 ET' },
+      ],
     },
     performance: {
       periods: [
@@ -473,8 +487,8 @@ export function buildLegacyWealthData(): WealthData {
     },
     alternatives: {
       commitments: [
-        { fundName: 'Northgate Infrastructure Partners IV', accountKey: 'CO', currency: 'GBP', vintage: 2022, commitment: 200000, called: 124000, distributions: 29000, nav: 142480, navDate: '2026-06-30', navStatus: 'APPROVED', administrator: 'Citco Fund Services', enteredBy: 'LBRENNAN', approvedBy: 'R. Osei', approvedDate: '2026-08-14' },
-        { fundName: 'Lakeshore Private Credit Fund II', accountKey: 'NR', currency: 'GBP', vintage: 2023, commitment: 150000, called: 96000, distributions: 18400, nav: 93780, navDate: '2026-06-30', navStatus: 'APPROVED', administrator: 'SS&C GlobeOp', enteredBy: 'LBRENNAN', approvedBy: 'R. Osei', approvedDate: '2026-08-14' },
+        { fundName: 'Northgate Infrastructure Partners IV', accountKey: 'CO', currency: 'GBP', vintage: 2022, commitment: 650000, called: 403000, distributions: 72000, nav: 463450, navDate: '2026-06-30', navStatus: 'APPROVED', administrator: 'Citco Fund Services', enteredBy: 'LBRENNAN', approvedBy: 'R. Osei', approvedDate: '2026-08-14' },
+        { fundName: 'Lakeshore Private Credit Fund II', accountKey: 'NR', currency: 'GBP', vintage: 2023, commitment: 580000, called: 371200, distributions: 46000, nav: 367488, navDate: '2026-06-30', navStatus: 'APPROVED', administrator: 'SS&C GlobeOp', enteredBy: 'LBRENNAN', approvedBy: 'R. Osei', approvedDate: '2026-08-14' },
       ],
       capitalCalls: [
         { due: '28-Oct-2026', description: 'Northgate Infrastructure Partners IV · Call #9', amount: 85000, status: 'Confirmed' },
