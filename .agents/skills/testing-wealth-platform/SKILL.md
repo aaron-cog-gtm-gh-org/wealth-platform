@@ -22,10 +22,14 @@ description: Test the Wealth Platform connected workflows and legacy mockup view
 - It requires the app and mockup HTTP servers. `CHROME`, `WIDTH`, `HEIGHT`, `APP_URL`, and `MOCK_URL` override defaults.
 - Inspect the numeric diff output: exit 0 alone does not assert equality. Visually inspect representative pairs and every nonzero difference.
 - Record the main browser UI flow separately; headless comparisons do not produce useful desktop video.
+- On Linux pass `CHROME=$(ls -d /opt/.devin/chrome/chrome/linux-*/chrome-linux64/chrome | head -1)`; the default is a Windows path and playwright rejects a bare `google-chrome`.
+- To prove "no regressions on other screens", diff against the base branch, not against zero: `git worktree add ~/pv-run/wp-base origin/main`, symlink `node_modules`, `npx vite --port 5174 --strictPort` there, and run the branch's `visual-diff.mjs` from the worktree with `APP_URL=http://localhost:5174`. Compare per-case pixel counts; ~0.3% is font/caret noise on every screen.
+- When a change removes a mockup element that a `FLOWS` step clicks or hovers, update that step in the same PR; otherwise the case times out.
+- Scripts that reload the app hundreds of times (parity harnesses) should target `vite preview` (:4173); the dev server's HMR socket drops after ~150 reloads and leaves a blank root.
 
 # High-signal legacy interactions
 - Orders: Microsoft Exclude clears the initial RRSP cash failure; route six orders; Include resets approval and restores failure.
-- Portfolio: Bonds chip shows six positions; period changes alter both paths and return figures.
+- Portfolio: period changes alter both paths and return figures. The Holdings card is MT535 custody data (`custody-*` test ids, `?acct=&stmt=`), not the mockup's asset-class chips.
 - Move money: payee changes update the checks panel; EFT/Interac limits differ from available cash. Validate blocked review, then review/edit/confirm a valid amount.
 - Confirmation shows a fixed reference and tracking, not the amount. Activity is seeded demonstration data, not a persisted transaction ledger.
 
