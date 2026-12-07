@@ -3,7 +3,7 @@
 Ordered by dependency; `[P]` tasks can run in parallel with the previous task. All done.
 
 ## Phase 1: Setup
-- [x] T001 Run legacy PV side by side (`.agents/skills/legacy-portfolio-viewer/pv-up.sh`) and the modern app (`npm run dev:full`).
+- [x] T001 Run legacy PV side by side (`plugins/pv-migration/skills/legacy-portfolio-viewer/pv-up.sh`) and the modern app (`npm run dev:full`).
 - [x] T002 `scripts/legacy-parity/import-fixtures.mjs`: copy MT535 files for the 10 edge-case accounts, account rows and instrument master into `fixtures/legacy/`; `.gitattributes` keeps CRLF. (plan D2)
 - [x] T003 [P] `scripts/legacy-parity/capture-holdings.mjs`: capture legacy `Holdings.aspx` pages into `fixtures/legacy/golden/holdings.json`.
 

@@ -101,7 +101,7 @@ Use this for the next child sessions.
    criteria as "same output as `<Page>.aspx` for the same input".
 2. **Fixtures**: extend `scripts/legacy-parity/import-fixtures.mjs` to copy real archive files and seed rows
    for a handful of accounts chosen for their edge cases (never generated data). Keep CRLF.
-3. **Golden capture**: with PV up (`.agents/skills/legacy-portfolio-viewer/pv-up.sh`), scrape every page ×
+3. **Golden capture**: with PV up (`plugins/pv-migration/skills/legacy-portfolio-viewer/pv-up.sh`), scrape every page ×
    parameter combination of the legacy page into `fixtures/legacy/golden/<page>.json`
    (`capture-holdings.mjs` is the pattern: login, then `parse<Page>(html)` by control ID).
 4. **Port**: pure TypeScript in `src/model/<domain>.ts` with legacy names, exact decimals and the legacy

@@ -7,7 +7,7 @@ Spec: [spec.md](spec.md) · Tasks: [tasks.md](tasks.md) · Retro: [retro.md](ret
 - Modern app: React 18 + TypeScript + Vite; legacy screens (`?screen=…`) render view models built in
   `src/model/*` from `Data` (`src/data.ts`, loaded from the Express API). Unit tests: `node --test` via `tsx`.
 - Legacy: .NET 4 WebForms under Mono/xsp, SQL Server for reference data, MT535 text files on disk.
-  Run with `.agents/skills/legacy-portfolio-viewer/pv-up.sh` (http://localhost:8080, `PVADMIN`).
+  Run with `plugins/pv-migration/skills/legacy-portfolio-viewer/pv-up.sh` (http://localhost:8080, `PVADMIN`).
 
 ## Decisions
 

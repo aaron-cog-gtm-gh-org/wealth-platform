@@ -11,8 +11,11 @@ deployed site and the archive copy live in a work dir (default `~/pv-run`).
 
 ## Bring up
 
+`<base dir>` is this skill's base directory; in a wealth-platform checkout it is
+`plugins/pv-migration/skills/legacy-portfolio-viewer`.
+
 ```bash
-.agents/skills/legacy-portfolio-viewer/pv-up.sh ~/repos/legacy-wealth-platform   # [work-dir], PV_PORT=8080
+<base dir>/pv-up.sh ~/repos/legacy-wealth-platform   # [work-dir], PV_PORT=8080
 ```
 
 Done when the script prints `Portfolio Viewer up: …` and `http://localhost:8080/Login.aspx` logs in as **PVADMIN / portfolio1**
@@ -34,7 +37,7 @@ What `pv-up.sh` does, in order:
    `<work>/xsp.pid`, log in `<work>/xsp.log`. Debian's `mono-xsp4` package crashes at startup in Mono.Security
    (`PrivateKeySelectionCallback`), which is why xsp is built from source.
 
-Stop: `.agents/skills/legacy-portfolio-viewer/pv-down.sh` (leaves `pvsql` running; `docker rm -f pvsql` to drop it).
+Stop: `<base dir>/pv-down.sh` (leaves `pvsql` running; `docker rm -f pvsql` to drop it).
 
 ## Gotchas
 
@@ -43,18 +46,6 @@ Stop: `.agents/skills/legacy-portfolio-viewer/pv-down.sh` (leaves `pvsql` runnin
 - `/Login.aspx` returning 500 with `Cannot open database` means step 2 failed — rerun without `PV_KEEP_DB`.
 - PV caches the archive index at application start; after changing files under `<work>/archive` restart with `pv-down.sh` + `pv-up.sh` (`PV_KEEP_DB=1`) or use Admin → Reload.
 - Settlements' query string takes `dd/MM/yyyy` (`from=01/04/2026`); Holdings/Position Check take `stmt=yyyyMMdd`.
+- Holdings.aspx always renders the `Total Mkt Val (GBP):` label, empty on "No holdings"/"No statement" pages.
 
-- Holdings.aspx after browser Back: Chrome restores the date dropdown's last value over the older grid. This is a
-  legacy defect; parity checks compare the grid and assert the modern select matches the URL.
-- Holdings.aspx always renders the `Total Mkt Val (GBP):` label, empty on "No holdings"/"No statement" pages; a
-  text-only scraper sees `''` either way, so check layout differences like this by eye.
-
-## Parity capture
-
-With PV up, `scripts/legacy-parity/` holds the harness (each file's header has its usage):
-
-- `capture-holdings.mjs`: fetch-based scrape of Holdings.aspx → `fixtures/legacy/golden/holdings.json` (~2 s);
-  `--all-accounts <legacy checkout> --out ~/pv-run/golden-all.json` captures all 120 accounts for the full replay.
-- `check-archive.ts`: replays a golden file against the whole legacy archive (`~/pv-run/archive/mt535`).
-- `compare-rendered.mjs`: legacy and modern side by side in Chrome. Point `APP_URL` at `vite preview`
-  (`npx vite preview --port 4173 --strictPort` after `npm run build`), not the dev server.
+Parity captures and side-by-side checks against this instance: `parity-validation`.

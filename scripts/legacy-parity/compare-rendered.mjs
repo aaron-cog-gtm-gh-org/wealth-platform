@@ -2,7 +2,7 @@
 // screen in Chrome for every fixture account and statement date (plus default, a date with no
 // statement and a malformed date), then replays the user flows (statement dropdown, account switch,
 // browser back) in both apps. Exits 1 on any difference.
-// Needs: legacy PV on :8080 (.agents/skills/legacy-portfolio-viewer/pv-up.sh) and `npm run dev:full`.
+// Needs: legacy PV on :8080 (plugins/pv-migration/skills/legacy-portfolio-viewer/pv-up.sh) and `npm run dev:full`.
 // usage: node scripts/legacy-parity/compare-rendered.mjs   (env: PV_URL, APP_URL, CHROME)
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';

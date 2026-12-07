@@ -1,6 +1,6 @@
 // Captures what the running legacy Holdings.aspx renders for every fixture account and statement
 // date (plus the default, a date with no statement and a malformed date) into
-// fixtures/legacy/golden/holdings.json. Needs PV up (.agents/skills/legacy-portfolio-viewer).
+// fixtures/legacy/golden/holdings.json. Needs PV up (plugins/pv-migration/skills/legacy-portfolio-viewer).
 // usage: node scripts/legacy-parity/capture-holdings.mjs [--all-accounts <legacy checkout>] [--out file]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
