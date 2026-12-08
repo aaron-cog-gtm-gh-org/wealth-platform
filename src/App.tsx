@@ -12,8 +12,10 @@ import { SettlementExceptions } from './screens/SettlementExceptions';
 import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
+import { MessageBrowser } from './screens/MessageBrowser';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
+import { readMessageParams, stripMessageParams } from './model/messages';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -41,7 +43,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readMessageParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -57,7 +59,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams() })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readMessageParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -65,10 +67,11 @@ function LegacyApp() {
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
 
   const go = useCallback((screen: Screen) => {
-    const q = new URLSearchParams(window.location.search);
+    const q = stripMessageParams(new URLSearchParams(window.location.search));
     q.set('screen', screen);
     window.history.pushState(null, '', '?' + q.toString());
     setLoc(l => ({ ...l, screen }));
+    setUi(s => ({ ...s, ...readMessageParams() }));
   }, []);
 
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
@@ -190,6 +193,8 @@ function LegacyApp() {
             {show.activity && <ActivityStatus m={m} />}
 
             {show.money && <MoveMoney m={m} />}
+
+            {show.messages && <MessageBrowser m={m} />}
           </div>
         </main>
       </div>
