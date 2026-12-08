@@ -4,6 +4,8 @@ import type { ChangeEvent } from 'react';
 import { AMBER as amber, GREEN as green, MUTE as mute, RED as red, dayMonth, dayMonthYear, fmt, money, pct as pc, pill, signedMoney as sgn, signedPts, yearsBetween } from '../format';
 import type { PillKind } from '../format';
 import type { Period, Rail, Screen, SetUiState, UiState } from '../types';
+import { CUSTODY_ACCOUNTS, INSTRUMENT_NAMES, custodyIndex, pushCustodyParams } from './custody';
+import { buildHoldingsPage } from './holdings';
 import { AS_OF, totalSource } from './shell';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
@@ -25,16 +27,18 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     const docs = HH.documents.map(x => ({ n: x.title, d: dayMonthYear(x.date) }));
 
     // Portfolio
-    const cls = st.cls;
-    const hs = D.holdings.filter(h => cls === 'All' || h.cls === cls);
-    const holdCount = hs.length;
-    const clsChips = ['All', ...D.classes].map(c => { const a = c === cls; const n = c === 'All' ? D.holdings.length : D.holdings.filter(h => h.cls === c).length; return { label: `${c} ${n}`, onClick: () => setState({ cls: c }), bg: a ? '#005daa' : '#fff', fg: a ? '#fff' : '#191919', border: a ? '#005daa' : '#d5dbe3' }; });
-    const holdings = hs.map(h => { const u = h.mv - h.cost; const isB = h.cls === 'Bonds', isA = h.cls === 'Alternatives', isC = h.cls === 'Cash'; return {
-      n: h.n, id: h.id, cls: h.cls, color: D.COLORS[h.cls], acct: h.acct,
-      qtyFmt: isC ? '—' : isB ? fmt(h.qty) + ' face' : isA ? 'paid-in' : fmt(h.qty, h.qty % 1 ? 3 : 0),
-      pxFmt: isC ? (h.ccy === 'USD' ? 'FX ' + data.FX : '—') : isB ? h.px.toFixed(2) : isA ? 'NAV ' + h.px.toFixed(3) + 'x' : (h.ccy === 'USD' ? 'US$' : '$') + h.px.toFixed(2),
-      mvFmt: money(h.mv), wFmt: (h.mv / D.total * 100).toFixed(2) + '%', uFmt: isC ? '—' : sgn(u), uColor: u > 0 ? green : u < 0 ? red : mute, dFmt: h.day ? pc(h.day) : '—', dColor: h.day > 0 ? green : h.day < 0 ? red : mute,
-      src: `${isC ? '' : fmt(h.qty, h.qty % 1 ? 3 : 0) + ' × ' + h.px + (h.ccy === 'USD' && !isC ? ' USD × FX ' + data.FX : '') + ' · '}${D.SRC[h.cls]} · cost basis ${money(h.cost)} (ACB)` }; });
+    const custodyAcct = CUSTODY_ACCOUNTS.find(a => a.acctId === st.custodyAcct) ?? CUSTODY_ACCOUNTS[0];
+    const custodyPage = buildHoldingsPage(custodyIndex(), INSTRUMENT_NAMES, custodyAcct, st.custodyStmt);
+    const selectCustody = (acctId: number, stmt: string | null) => { pushCustodyParams(acctId, stmt); setState({ custodyAcct: acctId, custodyStmt: stmt }); };
+    const custody = {
+      ...custodyPage,
+      acctId: custodyAcct.acctId,
+      accounts: CUSTODY_ACCOUNTS.map(a => ({ value: String(a.acctId), label: `${a.acctNo} · ${a.clientName}` })),
+      stmtValue: (custodyPage.dates.find(d => d.selected) ?? custodyPage.dates[0])?.value ?? '',
+      source: custodyPage.statement ? `MT535 ${custodyPage.statement.fn ?? ''} · ${custodyPage.statement.fileName}` : 'MT535 custody archive',
+      onAcct: (e: ChangeEvent<HTMLSelectElement>) => selectCustody(Number(e.target.value), null),
+      onStmt: (e: ChangeEvent<HTMLSelectElement>) => selectCustody(custodyAcct.acctId, e.target.value),
+    };
     const dayAmt = D.holdings.reduce((s, h) => s + h.mv * h.day / 100, 0);
     const dayChg = pc(dayAmt / D.total * 100) + ' (' + sgn(dayAmt) + ')'; const ytd = R.performance.periods.find(p => p.code === 'YTD')!; const ytdChg = pc(ytd.portfolioReturnPct); const ytdRel = ytd.portfolioReturnPct - ytd.benchmarkReturnPct;
     const altCommitted = R.alternatives.commitments.reduce((s, c) => s + c.commitment, 0), altCalled = R.alternatives.commitments.reduce((s, c) => s + c.called, 0);
@@ -144,9 +148,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     tasks,
     comms,
     docs,
-    holdCount,
-    clsChips,
-    holdings,
+    custody,
     dayChg,
     ytdChg,
     kpis,

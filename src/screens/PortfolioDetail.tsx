@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import type { Model } from '../model';
 
 export function PortfolioDetail({ m }: { m: Model }) {
-  const { alloc, benchPath, clsChips, fees, holdCount, holdings, kpis, perfB, perfP, perfPath, perfStart, periods } = m;
+  const { alloc, benchPath, custody, fees, kpis, perfB, perfP, perfPath, perfStart, periods } = m;
   return (
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -57,33 +57,42 @@ export function PortfolioDetail({ m }: { m: Model }) {
             </div>
           </div>
         </div>
-        <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
+        <div data-testid="custody-holdings" style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
           <div style={{ padding: "8px 12px", borderBottom: "1px solid #eef0f3", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-            <span style={{ fontWeight: "600" }}>Holdings <span style={{ fontWeight: "400", color: "rgba(25,25,25,.56)" }}>· {holdCount} positions across 3 accounts</span></span>
-            <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
-              {clsChips.map((c, c_i) => (<Fragment key={c_i}>
-                <div onClick={c.onClick} style={{ padding: "3px 9px", borderRadius: "12px", cursor: "pointer", border: `1px solid ${c.border}`, background: c.bg, color: c.fg, fontWeight: "500" }}>{c.label}</div>
-              </Fragment>))}
+            <span style={{ fontWeight: "600" }}>Holdings <span style={{ fontWeight: "400", color: "rgba(25,25,25,.56)" }}>· Acct No <span data-testid="custody-acct-no">{custody.acctNo}</span> · <span data-testid="custody-client">{custody.client}</span> · Safe code <span data-testid="custody-safe-code">{custody.safeCode}</span></span></span>
+            <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+              <label style={{ display: "flex", gap: "5px", alignItems: "center", color: "rgba(25,25,25,.56)" }}>Account
+                <select aria-label="Account" value={String(custody.acctId)} onChange={custody.onAcct} style={{ font: "inherit", padding: "3px 6px", border: "1px solid #d5dbe3", borderRadius: "4px", color: "#191919" }}>
+                  {custody.accounts.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
+                </select>
+              </label>
+              <label style={{ display: "flex", gap: "5px", alignItems: "center", color: "rgba(25,25,25,.56)" }}>Statement date
+                <select aria-label="Statement date" data-testid="custody-stmt" value={custody.stmtValue} onChange={custody.onStmt} style={{ font: "inherit", padding: "3px 6px", border: "1px solid #d5dbe3", borderRadius: "4px", color: "#191919" }}>
+                  {custody.dates.map(d => <option key={d.value} value={d.value}>{d.label}</option>)}
+                </select>
+              </label>
             </div>
           </div>
-          <div style={{ overflowX: "auto" }}><div style={{ minWidth: "980px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(220px,2.4fr) 92px 64px 96px 86px 104px 60px 100px 64px", gap: "10px", padding: "6px 12px", background: "#f8f9fb", color: "rgba(25,25,25,.56)", fontSize: "11px" }}>
-              <span>Instrument</span><span>Class</span><span>Account</span><span style={{ textAlign: "right" }}>Quantity</span><span style={{ textAlign: "right" }}>Price</span><span style={{ textAlign: "right" }}>Market value</span><span style={{ textAlign: "right" }}>Weight</span><span style={{ textAlign: "right" }}>Unrealized</span><span style={{ textAlign: "right" }}>Day</span>
+          {custody.message && <div data-testid="custody-message" style={{ padding: "8px 12px", color: "#94520a", background: "#fdf0dd" }}>{custody.message}</div>}
+          {custody.rows.length > 0 && <div style={{ overflowX: "auto" }}><div style={{ minWidth: "860px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "112px minmax(220px,2.4fr) 96px 96px 44px 110px 120px", gap: "10px", padding: "6px 12px", background: "#f8f9fb", color: "rgba(25,25,25,.56)", fontSize: "11px" }}>
+              <span>ISIN</span><span>Instrument</span><span style={{ textAlign: "right" }}>Qty</span><span style={{ textAlign: "right" }}>Px</span><span>Ccy</span><span style={{ textAlign: "right" }}>Mkt Val</span><span style={{ textAlign: "right" }}>Mkt Val (GBP)</span>
             </div>
-            {holdings.map((h, h_i) => (<Fragment key={h_i}>
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(220px,2.4fr) 92px 64px 96px 86px 104px 60px 100px 64px", gap: "10px", padding: "5px 12px", borderTop: "1px solid #f3f4f6", alignItems: "center" }} className="hov-row">
-                <div style={{ display: "flex", flexDirection: "column", minWidth: "0" }}><span style={{ fontWeight: "500", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{h.n}</span><span style={{ color: "rgba(25,25,25,.5)", fontSize: "11px" }}>{h.id}</span></div>
-                <span style={{ display: "flex", alignItems: "center", gap: "5px" }}><span style={{ width: "7px", height: "7px", borderRadius: "2px", background: h.color }}></span>{h.cls}</span>
-                <span style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "11px" }}>{h.acct}</span>
-                <span style={{ textAlign: "right" }}>{h.qtyFmt}</span>
-                <span style={{ textAlign: "right" }}>{h.pxFmt}</span>
-                <span title={h.src} style={{ textAlign: "right", fontWeight: "600", justifySelf: "end", borderBottom: "1px dotted #8a94a3" }}>{h.mvFmt}</span>
-                <span style={{ textAlign: "right" }}>{h.wFmt}</span>
-                <span style={{ textAlign: "right", color: h.uColor }}>{h.uFmt}</span>
-                <span style={{ textAlign: "right", color: h.dColor }}>{h.dFmt}</span>
+            {custody.rows.map(h => (
+              <div key={h.isin} data-testid="custody-row" style={{ display: "grid", gridTemplateColumns: "112px minmax(220px,2.4fr) 96px 96px 44px 110px 120px", gap: "10px", padding: "5px 12px", borderTop: "1px solid #f3f4f6", alignItems: "center" }} className="hov-row">
+                <span data-col="isin" style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "11px" }}>{h.isin}</span>
+                <span data-col="instrument" style={{ fontWeight: "500", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title={h.instrument}>{h.instrument}</span>
+                <span data-col="qty" style={{ textAlign: "right" }}>{h.qty}</span>
+                <span data-col="px" style={{ textAlign: "right" }}>{h.px}</span>
+                <span data-col="ccy">{h.ccy}</span>
+                <span data-col="mv" style={{ textAlign: "right" }}>{h.mv}</span>
+                <span data-col="mvGbp" style={{ textAlign: "right", fontWeight: "600" }}>{h.mvGbp}</span>
               </div>
-            </Fragment>))}
-          </div></div>
+            ))}
+          </div></div>}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 120px", gap: "10px", padding: "6px 12px", borderTop: "1px solid #e1e5eb", background: "#f8f9fb" }}>
+              <span style={{ textAlign: "right", color: "rgba(25,25,25,.56)" }} title={custody.source}>Total Mkt Val (GBP)</span><span data-testid="custody-total" style={{ textAlign: "right", fontWeight: "600" }}>{custody.total}</span>
+          </div>
         </div>
       </div>
     </>

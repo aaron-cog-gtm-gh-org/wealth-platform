@@ -1,0 +1,62 @@
+[
+  {
+    "acctId": 2023,
+    "acctNo": "01016-01",
+    "clientName": "Mr S Ashworth",
+    "safeCode": "10548"
+  },
+  {
+    "acctId": 2028,
+    "acctNo": "01018-02",
+    "clientName": "Dr R Zaleski",
+    "safeCode": "13398"
+  },
+  {
+    "acctId": 2038,
+    "acctNo": "01028-01",
+    "clientName": "Miss M Whitlock",
+    "safeCode": "16558"
+  },
+  {
+    "acctId": 2047,
+    "acctNo": "01031-04",
+    "clientName": "Miss H Elphick",
+    "safeCode": "11848"
+  },
+  {
+    "acctId": 2051,
+    "acctNo": "01033-01",
+    "clientName": "Mrs A Lindqvist",
+    "safeCode": "10024"
+  },
+  {
+    "acctId": 2070,
+    "acctNo": "01040-01",
+    "clientName": "Mr N Oyelaran",
+    "safeCode": "17862"
+  },
+  {
+    "acctId": 2091,
+    "acctNo": "01051-01",
+    "clientName": "Mr T Lanyon",
+    "safeCode": "13483"
+  },
+  {
+    "acctId": 2121,
+    "acctNo": "01067-02",
+    "clientName": "Mrs E Haverford",
+    "safeCode": "10925"
+  },
+  {
+    "acctId": 2131,
+    "acctNo": "01073-01",
+    "clientName": "Ms H Fairbairn",
+    "safeCode": "10226"
+  },
+  {
+    "acctId": 2133,
+    "acctNo": "01073-03",
+    "clientName": "Ms H Fairbairn",
+    "safeCode": "15116"
+  }
+]

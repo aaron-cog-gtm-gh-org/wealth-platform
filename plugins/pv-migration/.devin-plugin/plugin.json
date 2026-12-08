@@ -1,0 +1,8 @@
+{
+  "name": "pv-migration",
+  "displayName": "Portfolio Viewer migration",
+  "version": "0.1.0",
+  "description": "Migrate legacy Portfolio Viewer (legacy-wealth-platform) slices into wealth-platform with proven parity: run PV on Linux, port SWIFT MT535/MT54x logic, validate legacy vs modern side by side.",
+  "repository": "https://github.com/aaron-cog-gtm-gh-org/wealth-platform",
+  "keywords": ["migration", "legacy", "parity", "swift", "mt535"]
+}
