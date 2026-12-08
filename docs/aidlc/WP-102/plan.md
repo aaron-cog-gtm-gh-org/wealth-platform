@@ -189,8 +189,8 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 ## Tasks
 - [x] 1. `specs/002-auth/` spec, plan, tasks (FRs above, answers to Q1–Q7).
 - [x] 2. Golden capture `capture-auth.mjs` + `fixtures/legacy/golden/auth.json` (incl. A1 disabled override, last-login check).
-- [ ] 3. `users.ts` (lookup, hash, request validation) test-first.
-- [ ] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
+- [x] 3. `users.ts` (lookup, hash, request validation) test-first.
+- [x] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
 - [ ] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.
 - [ ] 6. UI: sign-in + error screens, gate on `portfolio`, header identity + Log out, nav, banner, error boundary; render tests.
 - [ ] 7. Harnesses: `compare-auth.mjs`; sign-in in `compare-rendered.mjs` and `visual-diff.mjs`; README for later slices.
@@ -206,3 +206,4 @@ are ignored by the previous build.
 ## Plan changes
 | Date | Change | Reason | Re-approved by |
 |---|---|---|---|
+| 2026-12-08 | Golden capture found two more differences, recorded as D-7 (failed sign-in echoes the server-decoded User ID, legacy defect) and D-8 (`Request["err"]` also reads form/cookies, intentional) in `specs/002-auth/spec.md`. | Internal parity detail; no change to scope, interfaces, data handling or risk. | n/a (recorded) |

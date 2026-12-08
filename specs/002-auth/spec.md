@@ -85,3 +85,5 @@ may differ. Legacy quirks are requirements unless marked otherwise.
 | D-4 | Re-sign-in keeps the previous user's session values | Session replaced (Q5) | legacy defect |
 | D-5 | Mono runtime accepts `</`, `<?` | .NET 4.8 rule rejects them (Q6) | legacy defect (runtime artifact) |
 | D-6 | Anonymous request → `Login.aspx?ReturnUrl=…` | `?screen=login` (ReturnUrl unused by legacy sign-in) | intentional |
+| D-7 | After a failed sign-in the User ID box shows the value as the server decoded it (non-ASCII → `U+FFFD`, Login.aspx has no charset) | The box keeps what was typed; lookup and hash use the server-decoded value, so outcomes match | legacy defect |
+| D-8 | `Request["err"]` also reads form fields and cookies named `err` | Only the query string (nothing in the app sets an `err` form field or cookie) | intentional |
