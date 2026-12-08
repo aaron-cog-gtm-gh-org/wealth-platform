@@ -1,10 +1,14 @@
 import { CLASS_COLORS } from '../data';
 import type { Data } from '../data';
 import type { ChangeEvent } from 'react';
-import { AMBER as amber, GREEN as green, MUTE as mute, RED as red, dayMonth, dayMonthYear, fmt, money, pct as pc, pill, signedMoney as sgn, signedPts, yearsBetween } from '../format';
+import { AMBER as amber, GREEN as green, MUTE as mute, RED as red, dayMonth, dayMonthYear, fmt, money, pct as pc, pill, signedMoney as sgn, signedPts } from '../format';
 import type { PillKind } from '../format';
 import type { Period, Rail, Screen, SetUiState, UiState } from '../types';
-import { CUSTODY_ACCOUNTS, INSTRUMENT_NAMES, custodyIndex, pushCustodyParams } from './custody';
+import { buildClientSearchPage, onGet, onPage, onSearch } from './clientSearch';
+import type { ClientSearchState } from './clientSearch';
+import { buildClientSummary } from './clientSummary';
+import { pushClientParams, saveLastSearch, setAcctParam } from './clients';
+import { CUSTODY_ACCOUNTS, DEFAULT_CUSTODY_ACCT, INSTRUMENT_NAMES, PV_SEED, custodyIndex, pushCustodyParams } from './custody';
 import { buildHoldingsPage } from './holdings';
 import { SETTLEMENT_ACCOUNTS, pushSettlementParams, settlementsAccount, settlementsSource, todayYmd } from './settlementSource';
 import { buildSettlementsPage, parseUkDate, showSettlements } from './settlements';
@@ -28,15 +32,29 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     // Client 360
     const accounts = D.accounts.map(a => ({ ...a, mvFmt: money(a.mv) }));
     const alloc = D.alloc.map(a => { const d = a.a - a.t; return { cls: a.cls, color: a.color, mvFmt: money(a.mv), actual: a.a.toFixed(1) + '%', target: a.t.toFixed(1) + '%', actualW: (a.a * 100 / 35).toFixed(1) + '%', targetW: (a.t * 100 / 35).toFixed(1) + '%', drift: (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1), driftColor: Math.abs(d) > 2 ? red : Math.abs(d) > 1 ? amber : mute, src: `${D.holdings.filter(h => h.cls === a.cls).length} positions · ${D.SRC[a.cls]}` }; });
-    const profile = ([['Legal name', C.legalName], ['Client ID', C.id], ['Born', `${dayMonthYear(C.dateOfBirth)} (${yearsBetween(C.dateOfBirth, AS_OF)})`], ['Tax residency', C.taxResidency], ['Occupation', C.occupation], ['Risk profile', `${C.riskProfile} · ${C.riskScore}/10`], ['Time horizon', C.timeHorizon], ['KYC / AML', `${C.kycStatus} · next refresh ${dayMonthYear(C.kycNextRefreshDate)}`, green], ['Suitability', 'Signed ' + dayMonthYear(C.suitabilitySignedDate)], ['Preferred contact', C.preferredContact], ['Power of attorney', C.powerOfAttorney]] as [string, string, string?][]).map(([k, v, c]) => ({ k, v, color: c || '#191919' }));
-    const household = HH.members.map(x => ({ n: x.name, r: x.relationship, a: x.accounts }));
     const PRIORITY = { HIGH: [red, red], MEDIUM: [amber, amber], NORMAL: ['#005daa', mute], LOW: ['#8a94a3', mute] };
     const tasks = HH.tasks.map(x => ({ t: x.title, next: x.nextStep, due: x.due, color: PRIORITY[x.priority][0], dueColor: PRIORITY[x.priority][1] }));
     const comms = HH.communications.map(x => ({ t: x.channel, d: dayMonth(x.date), s: x.summary }));
     const docs = HH.documents.map(x => ({ n: x.title, d: dayMonthYear(x.date) }));
 
+    // 002 Client search + Client 360 summary (ClientSearch.aspx, ClientSummary.aspx), shared with the portal home
+    const searchState: ClientSearchState = { lastSearch: st.pvSearch, pageIndex: st.pvSearchPage };
+    const pvSummary = st.pvClientId == null ? null : buildClientSummary(st.pvClientId, PV_SEED, custodyIndex());
+    const openClient = (cid: number | null) => { pushClientParams({ cid }); setState({ pvClientId: cid }); };
+    const openAcct = (screen: Screen, acctId: number) => { setAcctParam(acctId); setState({ custodyAcct: acctId, custodyStmt: null }); go(screen); };
+    const c360 = {
+      search: buildClientSearchPage(PV_SEED, { err: new URLSearchParams(window.location.search).get('err'), lastSearch: st.pvSearch, pageIndex: st.pvSearchPage, txtSearch: '' }),
+      summary: pvSummary && { ...pvSummary, rows: pvSummary.rows.map(r => ({ ...r, onHoldings: r.stmtYmd ? () => openAcct('portfolio', r.acctId) : null, onSettlements: () => openAcct('exceptions', r.acctId) })) },
+      onEnter: () => setState(s => ({ pvSearchPage: onGet({ lastSearch: s.pvSearch, pageIndex: s.pvSearchPage }).pageIndex })),
+      onSearch: (text: string) => { saveLastSearch(text); pushClientParams({ q: text }); const next = onSearch(searchState, text, PV_SEED); setState({ pvSearch: next.lastSearch, pvSearchPage: next.pageIndex }); },
+      onPage: (pageIndex: number) => setState({ pvSearchPage: onPage(searchState, pageIndex).pageIndex }),
+      openClient,
+      closeClient: () => openClient(null),
+    };
+    const homePv = c360.summary;
+
     // Portfolio
-    const custodyAcct = CUSTODY_ACCOUNTS.find(a => a.acctId === st.custodyAcct) ?? CUSTODY_ACCOUNTS[0];
+    const custodyAcct = CUSTODY_ACCOUNTS.find(a => a.acctId === st.custodyAcct) ?? CUSTODY_ACCOUNTS.find(a => a.acctId === DEFAULT_CUSTODY_ACCT)!;
     const custodyPage = buildHoldingsPage(custodyIndex(), INSTRUMENT_NAMES, custodyAcct, st.custodyStmt);
     const selectCustody = (acctId: number, stmt: string | null) => { pushCustodyParams(acctId, stmt); setState({ custodyAcct: acctId, custodyStmt: stmt }); };
     const custody = {
@@ -228,8 +246,8 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     goMoney,
     accounts,
     alloc,
-    profile,
-    household,
+    c360,
+    homePv,
     tasks,
     comms,
     docs,

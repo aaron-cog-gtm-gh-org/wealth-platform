@@ -11,7 +11,9 @@ import { chromium } from 'playwright-core';
 const PV = process.env.PV_URL ?? 'http://localhost:8080';
 const APP = process.env.APP_URL ?? 'http://localhost:5173';
 const CHROME = process.env.CHROME ?? 'google-chrome';
-const accounts = JSON.parse(readFileSync('fixtures/legacy/reference/accounts.json', 'utf8'));
+const seedAccounts = JSON.parse(readFileSync('fixtures/legacy/seed/ACCOUNT.json', 'utf8'));
+const accounts = JSON.parse(readFileSync('fixtures/legacy/golden/holdings.json', 'utf8')).accounts
+  .map(g => seedAccounts.find(a => a.ACCT_ID === g.acctId)).map(a => ({ acctId: a.ACCT_ID, acctNo: a.ACCT_NO }));
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--headless=new', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows'] });
 const legacy = await (await browser.newContext()).newPage(), modern = await (await browser.newContext()).newPage();

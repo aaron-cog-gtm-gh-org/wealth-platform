@@ -2,29 +2,50 @@ import { Fragment } from 'react';
 import type { Model } from '../model';
 
 export function ClientHome({ m }: { m: Model }) {
-  const { accounts, dayChg, goActivity, goMoney, pending, recent, totalFmt, totalSrc, ytdChg } = m;
+  const { accounts, dayChg, goActivity, goMoney, homePv, pending, recent, totalFmt, totalSrc, ytdChg } = m;
   return (
     <>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(320px,1fr)", gap: "12px", alignItems: "start" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ background: "#005daa", color: "#fff", borderRadius: "6px", padding: "18px 20px", display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ fontSize: "12px", color: "rgba(255,255,255,.85)" }}>Total wealth · all accounts</span>
-              <span title={totalSrc} style={{ font: "600 32px/38px Inter,sans-serif", letterSpacing: "-0.02em" }}>{totalFmt}</span>
-              <span style={{ fontSize: "12.5px" }}><span style={{ background: "#ffd200", color: "#002d62", fontWeight: "700", padding: "1px 6px", borderRadius: "3px" }}>{dayChg}</span> today · {ytdChg} this year</span>
-            </div>
-            <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,.85)", textAlign: "right" }}>Includes private investments valued at 30-Jun-2026<br />Prices as of 14:47 ET</div>
-          </div>
-          <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
-            <div style={{ padding: "10px 14px", borderBottom: "1px solid #eef0f3", font: "600 13px Inter,sans-serif" }}>Your accounts</div>
-            {accounts.map((a, a_i) => (<Fragment key={a_i}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: "18px", padding: "11px 14px", borderBottom: "1px solid #f3f4f6", alignItems: "center" }}>
-                <div style={{ display: "flex", flexDirection: "column" }}><span style={{ fontWeight: "600", fontSize: "13px" }}>{a.name}</span><span style={{ color: "rgba(25,25,25,.56)" }}>{a.short}</span></div>
-                <span style={{ color: a.dayColor }}>{a.day}</span>
-                <span style={{ font: "600 14px Inter,sans-serif", width: "110px", textAlign: "right" }}>{a.mvFmt}</span>
+          {homePv ? (<>
+            <div data-testid="home-pv-summary" style={{ background: "#005daa", color: "#fff", borderRadius: "6px", padding: "18px 20px", display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                <span style={{ fontSize: "12px", color: "rgba(255,255,255,.85)" }}>Total wealth · all accounts (GBP)</span>
+                <span data-testid="home-pv-total" style={{ font: "600 32px/38px Inter,sans-serif", letterSpacing: "-0.02em" }}>{homePv.lblTotal}</span>
+                <span style={{ fontSize: "12.5px" }}>{homePv.lblName} · {homePv.lblRef}</span>
               </div>
-            </Fragment>))}
-          </div>
+              <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,.85)", textAlign: "right" }}>Values from each account’s latest custody statement</div>
+            </div>
+            <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
+              <div style={{ padding: "10px 14px", borderBottom: "1px solid #eef0f3", font: "600 13px Inter,sans-serif" }}>Your accounts</div>
+              {homePv.rows.map(a => (<Fragment key={a.acctId}>
+                <div data-testid="home-pv-row" style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: "18px", padding: "11px 14px", borderBottom: "1px solid #f3f4f6", alignItems: "center" }}>
+                  <div style={{ display: "flex", flexDirection: "column" }}><span data-col="acctType" style={{ fontWeight: "600", fontSize: "13px" }}>{a.acctType}</span><span style={{ color: "rgba(25,25,25,.56)" }}><span data-col="acctNo">{a.acctNo}</span> · {a.status}</span></div>
+                  <span data-col="stmtDate" style={{ color: "rgba(25,25,25,.56)" }}>{a.stmtDate}</span>
+                  <span data-col="mktVal" style={{ font: "600 14px Inter,sans-serif", width: "110px", textAlign: "right" }}>{a.mktVal}</span>
+                </div>
+              </Fragment>))}
+            </div>
+          </>) : (<>
+            <div style={{ background: "#005daa", color: "#fff", borderRadius: "6px", padding: "18px 20px", display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                <span style={{ fontSize: "12px", color: "rgba(255,255,255,.85)" }}>Total wealth · all accounts</span>
+                <span title={totalSrc} style={{ font: "600 32px/38px Inter,sans-serif", letterSpacing: "-0.02em" }}>{totalFmt}</span>
+                <span style={{ fontSize: "12.5px" }}><span style={{ background: "#ffd200", color: "#002d62", fontWeight: "700", padding: "1px 6px", borderRadius: "3px" }}>{dayChg}</span> today · {ytdChg} this year</span>
+              </div>
+              <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,.85)", textAlign: "right" }}>Includes private investments valued at 30-Jun-2026<br />Prices as of 14:47 ET</div>
+            </div>
+            <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
+              <div style={{ padding: "10px 14px", borderBottom: "1px solid #eef0f3", font: "600 13px Inter,sans-serif" }}>Your accounts</div>
+              {accounts.map((a, a_i) => (<Fragment key={a_i}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: "18px", padding: "11px 14px", borderBottom: "1px solid #f3f4f6", alignItems: "center" }}>
+                  <div style={{ display: "flex", flexDirection: "column" }}><span style={{ fontWeight: "600", fontSize: "13px" }}>{a.name}</span><span style={{ color: "rgba(25,25,25,.56)" }}>{a.short}</span></div>
+                  <span style={{ color: a.dayColor }}>{a.day}</span>
+                  <span style={{ font: "600 14px Inter,sans-serif", width: "110px", textAlign: "right" }}>{a.mvFmt}</span>
+                </div>
+              </Fragment>))}
+            </div>
+          </>)}
           <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
             <div style={{ padding: "10px 14px", borderBottom: "1px solid #eef0f3", display: "flex", justifyContent: "space-between" }}><span style={{ font: "600 13px Inter,sans-serif" }}>Recent activity</span><a href="#" onClick={goActivity}>See all activity</a></div>
             {recent.map((r, r_i) => (<Fragment key={r_i}>

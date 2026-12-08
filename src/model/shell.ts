@@ -1,5 +1,7 @@
 import type { Data } from '../data';
 import { GREEN, INK, dayMonthYear, money, weekdayDate } from '../format';
+import type { ClientSummaryPage } from './clientSummary';
+import { CLIENT } from './pv/seed';
 import { SCREENS } from '../types';
 import type { DataState, Screen } from '../types';
 
@@ -93,6 +95,7 @@ export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen)
     subtitle,
     ctx,
     isClientView,
+    portalClientName: 'Eleanor Whitfield',
     showCtx: !isOps && !isClientView,
     userInitials: isOps ? 'AN' : 'AD',
     userName: isOps ? 'A. Nguyen' : 'Aaron Diamond',
@@ -114,3 +117,18 @@ export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen)
 }
 
 export type ShellModel = ReturnType<typeof buildShell>;
+
+/** 002: c360 and portal home headers for the PV client in context (ClientSearch.aspx / ClientSummary.aspx). */
+export function pvClientShell(screen: Screen, s: ClientSummaryPage | null): Partial<ShellModel> {
+  if (screen === 'c360' && !s) return { crumb: 'Advisers / Book of business / Client search', subtitle: `${CLIENT.length} clients · PortfolioViewer`, showCtx: false };
+  if (screen === 'c360' && s) {
+    return {
+      crumb: `Advisers / Book of business / ${s.lblName}`,
+      subtitle: `${s.lblRef} · ${s.rows.length} account${s.rows.length === 1 ? '' : 's'} · latest MT535 statements`,
+      ctx: ([['Client Ref', s.lblRef], ['Client Name', s.lblName], ['Adviser', s.lblAdviser], ['Status', s.lblStatus], ['Client Since', s.lblSince], ['Grand Total (GBP)', s.lblTotal]] as const)
+        .map(([k, v]) => ({ k, v, color: INK })),
+    };
+  }
+  if (screen === 'home' && s) return { title: `Good afternoon, ${s.lblName}`, subtitle: `${s.lblRef} · values from the latest custody statements`, portalClientName: s.lblName };
+  return {};
+}

@@ -37,6 +37,12 @@ export interface UiState {
   reconSaved: boolean;
   /** Admin (007): lblMsg after Reload archive; cleared on the next navigation, as a fresh GET clears it. */
   adminMsg: string | null;
+  /** 002 Client search: text of the last search (`?q=`, Session["LastClientSearch"]), null before any search. */
+  pvSearch: string | null;
+  /** 002 Client search: gv.PageIndex. */
+  pvSearchPage: number;
+  /** 002 Client 360 summary: CLIENT_ID in context (`?cid=`). */
+  pvClientId: number | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -62,6 +68,9 @@ export const INITIAL_UI_STATE: UiState = {
   reconEdit: null,
   reconSaved: false,
   adminMsg: null,
+  pvSearch: null,
+  pvSearchPage: 0,
+  pvClientId: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

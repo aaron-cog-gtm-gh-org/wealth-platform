@@ -1,7 +1,7 @@
 // Copies the whole legacy SWIFT archive (MT535 + MT54x day folders) and the five seed tables out of a
 // legacy-wealth-platform checkout into fixtures/legacy/ (see specs/phase2-architecture.md). Archive
 // files are copied byte for byte; seed rows are the INSERT values verbatim, keyed by column name.
-// The phase-1 reference files (accounts.json, instruments.json) are still written for the portfolio screen.
+// The phase-1 reference file instruments.json is still written; the portfolio account list comes from the seed (002).
 // usage: node scripts/legacy-parity/import-fixtures.mjs <legacy checkout>
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -51,6 +51,5 @@ const n54x = copyDir(join(LEGACY, 'archive/mt54x'), join(OUT, 'archive/mt54x'));
 mkdirSync(join(OUT, 'seed'), { recursive: true });
 for (const t of SEED_TABLES) writeFileSync(join(OUT, `seed/${t.slice(3)}.json`), JSON.stringify(table(t + '.sql'), null, 2) + '\n');
 mkdirSync(join(OUT, 'reference'), { recursive: true });
-writeFileSync(join(OUT, 'reference/accounts.json'), JSON.stringify(accounts, null, 2) + '\n');
 writeFileSync(join(OUT, 'reference/instruments.json'), JSON.stringify(instruments, null, 2) + '\n');
-console.log(`${n535} MT535 + ${n54x} MT54x files, ${SEED_TABLES.length} seed tables, ${accounts.length} accounts, ${Object.keys(instruments).length} instruments -> ${OUT}`);
+console.log(`${n535} MT535 + ${n54x} MT54x files, ${SEED_TABLES.length} seed tables, ${accounts.length} fixture accounts, ${Object.keys(instruments).length} instruments -> ${OUT}`);
