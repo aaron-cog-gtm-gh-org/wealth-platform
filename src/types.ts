@@ -1,4 +1,6 @@
-export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'recon', 'admin'] as const;
+import type { MessageBrowserState } from './model/messageBrowser';
+
+export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'recon', 'messages', 'admin'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export const DATA_STATES = ['Populated', 'Loading', 'Empty', 'Error'] as const;
@@ -43,6 +45,14 @@ export interface UiState {
   pvSearchPage: number;
   /** 002 Client 360 summary: CLIENT_ID in context (`?cid=`). */
   pvClientId: number | null;
+  /** Message browser (MessageBrowser.aspx, slice 005): its form, `lblMsg`, bound list, page and shown file. */
+  msgType: MessageBrowserState['msgType'];
+  msgDate: string;
+  msgSafe: string;
+  msgNote: string;
+  msgList: MessageBrowserState['msgList'];
+  msgPage: number;
+  msgFile: string | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -71,6 +81,13 @@ export const INITIAL_UI_STATE: UiState = {
   pvSearch: null,
   pvSearchPage: 0,
   pvClientId: null,
+  msgType: null,
+  msgDate: '',
+  msgSafe: '',
+  msgNote: '',
+  msgList: null,
+  msgPage: 1,
+  msgFile: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

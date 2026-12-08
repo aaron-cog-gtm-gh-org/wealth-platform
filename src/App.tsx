@@ -14,11 +14,13 @@ import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
 import { Reconciliation } from './screens/Reconciliation';
 import { Admin } from './screens/Admin';
+import { MessageBrowser } from './screens/MessageBrowser';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
 import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
 import { readReconParams } from './model/reconSource';
 import { readClientParams } from './model/clients';
+import { readMessageParams, stripMessageParams } from './model/messages';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -47,7 +49,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams(), ...readClientParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams(), ...readClientParams(), ...readMessageParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -63,7 +65,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false, adminMsg: null, ...readClientParams() })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false, adminMsg: null, ...readClientParams(), ...readMessageParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -71,11 +73,12 @@ function LegacyApp() {
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
 
   const go = useCallback((screen: Screen) => {
-    const q = new URLSearchParams(window.location.search);
+    const q = stripMessageParams(new URLSearchParams(window.location.search));
     q.set('screen', screen);
     window.history.pushState(null, '', '?' + q.toString());
     setLoc(l => ({ ...l, screen }));
     setUi(s => (s.adminMsg == null ? s : { ...s, adminMsg: null }));
+    setUi(s => ({ ...s, ...readMessageParams() }));
   }, []);
 
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
@@ -201,6 +204,8 @@ function LegacyApp() {
             {show.recon && <Reconciliation m={m} />}
 
             {show.admin && <Admin m={m} />}
+
+            {show.messages && <MessageBrowser m={m} />}
           </div>
         </main>
       </div>

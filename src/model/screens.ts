@@ -20,6 +20,9 @@ import type { FormEvent, MouseEvent } from 'react';
 import { ADMIN_RELOADED, ADMIN_RELOAD_CONFIRM, buildAdminPage } from './admin';
 import { adminIndex, adminUsers, reloadAdminIndex } from './adminSource';
 import { AS_OF, totalSource } from './shell';
+import { buildMessageBrowserPage, listMessages, loadMessages, pageMessages } from './messageBrowser';
+import type { TypeValue } from './messageBrowser';
+import { messageFiles, pushMessages, replaceMessages } from './messages';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
   const D = { holdings: data.holdings, total: data.totalValue, accounts: data.accounts, alloc: data.allocation, SRC: data.PRICE_SOURCE, COLORS: CLASS_COLORS, classes: data.ASSET_CLASSES };
@@ -121,6 +124,20 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     const altKpis = [['Committed', money(altCommitted), `${commits.length} funds · CAD`], ['Called to date', money(altCalled), (altCalled / altCommitted * 100).toFixed(1) + '% of committed'], ['Unfunded', money(altCommitted - altCalled), ((altCommitted - altCalled) / D.total * 100).toFixed(1) + '% of household AUA'], ['Current value', money(altNav), `as of ${dayMonthYear(R.alternatives.commitments[0].navDate)} NAVs`], ['Distributions received', money(altDist), `DPI ${(altDist / altCalled).toFixed(2)}x`], ['Net TVPI', ((altDist + altNav) / altCalled).toFixed(2) + 'x', `IRR ${HH.altNetIrrPct.toFixed(1)}% since first call`]].map(([k, v, sub]) => ({ k, v, sub, src: 'Commitment register · capital call and distribution notices · manager NAVs' }));
     const calls = R.alternatives.capitalCalls.map(c => [c.due, c.description, money(c.amount), c.status, c.status === 'Estimate' ? 'mute' : 'info']).map(([d, f, a, s, k]) => { const p = pill(k as PillKind); return { d, f, a, s, bg: p[0], fg: p[1] }; });
     const dists = R.alternatives.distributions.map(x => [dayMonthYear(x.date), x.fund, x.type, money(x.amount)]).map(([d, f, t, a]) => ({ d, f, t, a }));
+
+    // Message browser (MessageBrowser.aspx, slice 005)
+    const msgFiles = messageFiles();
+    const msgForm = { type: st.msgType ?? '', date: st.msgDate, safe: st.msgSafe };
+    const messages = {
+      ...buildMessageBrowserPage(msgFiles, st),
+      typeValue: msgForm.type,
+      onType: (e: ChangeEvent<HTMLSelectElement>) => setState({ msgType: e.target.value as TypeValue }),
+      onDate: (e: ChangeEvent<HTMLInputElement>) => setState({ msgDate: e.target.value }),
+      onSafe: (e: ChangeEvent<HTMLInputElement>) => setState({ msgSafe: e.target.value }),
+      onList: () => { const next = listMessages(msgFiles, st, msgForm); pushMessages(next, { type: msgForm.type, date: msgForm.date }); setState(next); },
+      onPage: (page: number) => { const next = pageMessages(msgFiles, st, msgForm, page); replaceMessages(next); setState(next); },
+      openFile: (name: string) => { const next = loadMessages(msgFiles, '?file=' + encodeURIComponent(name)); pushMessages(next, { file: name }); setState(next); },
+    };
 
     // Exceptions
     const E = data.settlementExceptions;
@@ -255,6 +272,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     settlements,
     recon,
     admin,
+    messages,
     dayChg,
     ytdChg,
     kpis,
