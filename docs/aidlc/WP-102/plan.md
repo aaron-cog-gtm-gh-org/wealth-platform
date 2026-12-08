@@ -191,7 +191,7 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 - [x] 2. Golden capture `capture-auth.mjs` + `fixtures/legacy/golden/auth.json` (incl. A1 disabled override, last-login check).
 - [x] 3. `users.ts` (lookup, hash, request validation) test-first.
 - [x] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
-- [ ] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.
+- [x] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.
 - [ ] 6. UI: sign-in + error screens, gate on `portfolio`, header identity + Log out, nav, banner, error boundary; render tests.
 - [ ] 7. Harnesses: `compare-auth.mjs`; sign-in in `compare-rendered.mjs` and `visual-diff.mjs`; README for later slices.
 - [ ] 8. Verification: typecheck, lint, build, tests, coverage gate, secure-coding, data-handling, design-system,
