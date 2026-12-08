@@ -111,9 +111,18 @@ export function siteMaster(session: PvSession | null): SiteMaster {
   };
 }
 
+/** The visible Site.Master entries that are migrated, as modern screens (Q3: each appears once its slice ships). */
+export function pvNavScreens(session: PvSession | null): { screen: Screen; label: string }[] {
+  const screenOf = (page: PvPage) => (Object.keys(PV_SCREENS) as Screen[]).find(s => PV_SCREENS[s] === page);
+  return siteMaster(session).nav.flatMap(n => {
+    const screen = n.visible ? screenOf(n.page) : undefined;
+    return screen ? [{ screen, label: n.label }] : [];
+  });
+}
+
 export type Route =
   | { view: 'login'; session: PvSession | null; redirect?: string }
-  | { view: 'error'; session: PvSession | null }
+  | { view: 'error'; session: PvSession | null; redirect?: string }
   | { view: 'screen'; screen: Screen; session: PvSession | null; redirect?: string };
 
 /** What to render for a URL, like the legacy request pipeline: sign-in and Error are public, gated screens go

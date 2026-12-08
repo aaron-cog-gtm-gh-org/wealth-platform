@@ -64,22 +64,25 @@ export const PAGES = { ClientSearch: '', ClientSummary: '?cid=1028', Holdings: '
 export const ERR_QUERIES = ['', '?err=1', '?ERR=1', '?Err=1', '?err=%31', '?err=01', '?err=1%20', '?err=2', '?err=', '?err=1&err=1', '?x=1&err=1'];
 export const USERS = ['PVADMIN', 'JSMITH', 'LBRENNAN'];
 
-async function signedIn(user) {
-  const s = createPvSession();
+async function signedIn(newSession, user) {
+  const s = newSession();
   const r = await signIn(s, user, PWD_TOKEN);
   if (r.outcome !== 'ok') throw new Error(`sign-in failed for ${user}`);
   return s;
 }
 
-function sql(query) {
+function dockerSql(query) {
   const pass = readFileSync(new URL('../../plugins/pv-migration/skills/legacy-portfolio-viewer/pv-up.sh', import.meta.url), 'utf8').match(/SA_PASS='([^']+)'/)[1];
   return execFileSync('docker', ['exec', 'pvsql', '/opt/mssql-tools18/bin/sqlcmd', '-S', 'localhost', '-U', 'sa', '-P', pass, '-C', '-b',
     '-d', 'PortfolioViewer', '-h', '-1', '-W', '-s', '|', '-Q', 'SET NOCOUNT ON; ' + query], { encoding: 'utf8' }).trim();
 }
-const lastLogins = () => Object.fromEntries(sql('SELECT USER_ID, ISNULL(CONVERT(varchar(23), LAST_LOGIN_DT, 121), \'NULL\') FROM APP_USER').split('\n').map(l => l.split('|')));
+const lastLoginsOf = sql => () => Object.fromEntries(sql('SELECT USER_ID, ISNULL(CONVERT(varchar(23), LAST_LOGIN_DT, 121), \'NULL\') FROM APP_USER').split('\n').map(l => l.split('|')));
 const changed = (a, b) => Object.keys(b).filter(k => a[k] !== b[k]).map(Number);
 
-export async function capture({ useSql = true } = {}) {
+// newSession / sql are injectable for the unit test (fake legacy server); the defaults drive the real PV and pvsql.
+export async function capture({ useSql = true, newSession = createPvSession, sql = dockerSql } = {}) {
+  const lastLogins = lastLoginsOf(sql);
+  const createPvSession = newSession;
   const login = [];
   for (const [user, pwd] of LOGIN_CASES) {
     const s = createPvSession();
@@ -108,25 +111,25 @@ export async function capture({ useSql = true } = {}) {
 
   const access = [];
   for (const user of [null, ...USERS]) {
-    const s = user ? await signedIn(user) : createPvSession();
+    const s = user ? await signedIn(newSession, user) : createPvSession();
     for (const [page, q] of Object.entries(PAGES)) {
       const r = await s.get(`/${page}.aspx${q}`);
       access.push({ user, page, status: r.status, location: path(r.location) });
     }
   }
-  const expired = await signedIn('PVADMIN');
+  const expired = await signedIn(newSession, 'PVADMIN');
   const sessionCookie = [...expired.cookies.keys()].find(k => /SessionId/i.test(k));
   expired.cookies.delete(sessionCookie);
   const exp = await expired.get('/Holdings.aspx?acct=2038');
 
   const master = [];
   for (const user of USERS) {
-    const s = await signedIn(user);
+    const s = await signedIn(newSession, user);
     const r = await s.get('/ClientSearch.aspx');
     master.push({ user, ...parseMaster(r.html) });
   }
 
-  const admin = await signedIn('PVADMIN');
+  const admin = await signedIn(newSession, 'PVADMIN');
   const err = [];
   for (const q of ERR_QUERIES) {
     const r = await admin.get('/ClientSearch.aspx' + q);
@@ -146,13 +149,13 @@ export async function capture({ useSql = true } = {}) {
   const deny = await anon.get('/Holdings.aspx?acct=2038');
   const returnUrl = await signIn(anon, 'PVADMIN', PWD_TOKEN, path(deny.location));
 
-  const relogin = await signedIn('PVADMIN');
+  const relogin = await signedIn(newSession, 'PVADMIN');
   const cs = await relogin.get('/ClientSearch.aspx');
   const searched = await relogin.postBack('/ClientSearch.aspx', cs, { 'ctl00$MainContent$txtSearch': 'a', 'ctl00$MainContent$btnSearch': 'Search' });
   const second = await signIn(relogin, 'JSMITH', PWD_TOKEN);
   const after = await relogin.get('/ClientSearch.aspx');
 
-  const out = await signedIn('LBRENNAN');
+  const out = await signedIn(newSession, 'LBRENNAN');
   const page = await out.get('/ClientSearch.aspx');
   const lo = await out.postBack('/ClientSearch.aspx', page, { __EVENTTARGET: 'ctl00$lnkLogout', __EVENTARGUMENT: '' });
   const afterLogout = await out.get('/ClientSearch.aspx');

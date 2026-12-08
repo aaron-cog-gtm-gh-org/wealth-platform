@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import test from 'node:test';
-import { PWD_TOKEN, browserEncode, browserForm, outcome, parseMaster, realPwd, signIn } from './capture-auth.mjs';
+import { LOGIN_CASES, PWD_TOKEN, browserEncode, browserForm, capture, outcome, parseMaster, realPwd, signIn } from './capture-auth.mjs';
 import { createPvSession } from './pv-session.mjs';
 
 test('browserEncode matches what Chrome posts from a windows-1252 page', () => {
@@ -51,4 +51,54 @@ test('signIn posts the browser-encoded boxes and reads the message back', async 
     assert.match(bodies[0], /^__VIEWSTATE=v&txtUser=OK&txtPwd=[^&]+&btnLogin=Log\+In$/);
     assert.ok(bodies[1].includes('txtPwd=x%E9'));
   } finally { server.close(); }
+});
+
+test('capture drives every case against a fake legacy PV and never records the password', async () => {
+  const pwd = realPwd(PWD_TOKEN);
+  const master = '<span id="ctl00_lblUser">PVADMIN</span><a href="javascript:__doPostBack(\'ctl00$lnkLogout\',\'\')">Log out</a><div class="navrow"><a href="ClientSearch.aspx">Client Search</a></div>';
+  const page = (body = '') => `<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="v" /><input name="txtUser" type="text" value="" />${master}${body}`;
+  const server = createServer((req, res) => {
+    let body = '';
+    req.on('data', c => { body += c; });
+    req.on('end', () => {
+      const url = new URL(req.url, 'http://pv'), signed = /ASP\.NET_SessionId=s/.test(req.headers.cookie ?? '');
+      const go = (loc, cookie) => { res.writeHead(302, { location: loc, ...(cookie ? { 'set-cookie': cookie } : {}) }); res.end(); };
+      if (url.pathname === '/Login.aspx' && req.method === 'POST') {
+        const f = new URLSearchParams(body);
+        if (/<b/.test(f.get('txtUser'))) return go('/Error.aspx?aspxerrorpath=/Login.aspx');
+        if (f.get('txtPwd') === pwd && f.get('txtUser').trim().toUpperCase() !== 'NOBODY') return go('/ClientSearch.aspx', 'ASP.NET_SessionId=s; path=/');
+        return res.end(page('<span id="lblErr">Invalid user ID or password.</span>'));
+      }
+      if (url.pathname === '/Login.aspx' || url.pathname === '/Error.aspx') return res.end(page('<span id="lblErr">An error has occurred.</span>'));
+      if (!signed) return go(`/Login.aspx?ReturnUrl=${encodeURIComponent(url.pathname)}`);
+      if (req.method === 'POST' && body.includes('lnkLogout')) return go('/Login.aspx', 'ASP.NET_SessionId=; path=/');
+      if (url.pathname === '/Admin.aspx') return go('/ClientSearch.aspx?err=1');
+      res.end(page(`<span id="ctl00_MainContent_lblErr">${url.searchParams.get('err') === '1' ? 'You do not have access to that page.' : ''}</span><table class="grid"><tr><td>1</td></tr></table>`));
+    });
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const queries = [];
+  let n = 0;
+  const sql = q => { queries.push(q); return q.startsWith('SELECT') ? `1|2026-01-0${(n++ % 9) + 1}\n7|NULL` : ''; };
+  const write = process.stdout.write;
+  process.stdout.write = () => true;
+  try {
+    const url = `http://127.0.0.1:${server.address().port}`;
+    const data = await capture({ newSession: () => createPvSession({ url }), sql });
+    const json = JSON.stringify(data);
+    assert.equal(data.login.length, LOGIN_CASES.length);
+    assert.ok(!json.includes(pwd));
+    assert.deepEqual(data.login[0], { user: 'PVADMIN', pwd: PWD_TOKEN, status: 302, location: '/ClientSearch.aspx', outcome: 'ok', landed: { status: 200, ...parseMaster(master) }, lastLoginChanged: [1] });
+    assert.equal(data.login.find(c => c.user === '<b').outcome, 'error');
+    assert.equal(data.disabled.length, 5);
+    assert.equal(queries.at(-1), "UPDATE APP_USER SET ACTIVE_FLG = 'Y' WHERE USER_ID = 7");
+    assert.deepEqual(data.access.find(a => a.user === null && a.page === 'Holdings'), { user: null, page: 'Holdings', status: 302, location: '/Login.aspx?ReturnUrl=%2FHoldings.aspx' });
+    assert.equal(data.access.find(a => a.user === 'JSMITH' && a.page === 'Admin').location, '/ClientSearch.aspx?err=1');
+    assert.deepEqual(data.expiredSession, { status: 302, location: '/Login.aspx?ReturnUrl=%2FHoldings.aspx' });
+    assert.equal(data.err.find(e => e.query === '?err=1').message, 'You do not have access to that page.');
+    assert.deepEqual(data.logout, { status: 302, location: '/Login.aspx', after: { status: 302, location: '/Login.aspx?ReturnUrl=%2FClientSearch.aspx' }, login: 200 });
+    assert.equal(data.relogin.firstSearchRows, 1);
+    assert.equal(data.returnUrl.outcome, 'ok');
+    assert.deepEqual((await capture({ useSql: false, newSession: () => createPvSession({ url }) })).disabled, []);
+  } finally { process.stdout.write = write; server.close(); }
 });

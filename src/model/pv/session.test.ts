@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { SCREENS } from '../../types';
 import {
-  PV_LANDING, PV_PAGES, PV_SCREENS, SESSION_KEY, SESSION_TIMEOUT_MS, abandonSession, accessDenied, getSessionItem,
+  PV_LANDING, PV_PAGES, PV_SCREENS, SESSION_KEY, pvNavScreens, SESSION_TIMEOUT_MS, abandonSession, accessDenied, getSessionItem,
   readSession, requirePvPage, resolvePvRoute, setSessionItem, siteMaster, startSession, touchSession,
 } from './session';
 import { memoryStorage } from './store';
@@ -115,4 +115,15 @@ test('resolvePvRoute sends a role outside RequiredRoles to the landing screen wi
     startSession(st, OPS, T0);
     assert.deepEqual(resolvePvRoute('?screen=exceptions', SCREENS, st, T0), { view: 'screen', screen: 'exceptions', session: OPS });
   } finally { if (before) PV_SCREENS.exceptions = before; else delete PV_SCREENS.exceptions; }
+});
+
+test('pvNavScreens lists only the visible Site.Master entries that have a modern screen', () => {
+  assert.deepEqual(pvNavScreens(ADMIN), []);
+  PV_SCREENS.exceptions = 'PositionCheck';
+  try {
+    assert.deepEqual(pvNavScreens(ADMIN), [{ screen: 'exceptions', label: 'Position Check' }]);
+    assert.deepEqual(pvNavScreens(OPS), [{ screen: 'exceptions', label: 'Position Check' }]);
+    assert.deepEqual(pvNavScreens(ADVISER), []);
+    assert.deepEqual(pvNavScreens(null), []);
+  } finally { delete PV_SCREENS.exceptions; }
 });
