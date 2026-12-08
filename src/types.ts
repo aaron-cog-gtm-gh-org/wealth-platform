@@ -1,4 +1,4 @@
-export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money'] as const;
+export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'recon'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export const DATA_STATES = ['Populated', 'Loading', 'Empty', 'Error'] as const;
@@ -28,6 +28,13 @@ export interface UiState {
   settleTyped: { from: string; to: string } | null;
   /** Settlements (003): file name of the confirmation open in the detail panel. */
   settleSel: string | null;
+  /** Position check (004): `?acct=&stmt=` as given (stmt is also the date picked for Run Check). */
+  reconAcct: string | null;
+  reconStmt: string | null;
+  /** Position check (004): Check All date (yyyyMMdd), the inline-edited row, and `Notes saved.` after an Update. */
+  reconAllDate: string | null;
+  reconEdit: number | null;
+  reconSaved: boolean;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -47,6 +54,11 @@ export const INITIAL_UI_STATE: UiState = {
   settleTo: null,
   settleTyped: null,
   settleSel: null,
+  reconAcct: null,
+  reconStmt: null,
+  reconAllDate: null,
+  reconEdit: null,
+  reconSaved: false,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

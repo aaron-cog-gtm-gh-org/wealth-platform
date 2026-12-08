@@ -12,9 +12,11 @@ import { SettlementExceptions } from './screens/SettlementExceptions';
 import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
+import { Reconciliation } from './screens/Reconciliation';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
 import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
+import { readReconParams } from './model/reconSource';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -43,7 +45,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -59,7 +61,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -192,6 +194,8 @@ function LegacyApp() {
             {show.activity && <ActivityStatus m={m} />}
 
             {show.money && <MoveMoney m={m} />}
+
+            {show.recon && <Reconciliation m={m} />}
           </div>
         </main>
       </div>

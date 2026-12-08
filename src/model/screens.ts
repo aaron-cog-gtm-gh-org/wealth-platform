@@ -8,7 +8,11 @@ import { CUSTODY_ACCOUNTS, INSTRUMENT_NAMES, custodyIndex, pushCustodyParams } f
 import { buildHoldingsPage } from './holdings';
 import { SETTLEMENT_ACCOUNTS, pushSettlementParams, settlementsAccount, settlementsSource, todayYmd } from './settlementSource';
 import { buildSettlementsPage, parseUkDate, showSettlements } from './settlements';
-import type { FormEvent } from 'react';
+import { buildPositionCheckPage, saveReconNote } from './pv/positionCheck';
+import { currentSession } from './pv/session';
+import { browserStore } from './pv/store';
+import { pushReconParams } from './reconSource';
+import type { FormEvent, MouseEvent } from 'react';
 import { AS_OF, totalSource } from './shell';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
@@ -138,6 +142,44 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
       } : null,
     };
 
+    // Position check (004): PositionCheck.aspx → recon (account/date check, Check All, inline RECON_NOTE edit)
+    const reconStore = browserStore();
+    const reconPage = buildPositionCheckPage(settleSrc, SETTLEMENT_ACCOUNTS, reconStore, { acct: st.reconAcct, stmt: st.reconStmt, allDate: st.reconAllDate, edit: st.reconEdit, saved: st.reconSaved });
+    const reconShow = (acct: string | null, stmt: string | null, allDate: string | null = null) => setState({ reconAcct: acct, reconStmt: stmt, reconAllDate: allDate, reconEdit: null, reconSaved: false, ...(acct != null && /^\d+$/.test(acct) ? { custodyAcct: Number(acct) } : {}) });
+    const reconRun = reconPage.run;
+    const recon = {
+      ...reconPage,
+      formKey: `${reconPage.acct}|${reconPage.date}|${reconPage.allDate}|${st.reconAllDate}`,
+      onAcct: (e: ChangeEvent<HTMLSelectElement>) => { pushReconParams(e.target.value, null); reconShow(e.target.value, null); },
+      onSubmit: (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget), stmt = String(f.get('stmt') ?? '');
+        if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute('name') === 'all') { reconShow(reconPage.acct, stmt, String(f.get('allDate') ?? '')); return; }
+        pushReconParams(reconPage.acct, stmt || null);
+        reconShow(reconPage.acct, stmt);
+      },
+      rows: reconPage.rows?.map((r, i) => ({
+        ...r,
+        key: r.isin,
+        onEdit: () => setState({ reconEdit: i, reconSaved: false }),
+        onCancel: () => setState({ reconEdit: null, reconSaved: false }),
+        onUpdate: (e: FormEvent<HTMLFormElement>) => {
+          e.preventDefault();
+          if (!reconRun) return;
+          const f = new FormData(e.currentTarget);
+          // the WebForms post sends textarea line breaks as CRLF
+          saveReconNote(reconStore, reconRun.acctId, r.isin, reconRun.stmt, String(f.get('status') ?? 'OPEN'), String(f.get('note') ?? '').replace(/\r?\n/g, '\r\n'), currentSession().userName, new Date());
+          setState({ reconEdit: null, reconSaved: true });
+        },
+      })) ?? null,
+      allRows: reconPage.allRows?.map(r => ({
+        ...r,
+        key: String(r.acctId),
+        href: `?screen=recon&acct=${r.acctId}&stmt=${r.stmt}`,
+        onView: (e: MouseEvent<HTMLAnchorElement>) => { e.preventDefault(); pushReconParams(String(r.acctId), r.stmt); reconShow(String(r.acctId), r.stmt); },
+      })) ?? null,
+    };
+
     // Client home / activity
     const recent = R.activity.feed.map(x => [dayMonth(x.date), x.description, x.account, x.amount] as [string, string, string, number]).map(([date, desc, acct, amt]) => ({ date, desc, acct, amtFmt: sgn(amt, 2), amtColor: amt > 0 ? green : '#191919' }));
     const mk = (names: string[], at: number, dates: string[]) => ({ bars: names.map((_, i) => ({ c: i < at ? '#005daa' : i === at ? '#ffd200' : '#e5e8ec' })), steps: names.map((n, i) => ({ n, d: dates[i] || '', c: i <= at ? '#005daa' : '#cfd5dd', fill: i < at ? '#005daa' : i === at ? '#ffd200' : '#fff', w: i === at ? 600 : 400, fg: i > at ? 'rgba(25,25,25,.5)' : '#191919' })) });
@@ -180,6 +222,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     docs,
     custody,
     settlements,
+    recon,
     dayChg,
     ytdChg,
     kpis,
