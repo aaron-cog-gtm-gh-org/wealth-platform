@@ -21,12 +21,13 @@ Ordered by dependency; `[P]` tasks can run in parallel with the previous task. A
 - [x] T022 `src/model/messageBrowser.parity.test.ts` + `messageBrowser.testkit.ts`: every `browser-*` baseline case, `message-browser.json`, and the full replay. Added to `npm run test:unit`.
 
 ## Phase 4: Screen wiring
-- [x] T030 `src/model/messages.ts`: entries from `virtual:pv-archive`, `?type=&date=&file=` read/push.
+- [x] T030 `src/model/messages.ts`: entries from `virtual:pv-archive`, `?type=&date=&file=` read/push with history state; nav drops the message query.
 - [x] T031 `src/types.ts`: `messages` screen, `msg*` fields in `UiState`; `src/App.tsx` init, popstate sync, render.
 - [x] T032 `src/model/shell.ts`: Operations nav entry and screen meta; `src/model/screens.ts`: `messages` view model.
 - [x] T033 `src/screens/MessageBrowser.tsx`: legacy controls, grid, pager, path, `<pre>` raw text, `data-testid`s.
 
 ## Phase 5: Validation
-- [x] T040 `scripts/legacy-parity/compare-messages-rendered.mjs`: both apps in Chrome, query cases and List/pager/file flows.
+- [x] T040 `scripts/legacy-parity/compare-messages-rendered.mjs`: both apps in Chrome, query cases, List/pager/file flows, Back/Forward/reload, nav.
+- [x] T041a UI walk-through (testing agent): Back after List All and `file=` leaking to other screens found and fixed.
 - [x] T041 `npm run typecheck`, `lint`, `build`, `test:unit`.
 - [x] T042 `retro.md`.

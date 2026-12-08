@@ -9,7 +9,7 @@ import { buildHoldingsPage } from './holdings';
 import { AS_OF, totalSource } from './shell';
 import { buildMessageBrowserPage, listMessages, loadMessages, pageMessages } from './messageBrowser';
 import type { TypeValue } from './messageBrowser';
-import { messageFiles, pushMessageParams } from './messages';
+import { messageFiles, pushMessages, replaceMessages } from './messages';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
   const D = { holdings: data.holdings, total: data.totalValue, accounts: data.accounts, alloc: data.allocation, SRC: data.PRICE_SOURCE, COLORS: CLASS_COLORS, classes: data.ASSET_CLASSES };
@@ -107,9 +107,9 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
       onType: (e: ChangeEvent<HTMLSelectElement>) => setState({ msgType: e.target.value as TypeValue }),
       onDate: (e: ChangeEvent<HTMLInputElement>) => setState({ msgDate: e.target.value }),
       onSafe: (e: ChangeEvent<HTMLInputElement>) => setState({ msgSafe: e.target.value }),
-      onList: () => { pushMessageParams({ type: msgForm.type, date: msgForm.date }); setState(listMessages(msgFiles, st, msgForm)); },
-      onPage: (page: number) => setState(pageMessages(msgFiles, st, msgForm, page)),
-      openFile: (name: string) => { pushMessageParams({ file: name }); setState(loadMessages(msgFiles, '?file=' + encodeURIComponent(name))); },
+      onList: () => { const next = listMessages(msgFiles, st, msgForm); pushMessages(next, { type: msgForm.type, date: msgForm.date }); setState(next); },
+      onPage: (page: number) => { const next = pageMessages(msgFiles, st, msgForm, page); replaceMessages(next); setState(next); },
+      openFile: (name: string) => { const next = loadMessages(msgFiles, '?file=' + encodeURIComponent(name)); pushMessages(next, { file: name }); setState(next); },
     };
 
     // Exceptions

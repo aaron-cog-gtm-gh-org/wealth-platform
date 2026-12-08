@@ -71,14 +71,37 @@ const pager = async (text, nth = 0) => {
   await modern.locator(M('msg-page'), { hasText: new RegExp(`^${text.replace(/\./g, '\\.')}$`) }).nth(nth).click();
   await check(`pager ${text}#${nth}`);
 };
+// Legacy Back over a postback needs a form resubmission, so history is checked on the modern side only:
+// Back from a file returns to the list (same page) it was opened from, Forward to the file, reload keeps it.
+const same = async (label, before) => {
+  const now = clean(await scrapeModern());
+  n++;
+  if (!isDeepStrictEqual(before, now)) { bad++; console.log(`DIFF ${label}\n  expected ${JSON.stringify(before).slice(0, 240)}\n  modern   ${JSON.stringify(now).slice(0, 240)}`); }
+};
 const openFirst = async () => {
+  const list = clean(await scrapeModern());
   await Promise.all([legacy.waitForNavigation(), legacy.locator(`${L('gv')} tr td:first-child > a`).first().click()]);
   await modern.locator(M('msg-file')).first().click();
   await check('open first file');
   if (!modern.url().includes('file=')) { bad++; console.log('DIFF modern url not pushed', modern.url()); }
+  const file = clean(await scrapeModern());
+  await modern.goBack(); await same('back to list', list);
+  await modern.goForward(); await same('forward to file', file);
+  await modern.reload(); await same('reload file', file);
+  await modern.goBack(); await modern.reload(); await same('reload list', list);
+  await modern.goForward();
+};
+const leave = async () => {
+  await modern.getByText('Settlement exceptions', { exact: true }).first().click();
+  const u = new URL(modern.url());
+  n++;
+  if (['type', 'date', 'file'].some(k => u.searchParams.has(k))) { bad++; console.log('DIFF message params kept on', u.search); }
+  await modern.getByText('Message browser', { exact: true }).first().click();
+  await nav(legacy, `${PV}/MessageBrowser.aspx`);
+  await check('nav back to messages');
 };
 
-for (const q of ['', 'type=535', 'type=54x', 'type=xyz', 'date=15/07/2026', 'date=bad', 'type=54x&date=15/07/2026', 'type=535&date=09/10/2026',
+for (const q of ['', 'type=', 'type=535', 'type=54x', 'type=xyz', 'date=15/07/2026', 'date=bad', 'type=54x&date=15/07/2026', 'type=535&date=09/10/2026',
   'file=MT545_10049_20260715_001.txt', 'file=MT535_16558_20261009_001.txt', 'file=MT544_11397_20260916_001.txt',
   'file=..%2F..%2FWeb.config', 'file=..%5C..%5CWeb.config', 'file=nope.txt', 'file='])
   await bothGet(q);
@@ -89,6 +112,7 @@ await pager('3'); await pager('...', 0); await pager('20'); await pager('...', 1
 await openFirst();
 await list('MT54x', '15/07/2026', '');
 await openFirst();
+await leave();
 await list('', 'bad', '');
 await list('', '', '0016558');
 await pager('2');

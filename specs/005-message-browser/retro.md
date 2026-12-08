@@ -10,7 +10,7 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
 | Baseline parity (`messageBrowser.parity.test.ts`) | all 26 `browser-*` cases in `baseline.json` | identical |
 | Golden parity (`message-browser.json`) | 111 cases / 223 pages captured live (query, List, pager, file, traversal) | identical |
 | Full replay (`message-browser-full.json`) | 367 list configurations, 717 pages, 27,030 rows; `?file=` for all 6,044 files | 0 mismatches |
-| Side by side in Chrome (`compare-messages-rendered.mjs`) | legacy :8080 vs modern, 33 pages (15 query cases + List/pager/file flows) | 0 differences |
+| Side by side in Chrome (`compare-messages-rendered.mjs`) | legacy :8080 vs modern, 44 checks (16 query cases, List/pager/file flows, Back/Forward/reload, nav) | 0 differences |
 | `typecheck`, `lint`, `build`, `test:unit` | repo | pass (194 unit tests) |
 
 Re-running `capture-message-browser.mjs --full` against live legacy reproduces `message-browser-full.json`
@@ -28,9 +28,13 @@ byte for byte.
    previous grid stays under `Enter date as dd/MM/yyyy.`; on first load there is no grid. Spec reworded.
 4. **Path label (intentional).** Legacy shows the absolute server path; modern shows
    `fixtures/legacy/archive/<relative path>`. Parity compares the part below `archive/`.
-5. **URL on List (intentional).** Legacy List is a postback with no URL change; modern pushes
-   `?type=&date=` (not the safe code) so the list is linkable and Back works. Reloading such a URL runs the
-   legacy `Page_Load` query rules, which is what the same legacy URL would do.
+5. **URL and history on List (intentional).** Legacy List and paging are postbacks (no URL change; Back
+   replays the browser's cached pages). Modern List pushes `?type=&date=` (`type` always present, `?type=` =
+   All, which legacy `Page_Load` also lists) and opening a file pushes `?file=`; each history entry carries
+   the message state (form, list, page), and paging updates the current entry. Back/Forward/reload return to
+   the same list page or file. The UI walk-through found that Back after List (All, blank) showed an empty
+   page and that `file=` stayed in the URL on other screens; both fixed, and the rendered harness now checks
+   Back/Forward/reload and nav in and out.
 6. **Roles not enforced (deferred to 006).** `MESSAGE_ROLES = ['OPS', 'ADMIN']` and the baseline role cases
    are asserted as data; the screen is open to any user until 006 gates it.
 

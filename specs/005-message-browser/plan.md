@@ -45,6 +45,9 @@ keeps the message label and the session list separately from the form.
 | `Request["file"]` | `msgFile` | `ShowFile` result; list hidden |
 
 Paging (`gv_PageIndexChanging`) rebinds the session list, not the current form, exactly as legacy.
+List and file links push a history entry (`?type=&date=` / `?file=`) carrying these fields (`pushMessages`);
+paging updates the current entry (`replaceMessages`); Back/Forward restore them (`readMessageParams`). The
+nav (`go`) drops `type`/`date`/`file` and starts the screen fresh, like the legacy nav link.
 
 ### D3. File view safety
 
