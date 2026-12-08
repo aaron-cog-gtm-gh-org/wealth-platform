@@ -216,7 +216,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
           if (!reconRun) return;
           const f = new FormData(e.currentTarget);
           // the WebForms post sends textarea line breaks as CRLF
-          saveReconNote(reconStore, reconRun.acctId, r.isin, reconRun.stmt, String(f.get('status') ?? 'OPEN'), String(f.get('note') ?? '').replace(/\r?\n/g, '\r\n'), currentSession().userName, new Date());
+          saveReconNote(reconStore, reconRun.acctId, r.isin, reconRun.stmt, String(f.get('status') ?? 'OPEN'), String(f.get('note') ?? '').replace(/\r?\n/g, '\r\n'), currentSession()?.userName ?? '', new Date());
           setState({ reconEdit: null, reconSaved: true });
         },
       })) ?? null,

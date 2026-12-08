@@ -9,8 +9,10 @@ import { buildConfirmIndex } from './mt54x';
 import { buildPositionCheckPage, checkAll, NO_DIFFERENCES, NO_PREVIOUS, NO_STATEMENTS, NOTES_SAVED, PICK_ACCOUNT, runPositionCheck, saveReconNote, STATUS_OPTIONS } from './positionCheck';
 import type { PositionCheckState } from './positionCheck';
 import type { ReconNoteRow } from './seed';
-import { currentSession } from './session';
 import { createStore } from './store';
+
+/** The user the legacy captures sign in as (slice 006 gives the screen the signed-in session). */
+const HARNESS_USER = 'PVADMIN';
 
 const ROOT = 'fixtures/legacy/archive';
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
@@ -88,7 +90,7 @@ test('FR-005: the editor offers the four statuses and starts at OPEN whatever th
 
 test('FR-002/FR-006: save stores the session user and now, blank note → NULL, then Notes saved.', () => {
   const s = createStore(null);
-  saveReconNote(s, 2038, 'GB00ZZ003373', '20260703', 'CHASED', '', currentSession().userName, NOW);
+  saveReconNote(s, 2038, 'GB00ZZ003373', '20260703', 'CHASED', '', HARNESS_USER, NOW);
   assert.deepEqual(s.reconNotes(2038, '20260703'), [{ ACCT_ID: 2038, ISIN: 'GB00ZZ003373', STMT_DT: '2026-07-03', STATUS_CD: 'CHASED', NOTE_TXT: null, UPDATED_BY: 'PVADMIN', UPDATED_DT: '2026-12-08 10:30' }]);
   const p = buildPositionCheckPage(src, accounts, s, state({ acct: '2038', stmt: '20260703', saved: true }));
   assert.deepEqual([p.message, p.rows![0].status, p.rows![0].note, p.rows![0].updatedBy, p.rows![0].updated], [NOTES_SAVED, 'CHASED', '', 'PVADMIN', '08/12/2026']);

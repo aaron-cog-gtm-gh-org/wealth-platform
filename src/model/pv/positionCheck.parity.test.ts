@@ -10,8 +10,10 @@ import type { SettlementsAccount, SettlementsSource } from '../settlements';
 import { buildConfirmIndex } from './mt54x';
 import { buildPositionCheckPage, saveReconNote } from './positionCheck';
 import type { PositionCheckPage, PositionCheckState } from './positionCheck';
-import { currentSession } from './session';
 import { createStore } from './store';
+
+/** The user the legacy captures sign in as (slice 006 gives the screen the signed-in session). */
+const HARNESS_USER = 'PVADMIN';
 
 const ROOT = 'fixtures/legacy/archive';
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
@@ -68,7 +70,7 @@ test('slice-004 baseline cases (SC-001)', () => {
     const st = state(all ? { acct: '2001', allDate: all[1] } : flow[c.id] ?? { acct: q.get('acct'), stmt: q.get('stmt') });
     assert.ok(get || all || flow[c.id], c.id);
     const p = buildPositionCheckPage(src, accounts, createStore(null), st), l = c.page;
-    assert.equal(l.labels.lblUser, currentSession().userName, c.id);
+    assert.equal(l.labels.lblUser, HARNESS_USER, c.id);
     assert.deepEqual(
       { message: p.message, accounts: p.accounts, acct: p.acct, dates: p.dates, date: p.date, allDates: p.allDates, allDate: p.allDate, gv: gvCells(p), gvAll: allCells(p) },
       { message: l.labels.lblMsg, accounts: opts(l.selects.ddlAcct), acct: first(l.selects.ddlAcct), dates: opts(l.selects.ddlDate), date: first(l.selects.ddlDate), allDates: opts(l.selects.ddlAllDate), allDate: first(l.selects.ddlAllDate), gv: legacyRows(l.grids.gv?.rows), gvAll: legacyRows(l.grids.gvAll?.rows) },
@@ -115,7 +117,7 @@ test('inline edit flows: update, untouched status, blank note, cancel, insert (S
         else if (step.op === 'update') {
           const r = page.rows![step.row!];
           // the browser posts the editor's values: OPEN unless picked, the note as shown unless typed
-          saveReconNote(store, page.run!.acctId, r.isin, page.run!.stmt, step.status ?? r.edit!.status, step.note ?? r.edit!.note, currentSession().userName, NOW);
+          saveReconNote(store, page.run!.acctId, r.isin, page.run!.stmt, step.status ?? r.edit!.status, step.note ?? r.edit!.note, HARNESS_USER, NOW);
           st = { ...st, edit: null, saved: true };
         }
       }
