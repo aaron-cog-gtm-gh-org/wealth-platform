@@ -1,7 +1,7 @@
 import type { Data } from '../data';
 import type { DataState, Screen, SetUiState, UiState } from '../types';
 import { buildScreens } from './screens';
-import { buildShell } from './shell';
+import { buildShell, pvClientShell } from './shell';
 
 type ScreensModel = ReturnType<typeof buildScreens>;
 
@@ -10,7 +10,8 @@ type ScreensModel = ReturnType<typeof buildScreens>;
  * state, which App never selects without data.
  */
 export function buildModel(screen: Screen, dataState: DataState, st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data | null, retry: () => void) {
-  return { ...buildShell(screen, dataState, go, data), retry, ...(data ? buildScreens(st, setState, go, data) : ({} as ScreensModel)) };
+  const screens = data ? buildScreens(st, setState, go, data) : ({} as ScreensModel);
+  return { ...buildShell(screen, dataState, go, data), ...(data ? pvClientShell(screen, screens.c360.summary) : {}), retry, ...screens };
 }
 
 export type Model = ReturnType<typeof buildModel>;

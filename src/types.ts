@@ -21,6 +21,12 @@ export interface UiState {
   /** Portfolio custody holdings: legacy ACCT_ID and `stmt` (yyyyMMdd), from `?acct=&stmt=`. */
   custodyAcct: number | null;
   custodyStmt: string | null;
+  /** 002 Client search: text of the last search (`?q=`, Session["LastClientSearch"]), null before any search. */
+  pvSearch: string | null;
+  /** 002 Client search: gv.PageIndex. */
+  pvSearchPage: number;
+  /** 002 Client 360 summary: CLIENT_ID in context (`?cid=`). */
+  pvClientId: number | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -36,6 +42,9 @@ export const INITIAL_UI_STATE: UiState = {
   rail: 'Wire',
   custodyAcct: null,
   custodyStmt: null,
+  pvSearch: null,
+  pvSearchPage: 0,
+  pvClientId: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;
