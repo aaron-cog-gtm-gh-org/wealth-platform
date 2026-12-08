@@ -1,0 +1,402 @@
+[
+  {
+    "CLIENT_ID": 1001,
+    "CLIENT_REF": "C2017-0124",
+    "CLIENT_NAME": "The Penhaligon Family Trust",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-06-15"
+  },
+  {
+    "CLIENT_ID": 1002,
+    "CLIENT_REF": "PV2041",
+    "CLIENT_NAME": "Mrs K Drummond",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2013-04-27"
+  },
+  {
+    "CLIENT_ID": 1005,
+    "CLIENT_REF": "PV3908",
+    "CLIENT_NAME": "Miss D Mcintyre",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2011-12-20"
+  },
+  {
+    "CLIENT_ID": 1006,
+    "CLIENT_REF": "PV1156",
+    "CLIENT_NAME": "The Gilchrist Family Trust",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2010-03-05"
+  },
+  {
+    "CLIENT_ID": 1009,
+    "CLIENT_REF": "C2020-0216",
+    "CLIENT_NAME": "Mr G Dunstable",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2020-11-16"
+  },
+  {
+    "CLIENT_ID": 1011,
+    "CLIENT_REF": "C2018-0374",
+    "CLIENT_NAME": "Mrs F Radford",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2018-09-03"
+  },
+  {
+    "CLIENT_ID": 1012,
+    "CLIENT_REF": "PV2566",
+    "CLIENT_NAME": "Prof J Castellan",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2011-02-11"
+  },
+  {
+    "CLIENT_ID": 1015,
+    "CLIENT_REF": "PV1497",
+    "CLIENT_NAME": "Mr N Jessop",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2013-04-12"
+  },
+  {
+    "CLIENT_ID": 1016,
+    "CLIENT_REF": "PV3278",
+    "CLIENT_NAME": "Mr S Ashworth",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2015-04-26"
+  },
+  {
+    "CLIENT_ID": 1017,
+    "CLIENT_REF": "PV3720",
+    "CLIENT_NAME": "Mr G Ormerod",
+    "ADVISER_USER_ID": 2,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2015-06-24"
+  },
+  {
+    "CLIENT_ID": 1018,
+    "CLIENT_REF": "C2017-0172",
+    "CLIENT_NAME": "Dr R Zaleski",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-05-31"
+  },
+  {
+    "CLIENT_ID": 1021,
+    "CLIENT_REF": "C2017-0038",
+    "CLIENT_NAME": "Dr H Northcott",
+    "ADVISER_USER_ID": 3,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-04-02"
+  },
+  {
+    "CLIENT_ID": 1022,
+    "CLIENT_REF": "PV2467",
+    "CLIENT_NAME": "Mr E Hollins",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-03-27"
+  },
+  {
+    "CLIENT_ID": 1025,
+    "CLIENT_REF": "PV4846",
+    "CLIENT_NAME": "Prof E Crosthwaite",
+    "ADVISER_USER_ID": 3,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2009-11-04"
+  },
+  {
+    "CLIENT_ID": 1027,
+    "CLIENT_REF": "PV4472",
+    "CLIENT_NAME": "Mr & Mrs G Anwar",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2015-11-18"
+  },
+  {
+    "CLIENT_ID": 1028,
+    "CLIENT_REF": "PV2027",
+    "CLIENT_NAME": "Miss M Whitlock",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-11-19"
+  },
+  {
+    "CLIENT_ID": 1029,
+    "CLIENT_REF": "PV1550",
+    "CLIENT_NAME": "Dr B Yeoman",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2009-04-09"
+  },
+  {
+    "CLIENT_ID": 1030,
+    "CLIENT_REF": "C2020-0388",
+    "CLIENT_NAME": "Prof T Rowntree",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "D",
+    "CREATED_DT": "2020-07-19"
+  },
+  {
+    "CLIENT_ID": 1031,
+    "CLIENT_REF": "C2019-0248",
+    "CLIENT_NAME": "Miss H Elphick",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2019-12-22"
+  },
+  {
+    "CLIENT_ID": 1032,
+    "CLIENT_REF": "C2017-0145",
+    "CLIENT_NAME": "Mrs T Bellamy",
+    "ADVISER_USER_ID": null,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-12-31"
+  },
+  {
+    "CLIENT_ID": 1033,
+    "CLIENT_REF": "PV1817",
+    "CLIENT_NAME": "Mrs A Lindqvist",
+    "ADVISER_USER_ID": 2,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2013-08-15"
+  },
+  {
+    "CLIENT_ID": 1034,
+    "CLIENT_REF": "PV1190",
+    "CLIENT_NAME": "Miss F Varga",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2013-06-12"
+  },
+  {
+    "CLIENT_ID": 1035,
+    "CLIENT_REF": "PV3420",
+    "CLIENT_NAME": "Mr P Esterhazy",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-09-06"
+  },
+  {
+    "CLIENT_ID": 1037,
+    "CLIENT_REF": "PV4733",
+    "CLIENT_NAME": "Prof H Delacourt",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2011-09-30"
+  },
+  {
+    "CLIENT_ID": 1038,
+    "CLIENT_REF": "C2017-0018",
+    "CLIENT_NAME": "The Pemberton Family Trust",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-05-20"
+  },
+  {
+    "CLIENT_ID": 1039,
+    "CLIENT_REF": "PV1815",
+    "CLIENT_NAME": "Dr W Vickery",
+    "ADVISER_USER_ID": 2,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2012-03-17"
+  },
+  {
+    "CLIENT_ID": 1040,
+    "CLIENT_REF": "PV2863",
+    "CLIENT_NAME": "Mr N Oyelaran",
+    "ADVISER_USER_ID": 3,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2010-06-07"
+  },
+  {
+    "CLIENT_ID": 1043,
+    "CLIENT_REF": "PV2404",
+    "CLIENT_NAME": "Miss R Granger",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2010-01-09"
+  },
+  {
+    "CLIENT_ID": 1044,
+    "CLIENT_REF": "C2018-0013",
+    "CLIENT_NAME": "Miss M Juniper",
+    "ADVISER_USER_ID": null,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2018-06-11"
+  },
+  {
+    "CLIENT_ID": 1047,
+    "CLIENT_REF": "PV1678",
+    "CLIENT_NAME": "Miss T Quayle",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-04-29"
+  },
+  {
+    "CLIENT_ID": 1050,
+    "CLIENT_REF": "C2020-0344",
+    "CLIENT_NAME": "Mr E Blakiston",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2020-06-12"
+  },
+  {
+    "CLIENT_ID": 1051,
+    "CLIENT_REF": "C2019-0247",
+    "CLIENT_NAME": "Mr T Lanyon",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2019-07-15"
+  },
+  {
+    "CLIENT_ID": 1052,
+    "CLIENT_REF": "C2017-0066",
+    "CLIENT_NAME": "Ms V Sandoval",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-10-27"
+  },
+  {
+    "CLIENT_ID": 1053,
+    "CLIENT_REF": "PV1482",
+    "CLIENT_NAME": "Iqbal Holdings Ltd",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2015-12-31"
+  },
+  {
+    "CLIENT_ID": 1054,
+    "CLIENT_REF": "PV1673",
+    "CLIENT_NAME": "Miss G Kilbride",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2010-09-25"
+  },
+  {
+    "CLIENT_ID": 1055,
+    "CLIENT_REF": "PV3182",
+    "CLIENT_NAME": "Mr T Underhill",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2015-09-14"
+  },
+  {
+    "CLIENT_ID": 1056,
+    "CLIENT_REF": "PV3171",
+    "CLIENT_NAME": "Mr C Brightwell",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2009-02-20"
+  },
+  {
+    "CLIENT_ID": 1059,
+    "CLIENT_REF": "C2017-0366",
+    "CLIENT_NAME": "Mrs E Tremayne",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-12-01"
+  },
+  {
+    "CLIENT_ID": 1060,
+    "CLIENT_REF": "PV4557",
+    "CLIENT_NAME": "Miss N Harcastle",
+    "ADVISER_USER_ID": 2,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2010-05-03"
+  },
+  {
+    "CLIENT_ID": 1062,
+    "CLIENT_REF": "C2019-0302",
+    "CLIENT_NAME": "Dr J Wetherall",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2019-10-08"
+  },
+  {
+    "CLIENT_ID": 1063,
+    "CLIENT_REF": "C2017-0306",
+    "CLIENT_NAME": "Dr T Okonjo",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2017-06-01"
+  },
+  {
+    "CLIENT_ID": 1064,
+    "CLIENT_REF": "C2018-0071",
+    "CLIENT_NAME": "Mrs J Ingleby",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2018-03-18"
+  },
+  {
+    "CLIENT_ID": 1067,
+    "CLIENT_REF": "C2020-0125",
+    "CLIENT_NAME": "Mrs E Haverford",
+    "ADVISER_USER_ID": null,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2020-06-27"
+  },
+  {
+    "CLIENT_ID": 1068,
+    "CLIENT_REF": "C2019-0226",
+    "CLIENT_NAME": "Mrs R Szabo",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2019-07-05"
+  },
+  {
+    "CLIENT_ID": 1070,
+    "CLIENT_REF": "PV1237",
+    "CLIENT_NAME": "Ms P Kowalczyk",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-01-22"
+  },
+  {
+    "CLIENT_ID": 1072,
+    "CLIENT_REF": "C2019-0283",
+    "CLIENT_NAME": "Mr E Marchetti",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2019-04-19"
+  },
+  {
+    "CLIENT_ID": 1073,
+    "CLIENT_REF": "PV1729",
+    "CLIENT_NAME": "Ms H Fairbairn",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2014-12-10"
+  },
+  {
+    "CLIENT_ID": 1074,
+    "CLIENT_REF": "C2020-0394",
+    "CLIENT_NAME": "Mrs S Tolland",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2020-09-14"
+  },
+  {
+    "CLIENT_ID": 1077,
+    "CLIENT_REF": "C2020-0341",
+    "CLIENT_NAME": "Miss V Chaudhry",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2020-10-02"
+  },
+  {
+    "CLIENT_ID": 1079,
+    "CLIENT_REF": "PV4814",
+    "CLIENT_NAME": "Ms R Fitzwarren",
+    "ADVISER_USER_ID": 7,
+    "STATUS_CD": "A",
+    "CREATED_DT": "2012-06-24"
+  }
+]

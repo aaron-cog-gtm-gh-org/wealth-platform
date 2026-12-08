@@ -1,0 +1,2418 @@
+[
+  {
+    "ISIN": "DE00ZZ005642",
+    "INSTR_NAME": "Ashby Property AG",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2018-05-01"
+  },
+  {
+    "ISIN": "DE00ZZ007549",
+    "INSTR_NAME": "Marrowby Software AG",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-09-11"
+  },
+  {
+    "ISIN": "DE00ZZ011376",
+    "INSTR_NAME": "Hythe Healthcare AG",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2017-02-27"
+  },
+  {
+    "ISIN": "FR00ZZ000406",
+    "INSTR_NAME": "Tavistock Shipping SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-07-04"
+  },
+  {
+    "ISIN": "FR00ZZ000596",
+    "INSTR_NAME": "Brennock Mining SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-06-24"
+  },
+  {
+    "ISIN": "FR00ZZ001586",
+    "INSTR_NAME": "Netherby Materials SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2018-01-02"
+  },
+  {
+    "ISIN": "FR00ZZ004622",
+    "INSTR_NAME": "Wexcombe Capital SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-10-05"
+  },
+  {
+    "ISIN": "FR00ZZ005546",
+    "INSTR_NAME": "Calder Healthcare SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2015-07-10"
+  },
+  {
+    "ISIN": "FR00ZZ008870",
+    "INSTR_NAME": "Quarry Utilities SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2016-03-28"
+  },
+  {
+    "ISIN": "FR00ZZ011262",
+    "INSTR_NAME": "Radcliffe Brewing SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2015-11-03"
+  },
+  {
+    "ISIN": "FR00ZZ011767",
+    "INSTR_NAME": "Northgate Engineering SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2017-04-10"
+  },
+  {
+    "ISIN": "FR00ZZ011999",
+    "INSTR_NAME": "Fenwick Media SA",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-01-16"
+  },
+  {
+    "ISIN": "GB00ZZ000031",
+    "INSTR_NAME": "Oakhanger Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4147774",
+    "ADDED_DT": "2014-09-24"
+  },
+  {
+    "ISIN": "GB00ZZ000080",
+    "INSTR_NAME": "Pellham Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7077622",
+    "ADDED_DT": "2016-03-28"
+  },
+  {
+    "ISIN": "GB00ZZ000122",
+    "INSTR_NAME": "Corvane Leisure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7004645",
+    "ADDED_DT": "2014-01-13"
+  },
+  {
+    "ISIN": "GB00ZZ000197",
+    "INSTR_NAME": "Marrowby Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5392549",
+    "ADDED_DT": "2015-03-07"
+  },
+  {
+    "ISIN": "GB00ZZ000247",
+    "INSTR_NAME": "Saltmarsh Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9171551",
+    "ADDED_DT": "2015-10-23"
+  },
+  {
+    "ISIN": "GB00ZZ000312",
+    "INSTR_NAME": "Ulverton Infrastructure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3763976",
+    "ADDED_DT": "2016-12-27"
+  },
+  {
+    "ISIN": "GB00ZZ000486",
+    "INSTR_NAME": "Draycott Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5270944",
+    "ADDED_DT": "2014-09-28"
+  },
+  {
+    "ISIN": "GB00ZZ000759",
+    "INSTR_NAME": "Quarry Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3976584",
+    "ADDED_DT": "2017-03-14"
+  },
+  {
+    "ISIN": "GB00ZZ000775",
+    "INSTR_NAME": "Larchmont Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5660199",
+    "ADDED_DT": "2015-10-25"
+  },
+  {
+    "ISIN": "GB00ZZ000809",
+    "INSTR_NAME": "Varley Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4244027",
+    "ADDED_DT": "2018-01-07"
+  },
+  {
+    "ISIN": "GB00ZZ000841",
+    "INSTR_NAME": "Garrow Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1534074",
+    "ADDED_DT": "2018-02-03"
+  },
+  {
+    "ISIN": "GB00ZZ000908",
+    "INSTR_NAME": "Alder Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3714471",
+    "ADDED_DT": "2017-09-17"
+  },
+  {
+    "ISIN": "GB00ZZ000981",
+    "INSTR_NAME": "Wexcombe Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1402366",
+    "ADDED_DT": "2015-04-17"
+  },
+  {
+    "ISIN": "GB00ZZ001039",
+    "INSTR_NAME": "Oakhanger Infrastructure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5348309",
+    "ADDED_DT": "2015-01-10"
+  },
+  {
+    "ISIN": "GB00ZZ001088",
+    "INSTR_NAME": "Kirkwall Minerals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3450044",
+    "ADDED_DT": "2016-07-07"
+  },
+  {
+    "ISIN": "GB00ZZ001153",
+    "INSTR_NAME": "Northfield Minerals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1792085",
+    "ADDED_DT": "2013-11-13"
+  },
+  {
+    "ISIN": "GB00ZZ001203",
+    "INSTR_NAME": "Westray Energy PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1065522",
+    "ADDED_DT": "2015-10-29"
+  },
+  {
+    "ISIN": "GB00ZZ001328",
+    "INSTR_NAME": "Ulverton Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6938034",
+    "ADDED_DT": "2018-01-17"
+  },
+  {
+    "ISIN": "GB00ZZ001344",
+    "INSTR_NAME": "Hythe Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3157758",
+    "ADDED_DT": "2016-05-15"
+  },
+  {
+    "ISIN": "GB00ZZ001377",
+    "INSTR_NAME": "Ashby Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4285946",
+    "ADDED_DT": "2014-08-22"
+  },
+  {
+    "ISIN": "GB00ZZ001500",
+    "INSTR_NAME": "Ashby Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5515708",
+    "ADDED_DT": "2013-07-30"
+  },
+  {
+    "ISIN": "GB00ZZ001559",
+    "INSTR_NAME": "Marrowby Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5917321",
+    "ADDED_DT": "2013-11-28"
+  },
+  {
+    "ISIN": "GB00ZZ001674",
+    "INSTR_NAME": "Merrion Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9266738",
+    "ADDED_DT": "2016-12-28"
+  },
+  {
+    "ISIN": "GB00ZZ001708",
+    "INSTR_NAME": "Orwell Insurance PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1760249",
+    "ADDED_DT": "2018-01-03"
+  },
+  {
+    "ISIN": "GB00ZZ001732",
+    "INSTR_NAME": "Westray Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4428229",
+    "ADDED_DT": "2014-06-15"
+  },
+  {
+    "ISIN": "GB00ZZ001740",
+    "INSTR_NAME": "Glenrith Aerospace PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6430690",
+    "ADDED_DT": "2017-11-01"
+  },
+  {
+    "ISIN": "GB00ZZ001765",
+    "INSTR_NAME": "Hythe Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3274831",
+    "ADDED_DT": "2017-10-13"
+  },
+  {
+    "ISIN": "GB00ZZ001815",
+    "INSTR_NAME": "Ulverton Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1904723",
+    "ADDED_DT": "2014-09-12"
+  },
+  {
+    "ISIN": "GB00ZZ001906",
+    "INSTR_NAME": "Corvane Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8344887",
+    "ADDED_DT": "2016-10-01"
+  },
+  {
+    "ISIN": "GB00ZZ001930",
+    "INSTR_NAME": "Orwell Shipping PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3216977",
+    "ADDED_DT": "2014-08-25"
+  },
+  {
+    "ISIN": "GB00ZZ002011",
+    "INSTR_NAME": "Dunmore Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8137926",
+    "ADDED_DT": "2018-04-11"
+  },
+  {
+    "ISIN": "GB00ZZ002102",
+    "INSTR_NAME": "Orwell Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0764015",
+    "ADDED_DT": "2015-07-16"
+  },
+  {
+    "ISIN": "GB00ZZ002185",
+    "INSTR_NAME": "Quarry Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8342520",
+    "ADDED_DT": "2017-12-12"
+  },
+  {
+    "ISIN": "GB00ZZ002276",
+    "INSTR_NAME": "Bramwell Chemicals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8696175",
+    "ADDED_DT": "2013-09-13"
+  },
+  {
+    "ISIN": "GB00ZZ002334",
+    "INSTR_NAME": "Garrow Media PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2533592",
+    "ADDED_DT": "2015-02-26"
+  },
+  {
+    "ISIN": "GB00ZZ002417",
+    "INSTR_NAME": "Brennock Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0090784",
+    "ADDED_DT": "2017-11-08"
+  },
+  {
+    "ISIN": "GB00ZZ002508",
+    "INSTR_NAME": "Orwell Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1030410",
+    "ADDED_DT": "2016-08-16"
+  },
+  {
+    "ISIN": "GB00ZZ002573",
+    "INSTR_NAME": "Hythe Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3398726",
+    "ADDED_DT": "2017-05-16"
+  },
+  {
+    "ISIN": "GB00ZZ002631",
+    "INSTR_NAME": "Larchmont Foods PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4874139",
+    "ADDED_DT": "2016-06-18"
+  },
+  {
+    "ISIN": "GB00ZZ002847",
+    "INSTR_NAME": "Quarry Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5379112",
+    "ADDED_DT": "2014-09-18"
+  },
+  {
+    "ISIN": "GB00ZZ002862",
+    "INSTR_NAME": "Upwood Aerospace PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1322814",
+    "ADDED_DT": "2013-12-10"
+  },
+  {
+    "ISIN": "GB00ZZ002870",
+    "INSTR_NAME": "Bramwell Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8346200",
+    "ADDED_DT": "2015-11-29"
+  },
+  {
+    "ISIN": "GB00ZZ002938",
+    "INSTR_NAME": "Wexcombe Energy PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3921751",
+    "ADDED_DT": "2017-09-27"
+  },
+  {
+    "ISIN": "GB00ZZ002961",
+    "INSTR_NAME": "Ulverton Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3604552",
+    "ADDED_DT": "2014-03-01"
+  },
+  {
+    "ISIN": "GB00ZZ003001",
+    "INSTR_NAME": "Elstree Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4026131",
+    "ADDED_DT": "2015-10-25"
+  },
+  {
+    "ISIN": "GB00ZZ003027",
+    "INSTR_NAME": "Hythe Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5783495",
+    "ADDED_DT": "2016-07-28"
+  },
+  {
+    "ISIN": "GB00ZZ003092",
+    "INSTR_NAME": "Pellham Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1081274",
+    "ADDED_DT": "2018-05-05"
+  },
+  {
+    "ISIN": "GB00ZZ003126",
+    "INSTR_NAME": "Fenwick Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4234771",
+    "ADDED_DT": "2018-02-13"
+  },
+  {
+    "ISIN": "GB00ZZ003191",
+    "INSTR_NAME": "Dunmore Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4258800",
+    "ADDED_DT": "2016-01-26"
+  },
+  {
+    "ISIN": "GB00ZZ003225",
+    "INSTR_NAME": "Halsey Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8810207",
+    "ADDED_DT": "2015-05-31"
+  },
+  {
+    "ISIN": "GB00ZZ003266",
+    "INSTR_NAME": "Harlow Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5423518",
+    "ADDED_DT": "2017-05-14"
+  },
+  {
+    "ISIN": "GB00ZZ003373",
+    "INSTR_NAME": "Foxley Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9737818",
+    "ADDED_DT": "2016-10-30"
+  },
+  {
+    "ISIN": "GB00ZZ003456",
+    "INSTR_NAME": "Kestwick Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2688827",
+    "ADDED_DT": "2015-09-16"
+  },
+  {
+    "ISIN": "GB00ZZ003530",
+    "INSTR_NAME": "Ingram Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4062291",
+    "ADDED_DT": "2015-07-14"
+  },
+  {
+    "ISIN": "GB00ZZ003712",
+    "INSTR_NAME": "Yardley Mining PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4495605",
+    "ADDED_DT": "2016-05-21"
+  },
+  {
+    "ISIN": "GB00ZZ003761",
+    "INSTR_NAME": "Northfield Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8396699",
+    "ADDED_DT": "2016-09-18"
+  },
+  {
+    "ISIN": "GB00ZZ003779",
+    "INSTR_NAME": "Ulverton Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9285335",
+    "ADDED_DT": "2013-08-22"
+  },
+  {
+    "ISIN": "GB00ZZ003845",
+    "INSTR_NAME": "Oakhanger Shipping PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1169236",
+    "ADDED_DT": "2018-01-25"
+  },
+  {
+    "ISIN": "GB00ZZ003936",
+    "INSTR_NAME": "Dunmore Healthcare PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4978230",
+    "ADDED_DT": "2014-06-13"
+  },
+  {
+    "ISIN": "GB00ZZ004017",
+    "INSTR_NAME": "Fenwick Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5704558",
+    "ADDED_DT": "2018-03-17"
+  },
+  {
+    "ISIN": "GB00ZZ004066",
+    "INSTR_NAME": "Upwood Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1289673",
+    "ADDED_DT": "2018-03-19"
+  },
+  {
+    "ISIN": "GB00ZZ004124",
+    "INSTR_NAME": "Calder Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7759439",
+    "ADDED_DT": "2015-01-01"
+  },
+  {
+    "ISIN": "GB00ZZ004157",
+    "INSTR_NAME": "Tavistock Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7123007",
+    "ADDED_DT": "2014-10-22"
+  },
+  {
+    "ISIN": "GB00ZZ004249",
+    "INSTR_NAME": "Stanmoor Leisure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1372159",
+    "ADDED_DT": "2014-06-15"
+  },
+  {
+    "ISIN": "GB00ZZ004389",
+    "INSTR_NAME": "Halsey Retail PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6900737",
+    "ADDED_DT": "2013-11-08"
+  },
+  {
+    "ISIN": "GB00ZZ004439",
+    "INSTR_NAME": "Kirkwall Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2016705",
+    "ADDED_DT": "2017-07-10"
+  },
+  {
+    "ISIN": "GB00ZZ004462",
+    "INSTR_NAME": "Kirkwall Foods PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2407717",
+    "ADDED_DT": "2013-12-17"
+  },
+  {
+    "ISIN": "GB00ZZ004678",
+    "INSTR_NAME": "Tavistock Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5151185",
+    "ADDED_DT": "2015-06-04"
+  },
+  {
+    "ISIN": "GB00ZZ004694",
+    "INSTR_NAME": "Alder Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6235482",
+    "ADDED_DT": "2013-06-15"
+  },
+  {
+    "ISIN": "GB00ZZ004744",
+    "INSTR_NAME": "Oakhanger Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5680752",
+    "ADDED_DT": "2017-09-26"
+  },
+  {
+    "ISIN": "GB00ZZ004777",
+    "INSTR_NAME": "Garrow Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2384292",
+    "ADDED_DT": "2017-11-03"
+  },
+  {
+    "ISIN": "GB00ZZ004827",
+    "INSTR_NAME": "Varley Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3949256",
+    "ADDED_DT": "2014-07-22"
+  },
+  {
+    "ISIN": "GB00ZZ004892",
+    "INSTR_NAME": "Harlow Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9374474",
+    "ADDED_DT": "2016-08-20"
+  },
+  {
+    "ISIN": "GB00ZZ004967",
+    "INSTR_NAME": "Draycott Insurance PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1683771",
+    "ADDED_DT": "2013-07-30"
+  },
+  {
+    "ISIN": "GB00ZZ005022",
+    "INSTR_NAME": "Yardley Industrial PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3796824",
+    "ADDED_DT": "2015-02-09"
+  },
+  {
+    "ISIN": "GB00ZZ005097",
+    "INSTR_NAME": "Pellham Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2824873",
+    "ADDED_DT": "2017-03-27"
+  },
+  {
+    "ISIN": "GB00ZZ005188",
+    "INSTR_NAME": "Kirkwall Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6878659",
+    "ADDED_DT": "2016-09-20"
+  },
+  {
+    "ISIN": "GB00ZZ005196",
+    "INSTR_NAME": "Kirkwall Insurance PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1667886",
+    "ADDED_DT": "2013-09-24"
+  },
+  {
+    "ISIN": "GB00ZZ005253",
+    "INSTR_NAME": "Calder Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8384196",
+    "ADDED_DT": "2015-02-15"
+  },
+  {
+    "ISIN": "GB00ZZ005261",
+    "INSTR_NAME": "Thornbury Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5774169",
+    "ADDED_DT": "2013-09-14"
+  },
+  {
+    "ISIN": "GB00ZZ005352",
+    "INSTR_NAME": "Ingram Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0171762",
+    "ADDED_DT": "2014-12-29"
+  },
+  {
+    "ISIN": "GB00ZZ005410",
+    "INSTR_NAME": "Foxley Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9939320",
+    "ADDED_DT": "2014-02-19"
+  },
+  {
+    "ISIN": "GB00ZZ005444",
+    "INSTR_NAME": "Dunmore Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7537625",
+    "ADDED_DT": "2017-03-23"
+  },
+  {
+    "ISIN": "GB00ZZ005469",
+    "INSTR_NAME": "Netherby Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7455841",
+    "ADDED_DT": "2017-03-19"
+  },
+  {
+    "ISIN": "GB00ZZ005626",
+    "INSTR_NAME": "Orwell Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3968494",
+    "ADDED_DT": "2014-04-16"
+  },
+  {
+    "ISIN": "GB00ZZ005659",
+    "INSTR_NAME": "Merrion Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0622954",
+    "ADDED_DT": "2015-06-21"
+  },
+  {
+    "ISIN": "GB00ZZ005741",
+    "INSTR_NAME": "Dunmore Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9573381",
+    "ADDED_DT": "2015-06-03"
+  },
+  {
+    "ISIN": "GB00ZZ005923",
+    "INSTR_NAME": "Orwell Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0745112",
+    "ADDED_DT": "2015-10-12"
+  },
+  {
+    "ISIN": "GB00ZZ006053",
+    "INSTR_NAME": "Bramwell Aerospace PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0756155",
+    "ADDED_DT": "2014-08-17"
+  },
+  {
+    "ISIN": "GB00ZZ006111",
+    "INSTR_NAME": "Iverly Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9898188",
+    "ADDED_DT": "2018-05-26"
+  },
+  {
+    "ISIN": "GB00ZZ006152",
+    "INSTR_NAME": "Orwell Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8214104",
+    "ADDED_DT": "2014-10-08"
+  },
+  {
+    "ISIN": "GB00ZZ006160",
+    "INSTR_NAME": "Oakhanger Retail PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4019916",
+    "ADDED_DT": "2015-03-05"
+  },
+  {
+    "ISIN": "GB00ZZ006228",
+    "INSTR_NAME": "Stanmoor Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4481758",
+    "ADDED_DT": "2016-12-06"
+  },
+  {
+    "ISIN": "GB00ZZ006319",
+    "INSTR_NAME": "Thornbury Insurance PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2224219",
+    "ADDED_DT": "2013-08-24"
+  },
+  {
+    "ISIN": "GB00ZZ006343",
+    "INSTR_NAME": "Upwood Mining PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1297586",
+    "ADDED_DT": "2017-10-19"
+  },
+  {
+    "ISIN": "GB00ZZ006368",
+    "INSTR_NAME": "Iverly Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6581164",
+    "ADDED_DT": "2017-04-09"
+  },
+  {
+    "ISIN": "GB00ZZ006459",
+    "INSTR_NAME": "Halsey Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6161860",
+    "ADDED_DT": "2015-01-02"
+  },
+  {
+    "ISIN": "GB00ZZ006491",
+    "INSTR_NAME": "Eskdale Aerospace PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9400643",
+    "ADDED_DT": "2017-06-19"
+  },
+  {
+    "ISIN": "GB00ZZ006541",
+    "INSTR_NAME": "Halsey Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4685804",
+    "ADDED_DT": "2014-06-28"
+  },
+  {
+    "ISIN": "GB00ZZ006624",
+    "INSTR_NAME": "Bramwell Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5517874",
+    "ADDED_DT": "2017-03-22"
+  },
+  {
+    "ISIN": "GB00ZZ006665",
+    "INSTR_NAME": "Northfield Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2707323",
+    "ADDED_DT": "2016-07-18"
+  },
+  {
+    "ISIN": "GB00ZZ006764",
+    "INSTR_NAME": "Rendle Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5742907",
+    "ADDED_DT": "2017-12-08"
+  },
+  {
+    "ISIN": "GB00ZZ006848",
+    "INSTR_NAME": "Yardley Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8603693",
+    "ADDED_DT": "2017-01-27"
+  },
+  {
+    "ISIN": "GB00ZZ006863",
+    "INSTR_NAME": "Ulverton Insurance PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8008753",
+    "ADDED_DT": "2014-04-27"
+  },
+  {
+    "ISIN": "GB00ZZ006905",
+    "INSTR_NAME": "Ashby Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1506278",
+    "ADDED_DT": "2014-01-22"
+  },
+  {
+    "ISIN": "GB00ZZ006947",
+    "INSTR_NAME": "Dunmore Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1577863",
+    "ADDED_DT": "2016-12-28"
+  },
+  {
+    "ISIN": "GB00ZZ007051",
+    "INSTR_NAME": "Pellham Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8149028",
+    "ADDED_DT": "2015-09-20"
+  },
+  {
+    "ISIN": "GB00ZZ007127",
+    "INSTR_NAME": "Netherby Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5522247",
+    "ADDED_DT": "2016-06-15"
+  },
+  {
+    "ISIN": "GB00ZZ007143",
+    "INSTR_NAME": "Stanmoor Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4051473",
+    "ADDED_DT": "2013-12-04"
+  },
+  {
+    "ISIN": "GB00ZZ007168",
+    "INSTR_NAME": "Oakhanger Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9521665",
+    "ADDED_DT": "2016-10-18"
+  },
+  {
+    "ISIN": "GB00ZZ007275",
+    "INSTR_NAME": "Kestwick Media PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9142760",
+    "ADDED_DT": "2013-09-13"
+  },
+  {
+    "ISIN": "GB00ZZ007440",
+    "INSTR_NAME": "Draycott Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2674286",
+    "ADDED_DT": "2016-12-06"
+  },
+  {
+    "ISIN": "GB00ZZ007499",
+    "INSTR_NAME": "Kestwick Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5010676",
+    "ADDED_DT": "2014-12-28"
+  },
+  {
+    "ISIN": "GB00ZZ007523",
+    "INSTR_NAME": "Northgate Foods PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9570663",
+    "ADDED_DT": "2014-01-08"
+  },
+  {
+    "ISIN": "GB00ZZ007630",
+    "INSTR_NAME": "Larchmont Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3664318",
+    "ADDED_DT": "2018-02-17"
+  },
+  {
+    "ISIN": "GB00ZZ007663",
+    "INSTR_NAME": "Hythe Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1403920",
+    "ADDED_DT": "2015-06-21"
+  },
+  {
+    "ISIN": "GB00ZZ007747",
+    "INSTR_NAME": "Upwood Shipping PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4737028",
+    "ADDED_DT": "2015-03-14"
+  },
+  {
+    "ISIN": "GB00ZZ007804",
+    "INSTR_NAME": "Thornbury Leisure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8739726",
+    "ADDED_DT": "2017-06-21"
+  },
+  {
+    "ISIN": "GB00ZZ007820",
+    "INSTR_NAME": "Northgate Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9334750",
+    "ADDED_DT": "2014-03-24"
+  },
+  {
+    "ISIN": "GB00ZZ007911",
+    "INSTR_NAME": "Dunmore Pharma PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1750803",
+    "ADDED_DT": "2015-07-22"
+  },
+  {
+    "ISIN": "GB00ZZ007960",
+    "INSTR_NAME": "Quarry Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3998079",
+    "ADDED_DT": "2017-05-23"
+  },
+  {
+    "ISIN": "GB00ZZ007986",
+    "INSTR_NAME": "Quarry Media PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6248202",
+    "ADDED_DT": "2017-10-16"
+  },
+  {
+    "ISIN": "GB00ZZ007994",
+    "INSTR_NAME": "Saltmarsh Media PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2964493",
+    "ADDED_DT": "2014-04-02"
+  },
+  {
+    "ISIN": "GB00ZZ008067",
+    "INSTR_NAME": "Merrion Software PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7902215",
+    "ADDED_DT": "2017-08-29"
+  },
+  {
+    "ISIN": "GB00ZZ008257",
+    "INSTR_NAME": "Ingram Pharma PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3357758",
+    "ADDED_DT": "2017-09-24"
+  },
+  {
+    "ISIN": "GB00ZZ008323",
+    "INSTR_NAME": "Draycott Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1252224",
+    "ADDED_DT": "2018-03-11"
+  },
+  {
+    "ISIN": "GB00ZZ008356",
+    "INSTR_NAME": "Eskdale Systems PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1704426",
+    "ADDED_DT": "2017-09-08"
+  },
+  {
+    "ISIN": "GB00ZZ008398",
+    "INSTR_NAME": "Elstree Healthcare PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4339825",
+    "ADDED_DT": "2014-10-07"
+  },
+  {
+    "ISIN": "GB00ZZ008422",
+    "INSTR_NAME": "Larchmont Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5256204",
+    "ADDED_DT": "2013-09-23"
+  },
+  {
+    "ISIN": "GB00ZZ008497",
+    "INSTR_NAME": "Brennock Telecom PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0372643",
+    "ADDED_DT": "2016-06-30"
+  },
+  {
+    "ISIN": "GB00ZZ008562",
+    "INSTR_NAME": "Halsey Pharma PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9288956",
+    "ADDED_DT": "2017-09-28"
+  },
+  {
+    "ISIN": "GB00ZZ008588",
+    "INSTR_NAME": "Saltmarsh Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5942210",
+    "ADDED_DT": "2015-08-01"
+  },
+  {
+    "ISIN": "GB00ZZ008638",
+    "INSTR_NAME": "Netherby Chemicals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7017048",
+    "ADDED_DT": "2017-03-13"
+  },
+  {
+    "ISIN": "GB00ZZ008786",
+    "INSTR_NAME": "Wexcombe Pharma PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4434731",
+    "ADDED_DT": "2017-02-25"
+  },
+  {
+    "ISIN": "GB00ZZ008935",
+    "INSTR_NAME": "Lowther Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8074579",
+    "ADDED_DT": "2015-07-22"
+  },
+  {
+    "ISIN": "GB00ZZ009024",
+    "INSTR_NAME": "Tavistock Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6434349",
+    "ADDED_DT": "2015-01-28"
+  },
+  {
+    "ISIN": "GB00ZZ009107",
+    "INSTR_NAME": "Kirkwall Materials PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4258429",
+    "ADDED_DT": "2016-06-20"
+  },
+  {
+    "ISIN": "GB00ZZ009164",
+    "INSTR_NAME": "Radcliffe Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5249267",
+    "ADDED_DT": "2017-03-01"
+  },
+  {
+    "ISIN": "GB00ZZ009313",
+    "INSTR_NAME": "Varley Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6046123",
+    "ADDED_DT": "2015-12-30"
+  },
+  {
+    "ISIN": "GB00ZZ009446",
+    "INSTR_NAME": "Quarry Infrastructure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6625942",
+    "ADDED_DT": "2014-08-31"
+  },
+  {
+    "ISIN": "GB00ZZ009487",
+    "INSTR_NAME": "Netherby Retail PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8889095",
+    "ADDED_DT": "2014-09-05"
+  },
+  {
+    "ISIN": "GB00ZZ009586",
+    "INSTR_NAME": "Garrow Energy PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8258573",
+    "ADDED_DT": "2015-12-11"
+  },
+  {
+    "ISIN": "GB00ZZ009669",
+    "INSTR_NAME": "Bramwell Industrial PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0700275",
+    "ADDED_DT": "2016-10-24"
+  },
+  {
+    "ISIN": "GB00ZZ009693",
+    "INSTR_NAME": "Halsey Infrastructure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1668817",
+    "ADDED_DT": "2014-03-23"
+  },
+  {
+    "ISIN": "GB00ZZ009719",
+    "INSTR_NAME": "Ulverton Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6069221",
+    "ADDED_DT": "2015-07-06"
+  },
+  {
+    "ISIN": "GB00ZZ009792",
+    "INSTR_NAME": "Alder Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2772087",
+    "ADDED_DT": "2015-07-11"
+  },
+  {
+    "ISIN": "GB00ZZ009875",
+    "INSTR_NAME": "Rendle Healthcare PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5503555",
+    "ADDED_DT": "2016-03-17"
+  },
+  {
+    "ISIN": "GB00ZZ009958",
+    "INSTR_NAME": "Thornbury Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0598509",
+    "ADDED_DT": "2015-10-15"
+  },
+  {
+    "ISIN": "GB00ZZ010014",
+    "INSTR_NAME": "Harlow Brewing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0448173",
+    "ADDED_DT": "2014-03-28"
+  },
+  {
+    "ISIN": "GB00ZZ010048",
+    "INSTR_NAME": "Varley Holdings PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2005736",
+    "ADDED_DT": "2016-09-25"
+  },
+  {
+    "ISIN": "GB00ZZ010105",
+    "INSTR_NAME": "Lowther Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1601979",
+    "ADDED_DT": "2015-05-31"
+  },
+  {
+    "ISIN": "GB00ZZ010113",
+    "INSTR_NAME": "Wexcombe Chemicals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9955209",
+    "ADDED_DT": "2014-11-10"
+  },
+  {
+    "ISIN": "GB00ZZ010196",
+    "INSTR_NAME": "Ashby Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1477983",
+    "ADDED_DT": "2017-04-14"
+  },
+  {
+    "ISIN": "GB00ZZ010287",
+    "INSTR_NAME": "Rendle Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1594918",
+    "ADDED_DT": "2017-05-11"
+  },
+  {
+    "ISIN": "GB00ZZ010295",
+    "INSTR_NAME": "Quarry Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5379948",
+    "ADDED_DT": "2013-06-20"
+  },
+  {
+    "ISIN": "GB00ZZ010352",
+    "INSTR_NAME": "Westray Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6734310",
+    "ADDED_DT": "2015-05-16"
+  },
+  {
+    "ISIN": "GB00ZZ010402",
+    "INSTR_NAME": "Oakhanger Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7786575",
+    "ADDED_DT": "2017-02-24"
+  },
+  {
+    "ISIN": "GB00ZZ010568",
+    "INSTR_NAME": "Glenrith Leisure PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8740233",
+    "ADDED_DT": "2014-11-18"
+  },
+  {
+    "ISIN": "GB00ZZ010634",
+    "INSTR_NAME": "Westray Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6940866",
+    "ADDED_DT": "2014-10-09"
+  },
+  {
+    "ISIN": "GB00ZZ010683",
+    "INSTR_NAME": "Draycott Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "4390412",
+    "ADDED_DT": "2015-06-13"
+  },
+  {
+    "ISIN": "GB00ZZ010766",
+    "INSTR_NAME": "Ashby Technologies PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1252504",
+    "ADDED_DT": "2017-06-12"
+  },
+  {
+    "ISIN": "GB00ZZ010782",
+    "INSTR_NAME": "Dunmore Housing PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "8530496",
+    "ADDED_DT": "2015-03-07"
+  },
+  {
+    "ISIN": "GB00ZZ010949",
+    "INSTR_NAME": "Tavistock Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "6001355",
+    "ADDED_DT": "2013-12-27"
+  },
+  {
+    "ISIN": "GB00ZZ011095",
+    "INSTR_NAME": "Larchmont Capital PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1612401",
+    "ADDED_DT": "2017-01-28"
+  },
+  {
+    "ISIN": "GB00ZZ011137",
+    "INSTR_NAME": "Eskdale Minerals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3596186",
+    "ADDED_DT": "2018-05-16"
+  },
+  {
+    "ISIN": "GB00ZZ011178",
+    "INSTR_NAME": "Ashby Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "0804443",
+    "ADDED_DT": "2014-10-17"
+  },
+  {
+    "ISIN": "GB00ZZ011236",
+    "INSTR_NAME": "Thornbury Chemicals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3709176",
+    "ADDED_DT": "2013-10-15"
+  },
+  {
+    "ISIN": "GB00ZZ011350",
+    "INSTR_NAME": "Rendle Industrial PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2621472",
+    "ADDED_DT": "2015-10-22"
+  },
+  {
+    "ISIN": "GB00ZZ011384",
+    "INSTR_NAME": "Saltmarsh Shipping PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5200134",
+    "ADDED_DT": "2016-08-24"
+  },
+  {
+    "ISIN": "GB00ZZ011400",
+    "INSTR_NAME": "Glenrith Property PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "1544222",
+    "ADDED_DT": "2016-09-12"
+  },
+  {
+    "ISIN": "GB00ZZ011434",
+    "INSTR_NAME": "Alder Foods PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7386541",
+    "ADDED_DT": "2014-10-26"
+  },
+  {
+    "ISIN": "GB00ZZ011459",
+    "INSTR_NAME": "Lowther Utilities PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "3493329",
+    "ADDED_DT": "2013-08-06"
+  },
+  {
+    "ISIN": "GB00ZZ011517",
+    "INSTR_NAME": "Penrith Healthcare PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9764129",
+    "ADDED_DT": "2015-05-26"
+  },
+  {
+    "ISIN": "GB00ZZ011590",
+    "INSTR_NAME": "Harlow Minerals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7108375",
+    "ADDED_DT": "2014-02-25"
+  },
+  {
+    "ISIN": "GB00ZZ011681",
+    "INSTR_NAME": "Draycott Logistics PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "2196196",
+    "ADDED_DT": "2014-04-11"
+  },
+  {
+    "ISIN": "GB00ZZ011715",
+    "INSTR_NAME": "Foxley Media PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9199572",
+    "ADDED_DT": "2013-07-15"
+  },
+  {
+    "ISIN": "GB00ZZ011749",
+    "INSTR_NAME": "Oakhanger Networks PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7279602",
+    "ADDED_DT": "2016-06-02"
+  },
+  {
+    "ISIN": "GB00ZZ011772",
+    "INSTR_NAME": "Kestwick Chemicals PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7504172",
+    "ADDED_DT": "2014-04-11"
+  },
+  {
+    "ISIN": "GB00ZZ011897",
+    "INSTR_NAME": "Eskdale Water PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "5659184",
+    "ADDED_DT": "2016-01-27"
+  },
+  {
+    "ISIN": "GB00ZZ011962",
+    "INSTR_NAME": "Marrowby Engineering PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7611453",
+    "ADDED_DT": "2017-12-27"
+  },
+  {
+    "ISIN": "GB00ZZ012077",
+    "INSTR_NAME": "Eskdale Foods PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "9185443",
+    "ADDED_DT": "2015-04-06"
+  },
+  {
+    "ISIN": "GB00ZZ012168",
+    "INSTR_NAME": "Yardley Energy PLC Ord",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "GBP",
+    "SEDOL": "7843371",
+    "ADDED_DT": "2016-02-01"
+  },
+  {
+    "ISIN": "GB00ZZ012309",
+    "INSTR_NAME": "Bellmere Multi Asset Balanced Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-05-08"
+  },
+  {
+    "ISIN": "GB00ZZ012432",
+    "INSTR_NAME": "Hallam Asian Opportunities Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-12-21"
+  },
+  {
+    "ISIN": "GB00ZZ012549",
+    "INSTR_NAME": "Greystoke Sterling Corporate Bond Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-06-25"
+  },
+  {
+    "ISIN": "GB00ZZ012614",
+    "INSTR_NAME": "Dovecote Sterling Corporate Bond Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-23"
+  },
+  {
+    "ISIN": "GB00ZZ012739",
+    "INSTR_NAME": "Carrick UK Index Tracker Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-05-01"
+  },
+  {
+    "ISIN": "GB00ZZ012804",
+    "INSTR_NAME": "Bellmere Asian Opportunities Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-02"
+  },
+  {
+    "ISIN": "GB00ZZ013075",
+    "INSTR_NAME": "Ashgrove North American Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-06-15"
+  },
+  {
+    "ISIN": "GB00ZZ013232",
+    "INSTR_NAME": "Carrick Strategic Bond Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-03-07"
+  },
+  {
+    "ISIN": "GB00ZZ013349",
+    "INSTR_NAME": "Fairholme Emerging Markets Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-09-06"
+  },
+  {
+    "ISIN": "GB00ZZ013711",
+    "INSTR_NAME": "Fairholme UK Smaller Companies Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-08-03"
+  },
+  {
+    "ISIN": "GB00ZZ013786",
+    "INSTR_NAME": "Dovecote Strategic Bond Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-03-03"
+  },
+  {
+    "ISIN": "GB00ZZ013802",
+    "INSTR_NAME": "Greystoke Cautious Managed Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-08-16"
+  },
+  {
+    "ISIN": "GB00ZZ013935",
+    "INSTR_NAME": "Elmhurst Japan Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-11-27"
+  },
+  {
+    "ISIN": "GB00ZZ014131",
+    "INSTR_NAME": "Carrick Global Growth Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-10-08"
+  },
+  {
+    "ISIN": "IE00ZZ000663",
+    "INSTR_NAME": "Larchmont Capital PLC",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2015-08-26"
+  },
+  {
+    "ISIN": "IE00ZZ007437",
+    "INSTR_NAME": "Thornbury Mining PLC",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2016-06-05"
+  },
+  {
+    "ISIN": "IE00ZZ009375",
+    "INSTR_NAME": "Lowther Telecom PLC",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2015-05-21"
+  },
+  {
+    "ISIN": "IE00ZZ010514",
+    "INSTR_NAME": "Ashby Media PLC",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2017-09-18"
+  },
+  {
+    "ISIN": "IE00ZZ010993",
+    "INSTR_NAME": "Orwell Networks PLC",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2016-11-06"
+  },
+  {
+    "ISIN": "IE00ZZ012221",
+    "INSTR_NAME": "Dovecote UK Index Tracker Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-07-18"
+  },
+  {
+    "ISIN": "IE00ZZ012387",
+    "INSTR_NAME": "Fairholme Sterling Corporate Bond Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-07-28"
+  },
+  {
+    "ISIN": "IE00ZZ012536",
+    "INSTR_NAME": "Dovecote Sterling Corporate Bond Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-05-02"
+  },
+  {
+    "ISIN": "IE00ZZ012643",
+    "INSTR_NAME": "Elmhurst Global Growth Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-02-05"
+  },
+  {
+    "ISIN": "IE00ZZ012841",
+    "INSTR_NAME": "Bellmere Sterling Corporate Bond Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-08-24"
+  },
+  {
+    "ISIN": "IE00ZZ012932",
+    "INSTR_NAME": "Bellmere Multi Asset Balanced Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-08-11"
+  },
+  {
+    "ISIN": "IE00ZZ013013",
+    "INSTR_NAME": "Bellmere Strategic Bond Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-03-30"
+  },
+  {
+    "ISIN": "IE00ZZ013054",
+    "INSTR_NAME": "Bellmere UK Smaller Companies Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-04-07"
+  },
+  {
+    "ISIN": "IE00ZZ013252",
+    "INSTR_NAME": "Ashgrove Global Growth Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-01-24"
+  },
+  {
+    "ISIN": "IE00ZZ013328",
+    "INSTR_NAME": "Fairholme Cautious Managed Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-03"
+  },
+  {
+    "ISIN": "IE00ZZ013625",
+    "INSTR_NAME": "Greystoke North American Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-02-15"
+  },
+  {
+    "ISIN": "IE00ZZ013690",
+    "INSTR_NAME": "Elmhurst Sterling Corporate Bond Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-07"
+  },
+  {
+    "ISIN": "IE00ZZ013815",
+    "INSTR_NAME": "Elmhurst Japan Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-10-07"
+  },
+  {
+    "ISIN": "IE00ZZ013849",
+    "INSTR_NAME": "Bellmere North American Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-08-08"
+  },
+  {
+    "ISIN": "IE00ZZ014052",
+    "INSTR_NAME": "Greystoke UK Smaller Companies Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-07-12"
+  },
+  {
+    "ISIN": "IE00ZZ014177",
+    "INSTR_NAME": "Dovecote Global Property Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-08-03"
+  },
+  {
+    "ISIN": "LU00ZZ012291",
+    "INSTR_NAME": "Dovecote Multi Asset Balanced Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-10-15"
+  },
+  {
+    "ISIN": "LU00ZZ012440",
+    "INSTR_NAME": "Fairholme Multi Asset Balanced Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-01-13"
+  },
+  {
+    "ISIN": "LU00ZZ012622",
+    "INSTR_NAME": "Elmhurst UK Equity Income Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2013-10-20"
+  },
+  {
+    "ISIN": "LU00ZZ013166",
+    "INSTR_NAME": "Dovecote Emerging Markets Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-09-24"
+  },
+  {
+    "ISIN": "LU00ZZ013430",
+    "INSTR_NAME": "Bellmere Multi Asset Balanced Fund R Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2018-02-21"
+  },
+  {
+    "ISIN": "LU00ZZ013455",
+    "INSTR_NAME": "Fairholme UK Smaller Companies Fund Inc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-06-11"
+  },
+  {
+    "ISIN": "LU00ZZ013521",
+    "INSTR_NAME": "Elmhurst Multi Asset Balanced Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2018-01-31"
+  },
+  {
+    "ISIN": "LU00ZZ013604",
+    "INSTR_NAME": "Elmhurst UK Smaller Companies Fund Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-08-01"
+  },
+  {
+    "ISIN": "LU00ZZ014008",
+    "INSTR_NAME": "Bellmere Asian Opportunities Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-07-06"
+  },
+  {
+    "ISIN": "LU00ZZ014180",
+    "INSTR_NAME": "Greystoke Emerging Markets Fund I Acc",
+    "ASSET_CLASS_CD": "FD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-05-22"
+  },
+  {
+    "ISIN": "NL00ZZ004404",
+    "INSTR_NAME": "Merrion Telecom NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2016-07-10"
+  },
+  {
+    "ISIN": "NL00ZZ004545",
+    "INSTR_NAME": "Pellham Mining NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2018-03-26"
+  },
+  {
+    "ISIN": "NL00ZZ008090",
+    "INSTR_NAME": "Pellham Logistics NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-04"
+  },
+  {
+    "ISIN": "NL00ZZ009338",
+    "INSTR_NAME": "Elstree Property NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-02-07"
+  },
+  {
+    "ISIN": "NL00ZZ010435",
+    "INSTR_NAME": "Varley Technologies NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-10-01"
+  },
+  {
+    "ISIN": "NL00ZZ010856",
+    "INSTR_NAME": "Brennock Brewing NV",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "EUR",
+    "SEDOL": null,
+    "ADDED_DT": "2014-11-12"
+  },
+  {
+    "ISIN": "US00ZZ000018",
+    "INSTR_NAME": "Yardley Telecom Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-30"
+  },
+  {
+    "ISIN": "US00ZZ000224",
+    "INSTR_NAME": "Varley Engineering Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-01-29"
+  },
+  {
+    "ISIN": "US00ZZ000356",
+    "INSTR_NAME": "Quarry Industrial Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-12-28"
+  },
+  {
+    "ISIN": "US00ZZ000547",
+    "INSTR_NAME": "Stanmoor Retail Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2018-02-28"
+  },
+  {
+    "ISIN": "US00ZZ000794",
+    "INSTR_NAME": "Wexcombe Engineering Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-04-18"
+  },
+  {
+    "ISIN": "US00ZZ001263",
+    "INSTR_NAME": "Calder Leisure Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-13"
+  },
+  {
+    "ISIN": "US00ZZ001461",
+    "INSTR_NAME": "Tavistock Retail Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-08-17"
+  },
+  {
+    "ISIN": "US00ZZ002683",
+    "INSTR_NAME": "Quarry Holdings Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-12-11"
+  },
+  {
+    "ISIN": "US00ZZ002766",
+    "INSTR_NAME": "Foxley Networks Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-23"
+  },
+  {
+    "ISIN": "US00ZZ003327",
+    "INSTR_NAME": "Kirkwall Telecom Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-07-07"
+  },
+  {
+    "ISIN": "US00ZZ003624",
+    "INSTR_NAME": "Tavistock Mining Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-02-06"
+  },
+  {
+    "ISIN": "US00ZZ003921",
+    "INSTR_NAME": "Larchmont Software Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-05-29"
+  },
+  {
+    "ISIN": "US00ZZ004739",
+    "INSTR_NAME": "Netherby Logistics Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-02-08"
+  },
+  {
+    "ISIN": "US00ZZ005827",
+    "INSTR_NAME": "Ulverton Energy Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2018-02-04"
+  },
+  {
+    "ISIN": "US00ZZ005900",
+    "INSTR_NAME": "Saltmarsh Healthcare Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-02-20"
+  },
+  {
+    "ISIN": "US00ZZ005975",
+    "INSTR_NAME": "Varley Minerals Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-08-02"
+  },
+  {
+    "ISIN": "US00ZZ006759",
+    "INSTR_NAME": "Harlow Foods Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-09-01"
+  },
+  {
+    "ISIN": "US00ZZ007005",
+    "INSTR_NAME": "Stanmoor Energy Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-11-06"
+  },
+  {
+    "ISIN": "US00ZZ007187",
+    "INSTR_NAME": "Rendle Engineering Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2013-12-20"
+  },
+  {
+    "ISIN": "US00ZZ007369",
+    "INSTR_NAME": "Merrion Healthcare Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-04-05"
+  },
+  {
+    "ISIN": "US00ZZ008177",
+    "INSTR_NAME": "Netherby Materials Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-03-18"
+  },
+  {
+    "ISIN": "US00ZZ008367",
+    "INSTR_NAME": "Netherby Capital Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2018-04-01"
+  },
+  {
+    "ISIN": "US00ZZ008722",
+    "INSTR_NAME": "Northfield Healthcare Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-01-05"
+  },
+  {
+    "ISIN": "US00ZZ009001",
+    "INSTR_NAME": "Glenrith Telecom Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2013-11-21"
+  },
+  {
+    "ISIN": "US00ZZ009159",
+    "INSTR_NAME": "Brennock Software Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2015-07-10"
+  },
+  {
+    "ISIN": "US00ZZ009258",
+    "INSTR_NAME": "Copthorne Pharma Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2018-01-19"
+  },
+  {
+    "ISIN": "US00ZZ009472",
+    "INSTR_NAME": "Saltmarsh Property Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2018-04-06"
+  },
+  {
+    "ISIN": "US00ZZ009555",
+    "INSTR_NAME": "Larchmont Logistics Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-11-25"
+  },
+  {
+    "ISIN": "US00ZZ009639",
+    "INSTR_NAME": "Orwell Capital Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-09-29"
+  },
+  {
+    "ISIN": "US00ZZ010504",
+    "INSTR_NAME": "Lowther Mining Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2013-07-27"
+  },
+  {
+    "ISIN": "US00ZZ010603",
+    "INSTR_NAME": "Penrith Healthcare Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-12-26"
+  },
+  {
+    "ISIN": "US00ZZ011056",
+    "INSTR_NAME": "Merrion Aerospace Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-05-10"
+  },
+  {
+    "ISIN": "US00ZZ011197",
+    "INSTR_NAME": "Varley Aerospace Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-10-10"
+  },
+  {
+    "ISIN": "US00ZZ011429",
+    "INSTR_NAME": "Larchmont Technologies Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-03-30"
+  },
+  {
+    "ISIN": "US00ZZ011643",
+    "INSTR_NAME": "Glenrith Infrastructure Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-10-17"
+  },
+  {
+    "ISIN": "US00ZZ011817",
+    "INSTR_NAME": "Northfield Networks Inc Com",
+    "ASSET_CLASS_CD": "EQ",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2014-08-26"
+  },
+  {
+    "ISIN": "XS00ZZ014230",
+    "INSTR_NAME": "Kestwick Utilities 4.25% 2032",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2018-01-20"
+  },
+  {
+    "ISIN": "XS00ZZ014297",
+    "INSTR_NAME": "Penrith Energy 6% 2032",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-06-08"
+  },
+  {
+    "ISIN": "XS00ZZ014305",
+    "INSTR_NAME": "Oakhanger Utilities 2.875% 2030",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-06-11"
+  },
+  {
+    "ISIN": "XS00ZZ014354",
+    "INSTR_NAME": "Lowther Industrial 4.375% 2032",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-06-01"
+  },
+  {
+    "ISIN": "XS00ZZ014420",
+    "INSTR_NAME": "Hythe Industrial 4.25% 2039",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-11-03"
+  },
+  {
+    "ISIN": "XS00ZZ014503",
+    "INSTR_NAME": "Thornbury Housing 3.125% 2034",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-01-13"
+  },
+  {
+    "ISIN": "XS00ZZ014529",
+    "INSTR_NAME": "Corvane Housing 3.125% 2031",
+    "ASSET_CLASS_CD": "FI",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-03-21"
+  },
+  {
+    "ISIN": "XS00ZZ014537",
+    "INSTR_NAME": "Hythe Energy 6% 2033",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-04-30"
+  },
+  {
+    "ISIN": "XS00ZZ014610",
+    "INSTR_NAME": "Brennock Industrial 4.25% 2029",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2016-09-30"
+  },
+  {
+    "ISIN": "XS00ZZ014669",
+    "INSTR_NAME": "Oakhanger Energy 6% 2034",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-13"
+  },
+  {
+    "ISIN": "XS00ZZ014701",
+    "INSTR_NAME": "Draycott Utilities 4.25% 2036",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-03-06"
+  },
+  {
+    "ISIN": "XS00ZZ014750",
+    "INSTR_NAME": "Merrion Utilities 5% 2035",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2016-08-07"
+  },
+  {
+    "ISIN": "XS00ZZ014768",
+    "INSTR_NAME": "Ingram Telecom 5.625% 2035",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-08-09"
+  },
+  {
+    "ISIN": "XS00ZZ014842",
+    "INSTR_NAME": "Kirkwall Infrastructure 5.625% 2037",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-01-04"
+  },
+  {
+    "ISIN": "XS00ZZ014867",
+    "INSTR_NAME": "Glenrith Infrastructure 5.125% 2034",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-24"
+  },
+  {
+    "ISIN": "XS00ZZ014883",
+    "INSTR_NAME": "Lowther Energy 4.375% 2031",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-06-01"
+  },
+  {
+    "ISIN": "XS00ZZ014941",
+    "INSTR_NAME": "Westray Housing 3.75% 2037",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2015-01-01"
+  },
+  {
+    "ISIN": "XS00ZZ014966",
+    "INSTR_NAME": "Brennock Telecom 6% 2032",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "USD",
+    "SEDOL": null,
+    "ADDED_DT": "2017-02-20"
+  },
+  {
+    "ISIN": "XS00ZZ015047",
+    "INSTR_NAME": "Eskdale Utilities 2.875% 2035",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-01-10"
+  },
+  {
+    "ISIN": "XS00ZZ015096",
+    "INSTR_NAME": "Ingram Utilities 4.375% 2036",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2017-02-19"
+  },
+  {
+    "ISIN": "XS00ZZ015112",
+    "INSTR_NAME": "Marrowby Water 4.5% 2030",
+    "ASSET_CLASS_CD": "BD",
+    "CCY": "GBP",
+    "SEDOL": null,
+    "ADDED_DT": "2014-04-26"
+  }
+]
