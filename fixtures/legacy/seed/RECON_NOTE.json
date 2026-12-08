@@ -1,0 +1,119 @@
+[
+  {
+    "ACCT_ID": 2004,
+    "ISIN": "US00ZZ011817",
+    "STMT_DT": "2016-03-11",
+    "STATUS_CD": "O",
+    "NOTE_TXT": "resend from custodian?",
+    "UPDATED_BY": "TGARNER",
+    "UPDATED_DT": "2016-03-11 15:20"
+  },
+  {
+    "ACCT_ID": 2010,
+    "ISIN": "GB00ZZ002334",
+    "STMT_DT": "2016-05-20",
+    "STATUS_CD": "C",
+    "NOTE_TXT": "ok - timing",
+    "UPDATED_BY": "TGARNER",
+    "UPDATED_DT": "2016-05-20 15:20"
+  },
+  {
+    "ACCT_ID": 2019,
+    "ISIN": "GB00ZZ011178",
+    "STMT_DT": "2016-11-04",
+    "STATUS_CD": "C",
+    "NOTE_TXT": "CA - consolidation 1:10",
+    "UPDATED_BY": "TGARNER",
+    "UPDATED_DT": "2016-11-04 15:20"
+  },
+  {
+    "ACCT_ID": 2033,
+    "ISIN": "GB00ZZ002276",
+    "STMT_DT": "2017-02-24",
+    "STATUS_CD": "C",
+    "NOTE_TXT": "booked late by custodian, clears next wk",
+    "UPDATED_BY": "TGARNER",
+    "UPDATED_DT": "2017-02-24 15:20"
+  },
+  {
+    "ACCT_ID": 2047,
+    "ISIN": "GB00ZZ001674",
+    "STMT_DT": "2017-06-30",
+    "STATUS_CD": "RESOLVED",
+    "NOTE_TXT": "Rights issue take-up, no MT545",
+    "UPDATED_BY": "TGARNER",
+    "UPDATED_DT": "2017-06-30 15:20"
+  },
+  {
+    "ACCT_ID": 2004,
+    "ISIN": "GB00ZZ006624",
+    "STMT_DT": "2017-09-15",
+    "STATUS_CD": "O",
+    "NOTE_TXT": "",
+    "UPDATED_BY": null,
+    "UPDATED_DT": null
+  },
+  {
+    "ACCT_ID": 2081,
+    "ISIN": "GB00ZZ005410",
+    "STMT_DT": "2018-01-19",
+    "STATUS_CD": "RESOLVED",
+    "NOTE_TXT": "dupe stmt - ignore",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2018-01-19 15:20"
+  },
+  {
+    "ACCT_ID": 2004,
+    "ISIN": "US00ZZ009472",
+    "STMT_DT": "2018-04-13",
+    "STATUS_CD": "WRITEOFF",
+    "NOTE_TXT": "Residual fractional entitlement, written off per KP",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2018-04-13 15:20"
+  },
+  {
+    "ACCT_ID": 2102,
+    "ISIN": "GB00ZZ001328",
+    "STMT_DT": "2018-10-26",
+    "STATUS_CD": "CHASED",
+    "NOTE_TXT": "Chased KSS x2",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2018-10-26 15:20"
+  },
+  {
+    "ACCT_ID": 2121,
+    "ISIN": "GB00ZZ000080",
+    "STMT_DT": "2026-05-15",
+    "STATUS_CD": "RESOLVED",
+    "NOTE_TXT": "Price wrong on original stmt, KSS sent RPLC. OK now",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2026-05-15 11:30"
+  },
+  {
+    "ACCT_ID": 2038,
+    "ISIN": "GB00ZZ003373",
+    "STMT_DT": "2026-06-26",
+    "STATUS_CD": "OPEN",
+    "NOTE_TXT": "custodian resent statement for this date, qty looks short vs contract note. raised with KSS",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2026-06-30 09:41"
+  },
+  {
+    "ACCT_ID": 2001,
+    "ISIN": "GB00ZZ011962",
+    "STMT_DT": "2026-07-17",
+    "STATUS_CD": "RESOLVED",
+    "NOTE_TXT": "Bonus issue 1 for 1 per custodian CA notice KS/CA/26/0412. Qty agrees to notice. No action.",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2026-07-21 10:14"
+  },
+  {
+    "ACCT_ID": 2074,
+    "ISIN": "GB00ZZ000908",
+    "STMT_DT": "2026-07-31",
+    "STATUS_CD": "CHASED",
+    "NOTE_TXT": "On stmt but no MT545 received. Contract note on file (trade 27/07). Chased KSS ops 03/08 and again 10/08",
+    "UPDATED_BY": "LBRENNAN",
+    "UPDATED_DT": "2026-08-10 16:02"
+  }
+]

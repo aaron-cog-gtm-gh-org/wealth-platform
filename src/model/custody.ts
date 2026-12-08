@@ -5,14 +5,13 @@
  */
 import accounts from '../../fixtures/legacy/reference/accounts.json';
 import instruments from '../../fixtures/legacy/reference/instruments.json';
+import archive from 'virtual:pv-archive';
 import { buildArchiveIndex } from './mt535';
 import type { ArchiveIndex } from './mt535';
 import type { CustodyAccount } from './holdings';
 
-const files = import.meta.glob<string>('../../fixtures/legacy/archive/mt535/*.txt', { query: '?raw', import: 'default', eager: true });
-
 let index: ArchiveIndex | null = null;
-export const custodyIndex = () => (index ??= buildArchiveIndex(Object.entries(files).map(([name, text]) => ({ name, text }))));
+export const custodyIndex = () => (index ??= buildArchiveIndex(archive.filter(f => f.path.startsWith('mt535/')).map(f => ({ name: f.name, text: f.text }))));
 export const CUSTODY_ACCOUNTS: readonly CustodyAccount[] = accounts;
 export const INSTRUMENT_NAMES: Readonly<Record<string, string>> = instruments;
 

@@ -1,0 +1,56 @@
+[
+  {
+    "USER_ID": 1,
+    "USERNAME": "PVADMIN",
+    "PWD_HASH": "AA8C99BFBBB8E5A779B931363699C82F58783858",
+    "FULL_NAME": "System Administrator",
+    "ROLE_CD": "ADMIN",
+    "ACTIVE_FLG": "Y",
+    "CREATED_DT": "2013-06-03"
+  },
+  {
+    "USER_ID": 2,
+    "USERNAME": "RMCKAY",
+    "PWD_HASH": "E94623472AFC86B20EE368C41021577F43600E29",
+    "FULL_NAME": "Robert McKay",
+    "ROLE_CD": "ADVISER",
+    "ACTIVE_FLG": "N",
+    "CREATED_DT": "2013-06-03"
+  },
+  {
+    "USER_ID": 3,
+    "USERNAME": "DHOLT",
+    "PWD_HASH": "4A94F29D657BF67B790EEE4DE8A7C48B7B86DE2C",
+    "FULL_NAME": "Diane Holt",
+    "ROLE_CD": "ADVISER",
+    "ACTIVE_FLG": "N",
+    "CREATED_DT": "2013-09-16"
+  },
+  {
+    "USER_ID": 4,
+    "USERNAME": "TGARNER",
+    "PWD_HASH": "7FB040428811C90CC1F01AA3AC911358A46F5AC0",
+    "FULL_NAME": "Tom Garner",
+    "ROLE_CD": "OPS",
+    "ACTIVE_FLG": "N",
+    "CREATED_DT": "2014-02-10"
+  },
+  {
+    "USER_ID": 7,
+    "USERNAME": "JSMITH",
+    "PWD_HASH": "AA8C99BFBBB8E5A779B931363699C82F58783858",
+    "FULL_NAME": "James Smith",
+    "ROLE_CD": "ADVISER",
+    "ACTIVE_FLG": "Y",
+    "CREATED_DT": "2015-01-12"
+  },
+  {
+    "USER_ID": 9,
+    "USERNAME": "LBRENNAN",
+    "PWD_HASH": "AA8C99BFBBB8E5A779B931363699C82F58783858",
+    "FULL_NAME": "Lauren Brennan",
+    "ROLE_CD": "OPS",
+    "ACTIVE_FLG": "Y",
+    "CREATED_DT": "2016-04-04"
+  }
+]
