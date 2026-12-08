@@ -6,6 +6,9 @@ import type { PillKind } from '../format';
 import type { Period, Rail, Screen, SetUiState, UiState } from '../types';
 import { CUSTODY_ACCOUNTS, INSTRUMENT_NAMES, custodyIndex, pushCustodyParams } from './custody';
 import { buildHoldingsPage } from './holdings';
+import { SETTLEMENT_ACCOUNTS, pushSettlementParams, settlementsAccount, settlementsSource, todayYmd } from './settlementSource';
+import { buildSettlementsPage, parseUkDate, showSettlements } from './settlements';
+import type { FormEvent } from 'react';
 import { AS_OF, totalSource } from './shell';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
@@ -108,6 +111,33 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
       fields: [['Value', money(sel.val)], ['Instrument', sel.inst], ['Direction', sel.side], ['Account', sel.acct], ['Counterparty', sel.cpty], ['Intended settle', sel.age ? `${sel.age}d ago` : 'Today'], ['Owner', sel.owner], ['Linked trade', 'TR-' + sel.id.slice(3) + '-01']].map(([k, v]) => ({ k, v })),
       timeline: [['Fail reported by ' + sel.cpty, sel.age ? `${sel.age}d ago · 09:12 ET` : 'Today · 09:12 ET', red], ['Exception created, cause classified', 'auto · rule SET-FAIL-04', '#8a94a3'], [sel.owner === 'Unassigned' ? 'Awaiting owner' : 'Assigned to ' + sel.owner, sel.owner === 'Unassigned' ? `auto-assign ${E.queue.autoAssignTime} ET` : 'Wealth Ops – Toronto', sel.owner === 'Unassigned' ? amber : '#8a94a3'], ['Next: ' + sel.actionShort, 'suggested', '#005daa']].map(([t, d, color]) => ({ t, d, color })) };
 
+    // Settlements (003): Settlements.aspx for `custodyAcct` → exceptions (grid, Show, detail) and activity (same list)
+    const settleAcct = settlementsAccount(st.custodyAcct == null ? null : String(st.custodyAcct)) ?? SETTLEMENT_ACCOUNTS.find(a => a.acctId === CUSTODY_ACCOUNTS[0].acctId)!;
+    const settleSrc = settlementsSource();
+    const settleBase = buildSettlementsPage(settleSrc, settleAcct, st.settleFrom, st.settleTo, todayYmd());
+    const settlePage = st.settleTyped ? showSettlements(settleSrc, settleAcct, settleBase, st.settleTyped.from, st.settleTyped.to) : settleBase;
+    const settleConf = settlePage.confirms.find(c => c.fileName === st.settleSel) ?? settlePage.confirms[0] ?? null;
+    const settleSelRow = settleConf ? settlePage.rows[settlePage.confirms.indexOf(settleConf)] : null;
+    const settlements = {
+      ...settlePage,
+      acctId: settleAcct.acctId,
+      accounts: SETTLEMENT_ACCOUNTS.map(a => ({ value: String(a.acctId), label: `${a.acctNo} · ${a.clientName}` })),
+      onAcct: (e: ChangeEvent<HTMLSelectElement>) => { const id = Number(e.target.value); pushSettlementParams(id, null, null); setState({ custodyAcct: id, settleFrom: null, settleTo: null, settleTyped: null, settleSel: null }); },
+      onShow: (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget), from = String(f.get('from') ?? ''), to = String(f.get('to') ?? '');
+        if (parseUkDate(from) == null || parseUkDate(to) == null) { setState({ settleTyped: { from, to } }); return; }
+        pushSettlementParams(settleAcct.acctId, from.trim(), to.trim());
+        setState({ custodyAcct: settleAcct.acctId, settleFrom: from.trim(), settleTo: to.trim(), settleTyped: null, settleSel: null });
+      },
+      rows: settlePage.rows.map((r, i) => { const c = settlePage.confirms[i]; return { ...r, key: c.fileName ?? String(i), selected: c === settleConf, onClick: () => setState({ settleSel: c.fileName }) }; }),
+      detail: settleConf && settleSelRow ? {
+        ...settleSelRow,
+        fields: [['Trade date', settleSelRow.tradeDate], ['Settle date', settleSelRow.settleDate], ['ISIN', settleSelRow.isin], ['Quantity', settleSelRow.qty], ['Amount', `${settleSelRow.amount} ${settleSelRow.ccy}`.trim()], ['Function', settleConf.fn ?? ''], ['Previous ref', settleConf.prev ?? ''], ['Day folder', settleConf.folder ?? ''], ['File', settleConf.fileName ?? ''], ['Raw amount (19A::ESTT)', settleConf.amountRaw ?? ''], ['Safekeeping (97A)', settleConf.custAcct ?? '']].map(([k, v]) => ({ k, v, id: k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') })),
+        messageHref: '?screen=messages&file=' + encodeURIComponent(settleConf.fileName ?? ''),
+      } : null,
+    };
+
     // Client home / activity
     const recent = R.activity.feed.map(x => [dayMonth(x.date), x.description, x.account, x.amount] as [string, string, string, number]).map(([date, desc, acct, amt]) => ({ date, desc, acct, amtFmt: sgn(amt, 2), amtColor: amt > 0 ? green : '#191919' }));
     const mk = (names: string[], at: number, dates: string[]) => ({ bars: names.map((_, i) => ({ c: i < at ? '#005daa' : i === at ? '#ffd200' : '#e5e8ec' })), steps: names.map((n, i) => ({ n, d: dates[i] || '', c: i <= at ? '#005daa' : '#cfd5dd', fill: i < at ? '#005daa' : i === at ? '#ffd200' : '#fff', w: i === at ? 600 : 400, fg: i > at ? 'rgba(25,25,25,.5)' : '#191919' })) });
@@ -149,6 +179,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     comms,
     docs,
     custody,
+    settlements,
     dayChg,
     ytdChg,
     kpis,
