@@ -1,21 +1,22 @@
 // Parity with legacy Holdings.aspx: every page captured from the running legacy app
 // (scripts/legacy-parity/capture-holdings.mjs) must be reproduced exactly from the copied archive.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { buildHoldingsPage } from './holdings';
 import type { CustodyAccount } from './holdings';
 import { buildArchiveIndex } from './mt535';
+import { readArchive } from './pv/archive-fs';
 
-const DIR = 'fixtures/legacy/archive/mt535';
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
-const idx = buildArchiveIndex(readdirSync(DIR).map(name => ({ name, text: readFileSync(`${DIR}/${name}`, 'latin1') })));
+const { mt535 } = readArchive();
+const idx = buildArchiveIndex(mt535);
 const names = json('fixtures/legacy/reference/instruments.json');
 const accounts: CustodyAccount[] = json('fixtures/legacy/reference/accounts.json');
 const golden: { accounts: { acctId: number; cases: { stmt: string | null; page: unknown }[] }[] } = json('fixtures/legacy/golden/holdings.json');
 
 test('archive fixture loads without parse errors', () => {
-  assert.equal(idx.mt535Count, readdirSync(DIR).length);
+  assert.equal(idx.mt535Count, mt535.length);
   assert.deepEqual(idx.parseErrors, []);
 });
 

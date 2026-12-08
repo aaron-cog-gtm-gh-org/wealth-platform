@@ -8,11 +8,20 @@ import instruments from '../../fixtures/legacy/reference/instruments.json';
 import { buildArchiveIndex } from './mt535';
 import type { ArchiveIndex } from './mt535';
 import type { CustodyAccount } from './holdings';
-
-const files = import.meta.glob<string>('../../fixtures/legacy/archive/mt535/*.txt', { query: '?raw', import: 'default', eager: true });
+import type { LegacyArchive } from './pv/archive';
 
 let index: ArchiveIndex | null = null;
-export const custodyIndex = () => (index ??= buildArchiveIndex(Object.entries(files).map(([name, text]) => ({ name, text }))));
+let loading: Promise<ArchiveIndex> | null = null;
+
+/** Indexes the MT535 statements of the shared legacy archive once; the App awaits this before rendering. */
+export function loadCustodyArchive(load: () => Promise<LegacyArchive>): Promise<ArchiveIndex> {
+  return (loading ??= load().then(a => (index = buildArchiveIndex(a.mt535)), e => { loading = null; throw e; }));
+}
+
+export function custodyIndex(): ArchiveIndex {
+  if (!index) throw new Error('custody archive not loaded (await loadCustodyArchive first)');
+  return index;
+}
 export const CUSTODY_ACCOUNTS: readonly CustodyAccount[] = accounts;
 export const INSTRUMENT_NAMES: Readonly<Record<string, string>> = instruments;
 

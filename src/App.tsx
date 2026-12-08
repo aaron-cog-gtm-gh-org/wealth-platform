@@ -13,7 +13,8 @@ import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
-import { readCustodyParams } from './model/custody';
+import { loadCustodyArchive, readCustodyParams } from './model/custody';
+import { loadBundledArchive } from './model/pv/bundled-archive';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -48,8 +49,8 @@ function LegacyApp() {
   const load = useCallback(() => {
     setLoadFailed(false);
     setData(null);
-    loadWealthData().then(
-      raw => setData(deriveData(raw)),
+    Promise.all([loadWealthData(), loadCustodyArchive(loadBundledArchive)]).then(
+      ([raw]) => setData(deriveData(raw)),
       err => { console.error(err); setLoadFailed(true); },
     );
   }, []);

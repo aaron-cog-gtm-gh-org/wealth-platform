@@ -136,7 +136,7 @@ Integration branch: `feature/WP-101-legacy-pv-migration` (this branch). Slice PR
 each, re-runs the full suite and parity harnesses, and opens the final WP-101 PR to `main` with the evidence pack.
 - [x] 1. Opt in: PR to `main` with `.aidlc/config.yml`, LCOV output from `test:unit`, `coverage/` ignored. Merged by
       the parent session on approval of this plan (the gate reads thresholds from `main`).
-- [ ] 2. Foundation (parent): full archive + seed fixtures, shared loader, `WebUtil` helpers, `PvStore`, capture helper;
+- [x] 2. Foundation (parent): full archive + seed fixtures, shared loader, `WebUtil` helpers, `PvStore`, capture helper;
       slice 001 green on the shared loader.
 - [ ] 3. WP-102 Auth: `Login.aspx`, `Site.Master` nav/user/log out, `BasePage` session + role gate, `Error.aspx`,
       last-login write. Child session.
