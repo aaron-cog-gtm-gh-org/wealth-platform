@@ -187,7 +187,7 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 - [ ] e2e-local-validation
 
 ## Tasks
-- [ ] 1. `specs/002-auth/` spec, plan, tasks (FRs above, answers to Q1–Q7).
+- [x] 1. `specs/002-auth/` spec, plan, tasks (FRs above, answers to Q1–Q7).
 - [ ] 2. Golden capture `capture-auth.mjs` + `fixtures/legacy/golden/auth.json` (incl. A1 disabled override, last-login check).
 - [ ] 3. `users.ts` (lookup, hash, request validation) test-first.
 - [ ] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
