@@ -45,9 +45,19 @@ const cases = !args.length
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ executablePath: CHROME, headless: false, args: ['--headless=new', '--hide-scrollbars'] });
 
+// Screens behind the Portfolio Viewer sign-in (src/model/pv/session.ts PV_SCREENS): sign in on the page first.
+const PV_SCREENS = ['portfolio'];
+async function pvSignIn(page, appUrl = APP_URL) {
+  await page.goto(`${appUrl}/?screen=login`);
+  await page.fill('[data-testid=pv-login-user]', process.env.PV_USER ?? 'PVADMIN');
+  await page.fill('[data-testid=pv-login-pwd]', process.env.PV_PWD ?? 'portfolio1');
+  await Promise.all([page.waitForURL(u => !u.search.includes('screen=login')), page.click('[data-testid=pv-login-submit]')]);
+}
+
 async function shoot(url, setup, steps = []) {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   if (setup) await setup(page);
+  if (url.startsWith(APP_URL) && PV_SCREENS.includes(new URL(url).searchParams.get('screen'))) await pvSignIn(page);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   for (const [kind, target, arg] of steps) {

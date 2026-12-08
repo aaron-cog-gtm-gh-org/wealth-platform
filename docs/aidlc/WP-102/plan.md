@@ -193,7 +193,7 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 - [x] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
 - [x] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.
 - [x] 6. UI: sign-in + error screens, gate on `portfolio`, header identity + Log out, nav, banner, error boundary; render tests.
-- [ ] 7. Harnesses: `compare-auth.mjs`; sign-in in `compare-rendered.mjs` and `visual-diff.mjs`; README for later slices.
+- [x] 7. Harnesses: `compare-auth.mjs`; sign-in in `compare-rendered.mjs` and `visual-diff.mjs`; README for later slices.
 - [ ] 8. Verification: typecheck, lint, build, tests, coverage gate, secure-coding, data-handling, design-system,
       e2e-local-validation (side-by-side compare + recorded walkthrough on the final commit), visual-diff vs base.
 - [ ] 9. `retro.md`, `docs/aidlc/WP-102/evidence.md`, PR into `feature/WP-101-legacy-pv-migration` (not merged).

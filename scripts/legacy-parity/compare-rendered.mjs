@@ -25,6 +25,11 @@ await legacy.goto(`${PV}/Login.aspx`);
 await legacy.fill('#txtUser', process.env.PV_USER ?? 'PVADMIN');
 await legacy.fill('#txtPwd', process.env.PV_PWD ?? 'portfolio1');
 await Promise.all([legacy.waitForNavigation(), legacy.click('#btnLogin')]);
+// Modern portfolio is behind the PV sign-in (WP-102): same user, same tab for the whole run.
+await modern.goto(`${APP}/?screen=login`);
+await modern.fill('[data-testid=pv-login-user]', process.env.PV_USER ?? 'PVADMIN');
+await modern.fill('[data-testid=pv-login-pwd]', process.env.PV_PWD ?? 'portfolio1');
+await Promise.all([modern.waitForURL(u => !u.search.includes('screen=login')), modern.click('[data-testid=pv-login-submit]')]);
 
 const scrapeLegacy = () => legacy.evaluate(() => {
   const t = id => (document.getElementById('ctl00_MainContent_' + id)?.textContent ?? '').replace(/\u00a0/g, ' ').trim();
