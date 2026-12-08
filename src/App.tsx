@@ -14,6 +14,7 @@ import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
+import { readClientParams } from './model/clients';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -41,7 +42,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readClientParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -57,7 +58,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams() })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readClientParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -119,7 +120,7 @@ function LegacyApp() {
         <main style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" }}>
           {isClientView && (<>
             <div style={{ background: "#fff8d6", borderBottom: "1px solid #f0dd8a", padding: "7px 20px", fontSize: "12px", color: "#5c4a00", display: "flex", justifyContent: "space-between" }}>
-              <span><strong>Client portal preview</strong> — you are viewing what Eleanor Whitfield sees. Actions are simulated and nothing is submitted.</span>
+              <span><strong>Client portal preview</strong> — you are viewing what {m.portalClientName} sees. Actions are simulated and nothing is submitted.</span>
               <span>WCAG 2.2 AA layout</span>
             </div>
           </>)}

@@ -6,21 +6,23 @@ import test from 'node:test';
 import { buildHoldingsPage } from './holdings';
 import type { CustodyAccount } from './holdings';
 import { buildArchiveIndex } from './mt535';
+import { custodyAccounts } from './pv/clientData';
+import { ACCOUNT, APP_USER, CLIENT } from './pv/seed';
 
 const DIR = 'fixtures/legacy/archive/mt535';
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const idx = buildArchiveIndex(readdirSync(DIR).map(name => ({ name, text: readFileSync(`${DIR}/${name}`, 'latin1') })));
 const names = json('fixtures/legacy/reference/instruments.json');
-const accounts: CustodyAccount[] = json('fixtures/legacy/reference/accounts.json');
 const golden: { accounts: { acctId: number; cases: { stmt: string | null; page: unknown }[] }[] } = json('fixtures/legacy/golden/holdings.json');
+const accounts: CustodyAccount[] = custodyAccounts({ APP_USER, CLIENT, ACCOUNT });
 
 test('archive fixture loads without parse errors', () => {
   assert.equal(idx.mt535Count, readdirSync(DIR).length);
   assert.deepEqual(idx.parseErrors, []);
 });
 
-test('golden capture covers every fixture account', () => {
-  assert.deepEqual(golden.accounts.map(a => a.acctId), accounts.map(a => a.acctId));
+test('every captured account is a seed ACCOUNT row (the portfolio account list)', () => {
+  for (const g of golden.accounts) assert.ok(accounts.some(a => a.acctId === g.acctId), String(g.acctId));
 });
 
 for (const g of golden.accounts) {

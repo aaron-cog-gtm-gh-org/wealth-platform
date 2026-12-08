@@ -62,7 +62,7 @@ export function parsePage(html) {
   return p;
 }
 
-class Session {
+export class Session {
   cookie = ''; html = '';
   async req(path, init = {}) {
     const res = await fetch(PV + '/' + path.replace(/^\//, ''), { ...init, redirect: 'manual', headers: { ...(init.headers ?? {}), cookie: this.cookie } });
