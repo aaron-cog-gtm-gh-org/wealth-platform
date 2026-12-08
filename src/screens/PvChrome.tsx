@@ -15,13 +15,13 @@ export function PvPage({ title, children }: { title: string; children: ReactNode
       <main style={{ flex: "1", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 20px 32px" }}>
         <section aria-labelledby="pv-page-title" style={{ width: "100%", maxWidth: "380px", background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px", padding: "22px 24px", display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-            <div style={{ fontSize: "11px", color: "rgba(25,25,25,.56)" }}>Portfolio Viewer</div>
+            <div style={{ fontSize: "11px", color: "rgba(25,25,25,.72)" }}>Portfolio Viewer</div>
             <h1 id="pv-page-title" style={{ margin: "0", font: "600 20px/26px Inter,sans-serif", letterSpacing: "-0.02em" }}>{title}</h1>
           </div>
           {children}
         </section>
       </main>
-      <footer style={{ padding: "10px 16px", fontSize: "11px", color: "rgba(25,25,25,.56)", textAlign: "center" }}>{FOOTER}</footer>
+      <footer style={{ padding: "10px 16px", fontSize: "11px", color: "rgba(25,25,25,.72)", textAlign: "center" }}>{FOOTER}</footer>
     </div>
   );
 }
