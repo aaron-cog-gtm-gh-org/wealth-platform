@@ -13,6 +13,8 @@ import { currentSession } from './pv/session';
 import { browserStore } from './pv/store';
 import { pushReconParams } from './reconSource';
 import type { FormEvent, MouseEvent } from 'react';
+import { ADMIN_RELOADED, ADMIN_RELOAD_CONFIRM, buildAdminPage } from './admin';
+import { adminIndex, adminUsers, reloadAdminIndex } from './adminSource';
 import { AS_OF, totalSource } from './shell';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
@@ -114,6 +116,17 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     const exSel = { ...sel, ageColor: ageC(sel.age), ageLong: sel.age === 0 ? 'Opened today' : `Open ${sel.age} business day${sel.age > 1 ? 's' : ''}`,
       fields: [['Value', money(sel.val)], ['Instrument', sel.inst], ['Direction', sel.side], ['Account', sel.acct], ['Counterparty', sel.cpty], ['Intended settle', sel.age ? `${sel.age}d ago` : 'Today'], ['Owner', sel.owner], ['Linked trade', 'TR-' + sel.id.slice(3) + '-01']].map(([k, v]) => ({ k, v })),
       timeline: [['Fail reported by ' + sel.cpty, sel.age ? `${sel.age}d ago · 09:12 ET` : 'Today · 09:12 ET', red], ['Exception created, cause classified', 'auto · rule SET-FAIL-04', '#8a94a3'], [sel.owner === 'Unassigned' ? 'Awaiting owner' : 'Assigned to ' + sel.owner, sel.owner === 'Unassigned' ? `auto-assign ${E.queue.autoAssignTime} ET` : 'Wealth Ops – Toronto', sel.owner === 'Unassigned' ? amber : '#8a94a3'], ['Next: ' + sel.actionShort, 'suggested', '#005daa']].map(([t, d, color]) => ({ t, d, color })) };
+
+    // Admin (007): Admin.aspx archive stats, Reload archive (OnClientClick confirm) and the read-only users grid;
+    // a thunk so the archive index is only built when the admin screen renders
+    const admin = () => ({
+      ...buildAdminPage(adminIndex(), adminUsers(), st.adminMsg ?? ''),
+      onReload: () => {
+        if (typeof window !== 'undefined' && !window.confirm(ADMIN_RELOAD_CONFIRM)) return;
+        reloadAdminIndex();
+        setState({ adminMsg: ADMIN_RELOADED });
+      },
+    });
 
     // Settlements (003): Settlements.aspx for `custodyAcct` → exceptions (grid, Show, detail) and activity (same list)
     const settleAcct = settlementsAccount(st.custodyAcct == null ? null : String(st.custodyAcct)) ?? SETTLEMENT_ACCOUNTS.find(a => a.acctId === CUSTODY_ACCOUNTS[0].acctId)!;
@@ -223,6 +236,7 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     custody,
     settlements,
     recon,
+    admin,
     dayChg,
     ytdChg,
     kpis,

@@ -1,0 +1,684 @@
+{
+ "source": "http://localhost:8080/Admin.aspx",
+ "capturedBy": "scripts/legacy-parity/capture-admin.mjs",
+ "volatile": [
+  "lblLoaded",
+  "lblMs",
+  "lblRoot (absolute)",
+  "gvUsers Last Login"
+ ],
+ "cases": [
+  {
+   "id": "admin-get",
+   "steps": "GET Admin.aspx",
+   "startedAt": "2026-12-08T04:54:36.739Z",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer",
+    "heading": "Admin",
+    "labels": {
+     "lblUser": "PVADMIN",
+     "lblRoot": "/home/ubuntu/pv-run/archive",
+     "lbl535": "3073",
+     "lbl54x": "2971",
+     "lblStmts": "3073",
+     "lblConfs": "2971",
+     "lblErrs": "0",
+     "lblLoaded": "08/12/2026 04:53:33",
+     "lblMs": "931 ms",
+     "lblMsg": ""
+    },
+    "inputs": {},
+    "selects": {},
+    "grids": {
+     "gvUsers": {
+      "header": [
+       "User ID",
+       "Name",
+       "Role",
+       "Active",
+       "Last Login"
+      ],
+      "rows": [
+       [
+        {
+         "text": "DHOLT"
+        },
+        {
+         "text": "Diane Holt"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "JSMITH"
+        },
+        {
+         "text": "James Smith"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "LBRENNAN"
+        },
+        {
+         "text": "Lauren Brennan"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "PVADMIN"
+        },
+        {
+         "text": "System Administrator"
+        },
+        {
+         "text": "ADMIN"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": "08/12/2026 04:54"
+        }
+       ],
+       [
+        {
+         "text": "RMCKAY"
+        },
+        {
+         "text": "Robert McKay"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "TGARNER"
+        },
+        {
+         "text": "Tom Garner"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     }
+    },
+    "nav": [
+     {
+      "id": "lnkLogout",
+      "text": "Log out",
+      "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+     },
+     {
+      "id": "navClients",
+      "text": "Client Search",
+      "href": "ClientSearch.aspx"
+     },
+     {
+      "id": "navCheck",
+      "text": "Position Check",
+      "href": "PositionCheck.aspx"
+     },
+     {
+      "id": "navBrowser",
+      "text": "Message Browser",
+      "href": "MessageBrowser.aspx"
+     },
+     {
+      "id": "navAdmin",
+      "text": "Admin",
+      "href": "Admin.aspx"
+     }
+    ]
+   },
+   "endedAt": "2026-12-08T04:54:36.809Z"
+  },
+  {
+   "id": "admin-reload",
+   "steps": "Admin.aspx Reload archive (confirm OK)",
+   "startedAt": "2026-12-08T04:54:36.809Z",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer",
+    "heading": "Admin",
+    "labels": {
+     "lblUser": "PVADMIN",
+     "lblRoot": "/home/ubuntu/pv-run/archive",
+     "lbl535": "3073",
+     "lbl54x": "2971",
+     "lblStmts": "3073",
+     "lblConfs": "2971",
+     "lblErrs": "0",
+     "lblLoaded": "08/12/2026 04:54:37",
+     "lblMs": "960 ms",
+     "lblMsg": "Archive reloaded."
+    },
+    "inputs": {},
+    "selects": {},
+    "grids": {
+     "gvUsers": {
+      "header": [
+       "User ID",
+       "Name",
+       "Role",
+       "Active",
+       "Last Login"
+      ],
+      "rows": [
+       [
+        {
+         "text": "DHOLT"
+        },
+        {
+         "text": "Diane Holt"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "JSMITH"
+        },
+        {
+         "text": "James Smith"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "LBRENNAN"
+        },
+        {
+         "text": "Lauren Brennan"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "PVADMIN"
+        },
+        {
+         "text": "System Administrator"
+        },
+        {
+         "text": "ADMIN"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": "08/12/2026 04:54"
+        }
+       ],
+       [
+        {
+         "text": "RMCKAY"
+        },
+        {
+         "text": "Robert McKay"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "TGARNER"
+        },
+        {
+         "text": "Tom Garner"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     }
+    },
+    "nav": [
+     {
+      "id": "lnkLogout",
+      "text": "Log out",
+      "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+     },
+     {
+      "id": "navClients",
+      "text": "Client Search",
+      "href": "ClientSearch.aspx"
+     },
+     {
+      "id": "navCheck",
+      "text": "Position Check",
+      "href": "PositionCheck.aspx"
+     },
+     {
+      "id": "navBrowser",
+      "text": "Message Browser",
+      "href": "MessageBrowser.aspx"
+     },
+     {
+      "id": "navAdmin",
+      "text": "Admin",
+      "href": "Admin.aspx"
+     }
+    ]
+   },
+   "endedAt": "2026-12-08T04:54:37.777Z"
+  },
+  {
+   "id": "admin-get-after-reload",
+   "steps": "GET Admin.aspx after the reload",
+   "startedAt": "2026-12-08T04:54:37.777Z",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer",
+    "heading": "Admin",
+    "labels": {
+     "lblUser": "PVADMIN",
+     "lblRoot": "/home/ubuntu/pv-run/archive",
+     "lbl535": "3073",
+     "lbl54x": "2971",
+     "lblStmts": "3073",
+     "lblConfs": "2971",
+     "lblErrs": "0",
+     "lblLoaded": "08/12/2026 04:54:37",
+     "lblMs": "960 ms",
+     "lblMsg": ""
+    },
+    "inputs": {},
+    "selects": {},
+    "grids": {
+     "gvUsers": {
+      "header": [
+       "User ID",
+       "Name",
+       "Role",
+       "Active",
+       "Last Login"
+      ],
+      "rows": [
+       [
+        {
+         "text": "DHOLT"
+        },
+        {
+         "text": "Diane Holt"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "JSMITH"
+        },
+        {
+         "text": "James Smith"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "LBRENNAN"
+        },
+        {
+         "text": "Lauren Brennan"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "PVADMIN"
+        },
+        {
+         "text": "System Administrator"
+        },
+        {
+         "text": "ADMIN"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": "08/12/2026 04:54"
+        }
+       ],
+       [
+        {
+         "text": "RMCKAY"
+        },
+        {
+         "text": "Robert McKay"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "TGARNER"
+        },
+        {
+         "text": "Tom Garner"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     }
+    },
+    "nav": [
+     {
+      "id": "lnkLogout",
+      "text": "Log out",
+      "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+     },
+     {
+      "id": "navClients",
+      "text": "Client Search",
+      "href": "ClientSearch.aspx"
+     },
+     {
+      "id": "navCheck",
+      "text": "Position Check",
+      "href": "PositionCheck.aspx"
+     },
+     {
+      "id": "navBrowser",
+      "text": "Message Browser",
+      "href": "MessageBrowser.aspx"
+     },
+     {
+      "id": "navAdmin",
+      "text": "Admin",
+      "href": "Admin.aspx"
+     }
+    ]
+   },
+   "endedAt": "2026-12-08T04:54:37.782Z"
+  },
+  {
+   "id": "admin-after-jsmith-login",
+   "steps": "JSMITH signs in, then PVADMIN GET Admin.aspx",
+   "startedAt": "2026-12-08T04:54:37.782Z",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer",
+    "heading": "Admin",
+    "labels": {
+     "lblUser": "PVADMIN",
+     "lblRoot": "/home/ubuntu/pv-run/archive",
+     "lbl535": "3073",
+     "lbl54x": "2971",
+     "lblStmts": "3073",
+     "lblConfs": "2971",
+     "lblErrs": "0",
+     "lblLoaded": "08/12/2026 04:54:37",
+     "lblMs": "960 ms",
+     "lblMsg": ""
+    },
+    "inputs": {},
+    "selects": {},
+    "grids": {
+     "gvUsers": {
+      "header": [
+       "User ID",
+       "Name",
+       "Role",
+       "Active",
+       "Last Login"
+      ],
+      "rows": [
+       [
+        {
+         "text": "DHOLT"
+        },
+        {
+         "text": "Diane Holt"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "JSMITH"
+        },
+        {
+         "text": "James Smith"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": "08/12/2026 04:54"
+        }
+       ],
+       [
+        {
+         "text": "LBRENNAN"
+        },
+        {
+         "text": "Lauren Brennan"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "PVADMIN"
+        },
+        {
+         "text": "System Administrator"
+        },
+        {
+         "text": "ADMIN"
+        },
+        {
+         "text": "Y"
+        },
+        {
+         "text": "08/12/2026 04:54"
+        }
+       ],
+       [
+        {
+         "text": "RMCKAY"
+        },
+        {
+         "text": "Robert McKay"
+        },
+        {
+         "text": "ADVISER"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ],
+       [
+        {
+         "text": "TGARNER"
+        },
+        {
+         "text": "Tom Garner"
+        },
+        {
+         "text": "OPS"
+        },
+        {
+         "text": "N"
+        },
+        {
+         "text": ""
+        }
+       ]
+      ]
+     }
+    },
+    "nav": [
+     {
+      "id": "lnkLogout",
+      "text": "Log out",
+      "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+     },
+     {
+      "id": "navClients",
+      "text": "Client Search",
+      "href": "ClientSearch.aspx"
+     },
+     {
+      "id": "navCheck",
+      "text": "Position Check",
+      "href": "PositionCheck.aspx"
+     },
+     {
+      "id": "navBrowser",
+      "text": "Message Browser",
+      "href": "MessageBrowser.aspx"
+     },
+     {
+      "id": "navAdmin",
+      "text": "Admin",
+      "href": "Admin.aspx"
+     }
+    ]
+   },
+   "endedAt": "2026-12-08T04:54:37.796Z"
+  }
+ ]
+}

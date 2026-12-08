@@ -1,4 +1,4 @@
-export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'recon'] as const;
+export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'recon', 'admin'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export const DATA_STATES = ['Populated', 'Loading', 'Empty', 'Error'] as const;
@@ -35,6 +35,8 @@ export interface UiState {
   reconAllDate: string | null;
   reconEdit: number | null;
   reconSaved: boolean;
+  /** Admin (007): lblMsg after Reload archive; cleared on the next navigation, as a fresh GET clears it. */
+  adminMsg: string | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -59,6 +61,7 @@ export const INITIAL_UI_STATE: UiState = {
   reconAllDate: null,
   reconEdit: null,
   reconSaved: false,
+  adminMsg: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

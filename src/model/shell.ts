@@ -5,7 +5,7 @@ import type { DataState, Screen } from '../types';
 
 const NAV_GROUPS: { label: string; items: [Screen, string, string?][] }[] = [
   { label: 'Adviser', items: [['c360', 'Client 360'], ['portfolio', 'Portfolio detail'], ['orders', 'Rebalance & orders', '6'], ['alts', 'Alternatives']] },
-  { label: 'Operations', items: [['exceptions', 'Settlement exceptions', ''], ['recon', 'Position check']] },
+  { label: 'Operations', items: [['exceptions', 'Settlement exceptions', ''], ['recon', 'Position check'], ['admin', 'Admin']] },
   { label: 'Client portal preview', items: [['home', 'Client home'], ['activity', 'Activity & status'], ['money', 'Move money']] },
 ];
 
@@ -19,6 +19,7 @@ const META: Record<Screen, [string, string, string]> = {
   activity: ['Client portal / Activity', 'Activity and status', 'Times shown in Eastern Time'],
   money: ['Client portal / Move money', 'Move money', 'Payments are screened before they are sent'],
   recon: ['Operations / Reconciliation', 'Position check', 'Previous statement + settled MT54x vs. the custodian statement · RECON_NOTE status and notes'],
+  admin: ['Operations / Admin', 'Admin', 'Portfolio Viewer archive index and users · read only'],
 };
 
 const EMPTY: Record<Screen, [string, string, string]> = {
@@ -31,6 +32,7 @@ const EMPTY: Record<Screen, [string, string, string]> = {
   activity: ['No activity in the last 30 days', 'Try a longer date range, or check another account.', 'Change date range'],
   money: ['No payees yet', 'Add a payee to send money from your investment accounts.', 'Add a payee'],
   recon: ['No statements on file', 'There are no custodian statements in the archive to check yet.', 'Refresh'],
+  admin: ['Archive not loaded', 'The Portfolio Viewer archive index has not been built yet. Reload the archive to index the MT535 and MT54x files.', 'Reload archive'],
 };
 
 const ERR: Record<Screen, [string, string, string]> = {
@@ -43,6 +45,7 @@ const ERR: Record<Screen, [string, string, string]> = {
   activity: ['Activity didn’t load', 'We couldn’t reach the transactions service. Try again, or download your latest statement from Documents.', 'Go to Documents'],
   money: ['Payments are temporarily unavailable', 'We’re unable to send payments right now. Nothing has been sent or withdrawn. Try again in 15 minutes.', 'View pending payments'],
   recon: ['Position check unavailable', 'The statement archive could not be read. Retry, or check the latest statements on the portfolio screen.', 'Open portfolio'],
+  admin: ['Archive index unavailable', 'The Portfolio Viewer archive could not be read. Counts and users are hidden until it loads. Retry, or reload the archive.', 'Reload archive'],
 };
 
 export const CLIENT_PORTAL_SCREENS: Screen[] = ['home', 'activity', 'money'];
@@ -54,7 +57,7 @@ export const totalSource = (d: Data) =>
   `Sum of ${d.holdings.length} positions across ${d.accounts.length} accounts · listed prices 14:45 ET · fund NAVs 09-Oct · private NAVs 30-Jun`;
 
 export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen) => void, data: Data | null) {
-  const isOps = screen === 'exceptions' || screen === 'recon';
+  const isOps = screen === 'exceptions' || screen === 'recon' || screen === 'admin';
   const isClientView = CLIENT_PORTAL_SCREENS.includes(screen);
   const [crumb, title, subtitle] = META[screen];
 
