@@ -37,18 +37,18 @@ Architecture is fixed by the epic (answer 4, A2): pure TypeScript in the browser
 | `APP_USER` seed | 6 users: PVADMIN ADMIN Y, JSMITH ADVISER Y, LBRENNAN OPS Y (all `portfolio1`); RMCKAY, DHOLT ADVISER N, TGARNER OPS N (passwords unknown, hashes differ). `LAST_LOGIN_DT` NULL for all. |
 
 ## Acceptance criteria
-- [ ] AC1 For the same inputs (user text, password text, signed-in role, requested PV route) the modern sign-in and
+- [x] AC1 For the same inputs (user text, password text, signed-in role, requested PV route) the modern sign-in and
       gate produce exactly the legacy outcome: same message text, same signed-in user name and role, same
       redirect/access decision, same nav entries, same last-login write (FR-001…FR-052).
-- [ ] AC2 The slice-001 portfolio holdings screen requires a PV session (any role), like `Holdings.aspx`; its
+- [x] AC2 The slice-001 portfolio holdings screen requires a PV session (any role), like `Holdings.aspx`; its
       `holdings.parity.test.ts` and `compare-rendered.mjs` stay green (after signing in).
-- [ ] AC3 Later slices gate a route with one call (`requirePvPage(route)` + an entry in `PV_PAGES` with its
+- [x] AC3 Later slices gate a route with one call (`requirePvPage(route)` + an entry in `PV_PAGES` with its
       `RequiredRoles`), documented in `src/model/pv/README.md`.
-- [ ] AC4 Golden test over pages captured from the running legacy PV (`capture-auth.mjs` → `fixtures/legacy/golden/auth.json`),
+- [x] AC4 Golden test over pages captured from the running legacy PV (`capture-auth.mjs` → `fixtures/legacy/golden/auth.json`),
       unit tests per FR, side-by-side Chrome harness `compare-auth.mjs` with 0 untriaged differences, and a recorded
       walkthrough (legacy left, modern right) on the final commit.
-- [ ] AC5 `PWD_HASH` and passwords are never logged, rendered or stored (session holds `UserId`, `UserName`, `Role` only).
-- [ ] AC6 Typecheck, lint, build, `test:unit`, `test:backend`, coverage gate (≥ 80 % changed lines) pass; visual-diff
+- [x] AC5 `PWD_HASH` and passwords are never logged, rendered or stored (session holds `UserId`, `UserName`, `Role` only).
+- [x] AC6 Typecheck, lint, build, `test:unit`, `test:backend`, coverage gate (≥ 80 % changed lines) pass; visual-diff
       vs the base branch shows no change on ungated screens.
 
 ## Functional requirements
@@ -180,11 +180,11 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 - Coverage target: changed lines ≥ 80 % (`.aidlc/config.yml`).
 
 ## Verification skills
-- [ ] test-coverage
-- [ ] secure-coding
-- [ ] data-handling
-- [ ] design-system (UI only)
-- [ ] e2e-local-validation
+- [x] test-coverage
+- [x] secure-coding
+- [x] data-handling
+- [x] design-system (UI only)
+- [x] e2e-local-validation
 
 ## Tasks
 - [x] 1. `specs/002-auth/` spec, plan, tasks (FRs above, answers to Q1–Q7).
@@ -194,9 +194,9 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 - [x] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.
 - [x] 6. UI: sign-in + error screens, gate on `portfolio`, header identity + Log out, nav, banner, error boundary; render tests.
 - [x] 7. Harnesses: `compare-auth.mjs`; sign-in in `compare-rendered.mjs` and `visual-diff.mjs`; README for later slices.
-- [ ] 8. Verification: typecheck, lint, build, tests, coverage gate, secure-coding, data-handling, design-system,
+- [x] 8. Verification: typecheck, lint, build, tests, coverage gate, secure-coding, data-handling, design-system,
       e2e-local-validation (side-by-side compare + recorded walkthrough on the final commit), visual-diff vs base.
-- [ ] 9. `retro.md`, `docs/aidlc/WP-102/evidence.md`, PR into `feature/WP-101-legacy-pv-migration` (not merged).
+- [x] 9. `retro.md`, `docs/aidlc/WP-102/evidence.md`, PR into `feature/WP-101-legacy-pv-migration` (not merged).
 
 ## Rollback
 Revert the WP-102 merge commit on the integration branch: removes the gate, sign-in/error screens and harness

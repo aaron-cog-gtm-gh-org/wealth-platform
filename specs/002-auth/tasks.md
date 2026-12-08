@@ -9,5 +9,5 @@ Ordered by dependency. AIDLC plan tasks in brackets.
 - [x] T012 `login.ts`: `submitLogin`, messages, last login; `auth.parity.test.ts`. [5]
 - [x] T020 Sign-in and Error screens, gate on `portfolio`, header identity + Log out, banner, error boundary; render tests. [6]
 - [x] T030 `compare-auth.mjs`; sign in in `compare-rendered.mjs` and `visual-diff.mjs`; `src/model/pv/README.md`. [7]
-- [ ] T040 Verification + recorded walkthrough. [8]
-- [ ] T041 `retro.md`, evidence, PR. [9]
+- [x] T040 Verification + recorded walkthrough. [8]
+- [x] T041 `retro.md`, evidence, PR. [9]
