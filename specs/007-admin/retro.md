@@ -33,3 +33,6 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
    `src/model/pv/webutil.ts` when that lands.
 7. **Load Time.** Modern builds the index in the browser (~100–150 ms vs. ~950 ms in legacy Mono); compared by
    format only (phase2 D4). The index is built only when the admin screen renders.
+8. **Narrow pane (fixed).** The recorded walkthrough found the Archive card unreadable at 445 CSS px (fixed label
+   column left a 14 px value track, one digit per line). Each stat row now wraps its value under the label when
+   the card is narrower than label + 140 px.

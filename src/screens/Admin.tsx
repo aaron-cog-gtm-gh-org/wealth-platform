@@ -16,11 +16,13 @@ export function Admin({ m }: { m: Model }) {
     <div data-testid="admin" style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start" }}>
       <div style={{ ...card, flex: "1 1 340px" }}>
         <div style={head}>Archive</div>
-        <div style={{ display: "grid", gridTemplateColumns: "130px 1fr", rowGap: "6px", columnGap: "12px", padding: "10px 12px" }}>
-          {stats.map(([k, v, id]) => [
-            <span key={k} style={{ color: muted }}>{k}</span>,
-            <span key={id} data-testid={id} style={{ fontFamily: id === 'admin-root' ? "'IBM Plex Mono',monospace" : undefined, overflowWrap: "anywhere" }}>{v}</span>,
-          ])}
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "10px 12px" }}>
+          {stats.map(([k, v, id]) => (
+            <div key={id} style={{ display: "flex", flexWrap: "wrap", columnGap: "12px" }}>
+              <span style={{ flex: "0 0 130px", color: muted }}>{k}</span>
+              <span data-testid={id} style={{ flex: "1 1 140px", minWidth: "0", fontFamily: id === 'admin-root' ? "'IBM Plex Mono',monospace" : undefined, overflowWrap: "anywhere" }}>{v}</span>
+            </div>
+          ))}
         </div>
         <div style={{ padding: "8px 12px", borderTop: "1px solid #eef0f3", display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
           <button type="button" data-testid="admin-reload" onClick={a.onReload} style={{ font: "inherit", padding: "4px 12px", background: "#005daa", color: "#fff", border: "0", borderRadius: "4px", fontWeight: "600", cursor: "pointer" }}>Reload archive</button>
