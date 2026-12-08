@@ -1,4 +1,4 @@
-export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money'] as const;
+export const SCREENS = ['c360', 'portfolio', 'orders', 'alts', 'exceptions', 'home', 'activity', 'money', 'admin'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 export const DATA_STATES = ['Populated', 'Loading', 'Empty', 'Error'] as const;
@@ -28,6 +28,8 @@ export interface UiState {
   settleTyped: { from: string; to: string } | null;
   /** Settlements (003): file name of the confirmation open in the detail panel. */
   settleSel: string | null;
+  /** Admin (007): lblMsg after Reload archive; cleared on the next navigation, as a fresh GET clears it. */
+  adminMsg: string | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -47,6 +49,7 @@ export const INITIAL_UI_STATE: UiState = {
   settleTo: null,
   settleTyped: null,
   settleSel: null,
+  adminMsg: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

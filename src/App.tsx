@@ -12,6 +12,7 @@ import { SettlementExceptions } from './screens/SettlementExceptions';
 import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
+import { Admin } from './screens/Admin';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
 import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
@@ -59,7 +60,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, adminMsg: null })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -71,6 +72,7 @@ function LegacyApp() {
     q.set('screen', screen);
     window.history.pushState(null, '', '?' + q.toString());
     setLoc(l => ({ ...l, screen }));
+    setUi(s => (s.adminMsg == null ? s : { ...s, adminMsg: null }));
   }, []);
 
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
@@ -192,6 +194,8 @@ function LegacyApp() {
             {show.activity && <ActivityStatus m={m} />}
 
             {show.money && <MoveMoney m={m} />}
+
+            {show.admin && <Admin m={m} />}
           </div>
         </main>
       </div>
