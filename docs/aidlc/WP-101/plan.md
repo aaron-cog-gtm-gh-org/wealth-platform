@@ -1,10 +1,10 @@
 ---
 ticket: WP-101
 title: Migrate legacy Portfolio Viewer (legacy-wealth-platform) into wealth-platform
-status: draft            # draft | approved
+status: approved
 author: Devin (AI-assisted)
-approved_by:
-approved_at:
+approved_by: Aaron Diamond-Reivich (aarondr77) — "Approve and continue to the next phase"
+approved_at: 2026-12-08T20:12:00+05:30
 risk: medium
 ---
 
