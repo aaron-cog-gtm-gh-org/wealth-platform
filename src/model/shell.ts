@@ -1,7 +1,9 @@
 import type { Data } from '../data';
 import { GREEN, INK, dayMonthYear, money, weekdayDate } from '../format';
 import type { ClientSummaryPage } from './clientSummary';
+import { canOpen } from './pv/auth';
 import { CLIENT } from './pv/seed';
+import type { PvSession } from './pv/session';
 import { SCREENS } from '../types';
 import type { DataState, Screen } from '../types';
 
@@ -61,14 +63,18 @@ export const AS_OF = '2026-10-12';
 export const totalSource = (d: Data) =>
   `Sum of ${d.holdings.length} positions across ${d.accounts.length} accounts · listed prices 14:45 ET · fund NAVs 09-Oct · private NAVs 30-Jun`;
 
-export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen) => void, data: Data | null) {
+/** 006 Site.Master: the signed-in user's name and role in the header, initials from USERNAME. */
+const ROLE_LABEL: Record<string, string> = { ADVISER: 'Adviser', OPS: 'Operations', ADMIN: 'Administrator' };
+
+export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen) => void, data: Data | null, session: PvSession | null = null, logout: () => void = () => {}) {
   const isOps = screen === 'exceptions' || screen === 'recon' || screen === 'admin' || screen === 'messages';
   const isClientView = CLIENT_PORTAL_SCREENS.includes(screen);
   const [crumb, title, subtitle] = META[screen];
 
+  // 006 Site.Master nav visibility: a screen the role cannot open (BasePage RequiredRoles) has no nav entry.
   const nav = NAV_GROUPS.map(g => ({
     label: g.label,
-    items: g.items.map(([id, label, badge]) => {
+    items: g.items.filter(([id]) => canOpen(id, session)).map(([id, label, badge]) => {
       const active = id === screen;
       return {
         id,
@@ -83,7 +89,7 @@ export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen)
         badgeFg: id === 'exceptions' ? '#b3201f' : '#00498a',
       };
     }),
-  }));
+  })).filter(g => g.items.length > 0);
 
   const hh = data?.raw.household, c = hh?.primaryClient;
   const ctx = ((data && hh && c ? [
@@ -100,9 +106,10 @@ export function buildShell(screen: Screen, dataState: DataState, go: (s: Screen)
     isClientView,
     portalClientName: 'Eleanor Whitfield',
     showCtx: !isOps && !isClientView,
-    userInitials: isOps ? 'AN' : 'AD',
-    userName: isOps ? 'A. Nguyen' : 'Aaron Diamond',
-    userRole: isOps ? 'Wealth Ops · Settlement' : 'Investment Advisor · Toronto–Bay St',
+    userInitials: session ? session.userName.slice(0, 2) : '',
+    userName: session?.userName ?? '',
+    userRole: session ? ROLE_LABEL[session.role] ?? session.role : '',
+    logout,
     show: Object.fromEntries(SCREENS.map(k => [k, dataState === 'Populated' && k === screen])) as Record<Screen, boolean>,
     isLoading: dataState === 'Loading',
     isEmpty: dataState === 'Empty',

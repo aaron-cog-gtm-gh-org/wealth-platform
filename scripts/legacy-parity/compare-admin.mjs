@@ -1,12 +1,13 @@
 // Side-by-side parity for slice 007: drives the running legacy Admin.aspx and the running modern admin screen in
 // Chrome. Compares the archive labels (Last Loaded / Load Time by format, Archive Root from the archive folder
-// on), the users grid (Last Login only where the modern store has one: none until 006), the Reload confirm text,
+// on), the users grid (Last Login only where the modern store has one: the harness's own PVADMIN sign-in), the Reload confirm text,
 // Reload (counts kept, Last Loaded moves, "Archive reloaded."), Cancel on the confirm, and the message clearing
 // on the next GET / navigation. Anything else exits 1.
 // Needs: legacy PV on :8080 (legacy-portfolio-viewer skill) and the modern app with its API (APP_URL).
 // usage: node scripts/legacy-parity/compare-admin.mjs   (env: PV_URL, APP_URL, CHROME)
 import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright-core';
+import { signInModern } from './modern-sign-in.mjs';
 
 const PV = process.env.PV_URL ?? 'http://localhost:8080';
 const APP = process.env.APP_URL ?? 'http://localhost:4173';
@@ -22,6 +23,7 @@ await legacy.goto(`${PV}/Login.aspx`);
 await legacy.fill('#txtUser', process.env.PV_USER ?? 'PVADMIN');
 await legacy.fill('#txtPwd', process.env.PV_PWD ?? 'portfolio1');
 await Promise.all([legacy.waitForNavigation(), legacy.click('#btnLogin')]);
+await signInModern(modern, APP);
 
 const LABELS = ['Root', '535', '54x', 'Stmts', 'Confs', 'Errs', 'Loaded', 'Ms', 'Msg'];
 const TESTIDS = ['root', 'mt535', 'mt54x', 'statements', 'confirmations', 'parse-errors', 'loaded', 'load-time', 'message'];
@@ -55,7 +57,9 @@ const clickM = async () => { await modern.click('[data-testid=admin-reload]'); a
 
 const [l0, m0] = await step('first GET', getL, getM);
 console.log('legacy', JSON.stringify(l0.labels), '\nmodern', JSON.stringify(m0.labels));
-check('modern Last Login blank (no sign-ins until 006)', m0.users.map(r => r[4]), m0.users.map(() => ''));
+const signedIn = u => u.map(r => (r[0] === 'PVADMIN' ? /^\d\d\/\d\d\/\d{4} \d\d:\d\d$/.test(r[4]) : r[4]));
+check('modern Last Login: only the harness sign-in (PVADMIN), legacy format', signedIn(m0.users), m0.users.map(r => (r[0] === 'PVADMIN' ? true : '')));
+check('PVADMIN Last Login format as legacy', signedIn(m0.users).filter(v => v === true), signedIn(l0.users).filter(v => v === true));
 await new Promise(r => setTimeout(r, 1100));
 const [l1, m1] = await step('Reload archive', clickL, clickM);
 check('confirm text', dialogs.modern, dialogs.legacy);
@@ -68,7 +72,7 @@ const [l2, m2] = [await scrapeLegacy(), await scrapeModern()];
 check('Cancel keeps the page', [norm(m2), m2.labels[6]], [norm(l2), m1.labels[6]]);
 accept = true;
 await step('GET after Reload (message cleared)', getL, getM);
-await step('navigate away and back', getL, async () => { await modern.click('text=Settlement exceptions'); await modern.click('text=Admin'); });
+await step('navigate away and back', getL, async () => { await modern.click('[data-testid=nav-exceptions]'); await modern.click('[data-testid=nav-admin]'); });
 await step('Back after navigation', getL, async () => { await modern.goBack(); await modern.goForward(); });
 console.log(`\n${checks} checks, ${diffs} differences; dialogs: ${JSON.stringify(dialogs)}`);
 await browser.close();

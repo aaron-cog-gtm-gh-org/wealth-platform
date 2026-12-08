@@ -1,0 +1,433 @@
+{
+ "source": "http://localhost:8080/Login.aspx",
+ "capturedBy": "scripts/legacy-parity/capture-login.mjs",
+ "tempPassword": "Temp-Pwd-2018",
+ "tempUsers": [
+  {
+   "USER_ID": 9901,
+   "USERNAME": "ZZDISABLED",
+   "PWD_HASH": "E7239113216AA11B1C1D257F63EE02B0742A79CB",
+   "FULL_NAME": "Parity Disabled",
+   "ROLE_CD": "ADVISER",
+   "ACTIVE_FLG": "N"
+  },
+  {
+   "USER_ID": 9902,
+   "USERNAME": "ZZLOWERFLG",
+   "PWD_HASH": "E7239113216AA11B1C1D257F63EE02B0742A79CB",
+   "FULL_NAME": "Parity Lower Flag",
+   "ROLE_CD": "OPS",
+   "ACTIVE_FLG": "y"
+  },
+  {
+   "USER_ID": 9903,
+   "USERNAME": "ZZLOWERHASH",
+   "PWD_HASH": "e7239113216aa11b1c1d257f63ee02b0742a79cb",
+   "FULL_NAME": "Parity Lower Hash",
+   "ROLE_CD": "ADVISER",
+   "ACTIVE_FLG": "Y"
+  }
+ ],
+ "volatile": [
+  "last-login-set lastLoginDt"
+ ],
+ "cases": [
+  {
+   "id": "user-truncated-to-20",
+   "steps": "POST Login.aspx user=\"PVADMIN             x\" pwd=<seed pwd>",
+   "status": 302,
+   "location": "/ClientSearch.aspx",
+   "page": null,
+   "then": {
+    "status": 200,
+    "location": null,
+    "page": {
+     "title": "Portfolio Viewer",
+     "heading": "Client Search",
+     "labels": {
+      "lblUser": "PVADMIN",
+      "lblErr": "",
+      "lblMsg": ""
+     },
+     "inputs": {
+      "txtSearch": ""
+     },
+     "selects": {},
+     "grids": {},
+     "nav": [
+      {
+       "id": "lnkLogout",
+       "text": "Log out",
+       "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+      },
+      {
+       "id": "navClients",
+       "text": "Client Search",
+       "href": "ClientSearch.aspx"
+      },
+      {
+       "id": "navCheck",
+       "text": "Position Check",
+       "href": "PositionCheck.aspx"
+      },
+      {
+       "id": "navBrowser",
+       "text": "Message Browser",
+       "href": "MessageBrowser.aspx"
+      },
+      {
+       "id": "navAdmin",
+       "text": "Admin",
+       "href": "Admin.aspx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "user-over-20-no-match",
+   "steps": "POST Login.aspx user=\"PVADMINXXXXXXXXXXXXXXX\" pwd=<seed pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMINXXXXXXXXXXXXXXX",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "user-leading-tab",
+   "steps": "POST Login.aspx user=\"\\tPVADMIN\" pwd=<seed pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMIN",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "user-mixed-case",
+   "steps": "POST Login.aspx user=\"pvAdmin\" pwd=<seed pwd>",
+   "status": 302,
+   "location": "/ClientSearch.aspx",
+   "page": null,
+   "then": {
+    "status": 200,
+    "location": null,
+    "page": {
+     "title": "Portfolio Viewer",
+     "heading": "Client Search",
+     "labels": {
+      "lblUser": "PVADMIN",
+      "lblErr": "",
+      "lblMsg": ""
+     },
+     "inputs": {
+      "txtSearch": ""
+     },
+     "selects": {},
+     "grids": {},
+     "nav": [
+      {
+       "id": "lnkLogout",
+       "text": "Log out",
+       "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+      },
+      {
+       "id": "navClients",
+       "text": "Client Search",
+       "href": "ClientSearch.aspx"
+      },
+      {
+       "id": "navCheck",
+       "text": "Position Check",
+       "href": "PositionCheck.aspx"
+      },
+      {
+       "id": "navBrowser",
+       "text": "Message Browser",
+       "href": "MessageBrowser.aspx"
+      },
+      {
+       "id": "navAdmin",
+       "text": "Admin",
+       "href": "Admin.aspx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "user-like-wildcard",
+   "steps": "POST Login.aspx user=\"PVADMI_\" pwd=<seed pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMI_",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "pwd-trailing-space",
+   "steps": "POST Login.aspx user=\"PVADMIN\" pwd=\"portfolio1 \"",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMIN",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "pwd-leading-space",
+   "steps": "POST Login.aspx user=\"PVADMIN\" pwd=\" portfolio1\"",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMIN",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "pwd-blank",
+   "steps": "POST Login.aspx user=\"PVADMIN\" pwd=\"\"",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "PVADMIN",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "user-blank",
+   "steps": "POST Login.aspx user=\"\" pwd=<seed pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "inactive-seed-wrong-pwd",
+   "steps": "POST Login.aspx user=\"DHOLT\" pwd=\"wrong\"",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "DHOLT",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "disabled-right-pwd",
+   "steps": "POST Login.aspx user=\"ZZDISABLED\" pwd=<temp pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Your account has been disabled. Please contact Support (ext. 4417)."
+    },
+    "inputs": {
+     "txtUser": "ZZDISABLED",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "disabled-wrong-pwd",
+   "steps": "POST Login.aspx user=\"zzdisabled\" pwd=\"wrong\"",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Invalid user ID or password."
+    },
+    "inputs": {
+     "txtUser": "zzdisabled",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "disabled-lower-flag",
+   "steps": "POST Login.aspx user=\"ZZLOWERFLG\" pwd=<temp pwd>",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": "Your account has been disabled. Please contact Support (ext. 4417)."
+    },
+    "inputs": {
+     "txtUser": "ZZLOWERFLG",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "lower-hash-signs-in",
+   "steps": "POST Login.aspx user=\"ZZLOWERHASH\" pwd=<temp pwd>",
+   "status": 302,
+   "location": "/ClientSearch.aspx",
+   "page": null,
+   "then": {
+    "status": 200,
+    "location": null,
+    "page": {
+     "title": "Portfolio Viewer",
+     "heading": "Client Search",
+     "labels": {
+      "lblUser": "ZZLOWERHASH",
+      "lblErr": "",
+      "lblMsg": ""
+     },
+     "inputs": {
+      "txtSearch": ""
+     },
+     "selects": {},
+     "grids": {},
+     "nav": [
+      {
+       "id": "lnkLogout",
+       "text": "Log out",
+       "href": "javascript:__doPostBack('ctl00$lnkLogout','')"
+      },
+      {
+       "id": "navClients",
+       "text": "Client Search",
+       "href": "ClientSearch.aspx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "return-url-ignored",
+   "steps": "GET Login.aspx?ReturnUrl=/Admin.aspx, POST PVADMIN",
+   "status": 302,
+   "location": "/ClientSearch.aspx",
+   "page": null
+  },
+  {
+   "id": "login-page-while-signed-in",
+   "steps": "PVADMIN signed in, GET Login.aspx",
+   "status": 200,
+   "location": null,
+   "page": {
+    "title": "Portfolio Viewer - Log In",
+    "heading": "",
+    "labels": {
+     "lblErr": ""
+    },
+    "inputs": {
+     "txtUser": "",
+     "txtPwd": ""
+    },
+    "selects": {},
+    "grids": {},
+    "nav": []
+   }
+  },
+  {
+   "id": "last-login-set",
+   "steps": "JSMITH signs in, then APP_USER.LAST_LOGIN_DT",
+   "status": 200,
+   "location": null,
+   "page": null,
+   "lastLoginDt": "2026-12-08 05:31:03",
+   "signedInAt": "2026-12-08T05:31:03.624Z"
+  }
+ ]
+}

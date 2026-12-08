@@ -47,6 +47,8 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: false,
 
 async function shoot(url, setup, steps = []) {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
+  // past the slice-006 sign-in gate as the seeded PVADMIN (every screen, every nav entry)
+  await page.addInitScript(() => { if (!sessionStorage.getItem('pv.session.v1')) sessionStorage.setItem('pv.session.v1', JSON.stringify({ userId: 1, userName: 'PVADMIN', role: 'ADMIN' })); });
   if (setup) await setup(page);
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);

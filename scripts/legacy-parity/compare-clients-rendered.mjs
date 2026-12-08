@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright-core';
+import { signInModern } from './modern-sign-in.mjs';
 
 const PV = process.env.PV_URL ?? 'http://localhost:8080';
 const APP = process.env.APP_URL ?? 'http://localhost:5173';
@@ -20,6 +21,7 @@ await legacy.goto(`${PV}/Login.aspx`);
 await legacy.fill('#txtUser', process.env.PV_USER ?? 'PVADMIN');
 await legacy.fill('#txtPwd', process.env.PV_PWD ?? 'portfolio1');
 await Promise.all([legacy.waitForNavigation(), legacy.click('#btnLogin')]);
+await signInModern(modern, APP);
 
 const L = 'ctl00_MainContent_';
 const scrapeLegacySearch = () => legacy.evaluate(L => {

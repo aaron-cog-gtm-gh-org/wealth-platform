@@ -15,6 +15,10 @@ import { MoveMoney } from './screens/MoveMoney';
 import { Reconciliation } from './screens/Reconciliation';
 import { Admin } from './screens/Admin';
 import { MessageBrowser } from './screens/MessageBrowser';
+import { Login } from './screens/Login';
+import { DENIED_SEARCH, SIGNED_IN_LANDING, canOpen } from './model/pv/auth';
+import { currentSession, endSession, startSession } from './model/pv/session';
+import type { PvSession } from './model/pv/session';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
 import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
@@ -34,10 +38,18 @@ interface Location {
 function readLocation(): Location {
   if (settlementsRedirect()) window.history.replaceState(null, '', '?screen=c360');
   const q = new URLSearchParams(window.location.search);
-  const screen = SCREENS.find(s => s === q.get('screen')) ?? 'c360';
   const dataState = DATA_STATES.find(s => s === q.get('state')) ?? null;
+  const screen = SCREENS.find(s => s === q.get('screen')) ?? 'c360';
+  const session = currentSession();
+  // 006 BasePage: a signed-in user without the page's role → ClientSearch.aspx?err=1 (no session: the sign-in gate)
+  if (session && !canOpen(screen, session)) {
+    window.history.replaceState(null, '', DENIED_SEARCH);
+    return { screen: 'c360', dataState: null };
+  }
   return { screen, dataState };
 }
+
+const readUi = () => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams(), ...readClientParams(), ...readMessageParams() });
 
 function preventHashLinks(e: MouseEvent) {
   if ((e.target as HTMLElement).closest('a[href="#"]')) e.preventDefault();
@@ -48,8 +60,9 @@ export function App() {
 }
 
 function LegacyApp() {
+  const [session, setSession] = useState(currentSession);
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams(), ...readClientParams(), ...readMessageParams() }));
+  const [ui, setUi] = useState(readUi);
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -73,7 +86,14 @@ function LegacyApp() {
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
 
   const go = useCallback((screen: Screen) => {
+    if (!canOpen(screen, currentSession())) {
+      window.history.pushState(null, '', DENIED_SEARCH);
+      setLoc(readLocation());
+      setUi(s => ({ ...s, ...readClientParams() }));
+      return;
+    }
     const q = stripMessageParams(new URLSearchParams(window.location.search));
+    q.delete('err');
     q.set('screen', screen);
     window.history.pushState(null, '', '?' + q.toString());
     setLoc(l => ({ ...l, screen }));
@@ -81,9 +101,29 @@ function LegacyApp() {
     setUi(s => ({ ...s, ...readMessageParams() }));
   }, []);
 
+  // 006 Login.aspx success: Session + SetLastLogin, then ClientSearch.aspx whatever the deep link (ReturnUrl ignored)
+  const signIn = useCallback((s: PvSession) => {
+    startSession(s);
+    window.history.replaceState(null, '', SIGNED_IN_LANDING);
+    setSession(s);
+    setLoc(readLocation());
+    setUi(readUi());
+  }, []);
+
+  // 006 Site.Master Log out: SignOut + Session.Abandon, then Login.aspx
+  const logout = useCallback(() => {
+    endSession();
+    window.history.pushState(null, '', window.location.pathname);
+    setSession(null);
+    setLoc(readLocation());
+    setUi(readUi());
+  }, []);
+
+  if (!session) return <Login onSignIn={signIn} />;
+
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
   const dataState = loc.dataState && loc.dataState !== 'Populated' ? loc.dataState : fetched;
-  const m = buildModel(loc.screen, dataState, ui, setState, go, data, load);
+  const m = buildModel(loc.screen, dataState, ui, setState, go, data, load, session, logout);
   const { nav, crumb, title, subtitle, ctx, isClientView, showCtx, userInitials, userName, userRole, show, isLoading, isEmpty, isError, loadingMsg, skeleton, emptyTitle, emptyBody, emptyCta, errTitle, errBody, errAction, errRef } = m;
 
   return (
@@ -103,8 +143,9 @@ function LegacyApp() {
           <a href={workspaceHref('clients')} style={{ flex: "none", padding: "5px 10px", background: "#ffd200", color: "#002d62", borderRadius: "6px", fontWeight: "700", fontSize: "12px", textDecoration: "none" }}>Wealth workspace</a>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flex: "none" }}>
             <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#ffd200", color: "#002d62", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700", fontSize: "11px" }}>{userInitials}</div>
-            <div style={{ display: "flex", flexDirection: "column", lineHeight: "13px", whiteSpace: "nowrap" }}><span style={{ fontWeight: "600", color: "#fff" }}>{userName}</span><span>{userRole}</span></div>
+            <div style={{ display: "flex", flexDirection: "column", lineHeight: "13px", whiteSpace: "nowrap" }}><span data-testid="shell-user" style={{ fontWeight: "600", color: "#fff" }}>{userName}</span><span data-testid="shell-role">{userRole}</span></div>
           </div>
+          <button type="button" data-testid="shell-logout" onClick={m.logout} style={{ flex: "none", font: "inherit", fontSize: "12px", padding: "4px 8px", background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.5)", borderRadius: "6px", cursor: "pointer" }}>Log out</button>
         </div>
       </header>
       <div style={{ flex: "1", display: "flex", minHeight: "0" }}>
@@ -113,7 +154,7 @@ function LegacyApp() {
             <div style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
               <div style={{ font: "500 10.5px 'IBM Plex Mono',monospace", letterSpacing: ".04em", textTransform: "uppercase", color: "rgba(25,25,25,.5)", padding: "0 16px 6px" }}>{g.label}</div>
               {g.items.map((it, it_i) => (<Fragment key={it_i}>
-                <div onClick={it.onClick} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "7px 16px 7px 13px", cursor: "pointer", borderLeft: `3px solid ${it.bar}`, background: it.bg, color: it.fg, fontWeight: it.weight, fontSize: "12.5px" }} className="hov-nav">
+                <div data-testid={`nav-${it.id}`} onClick={it.onClick} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "7px 16px 7px 13px", cursor: "pointer", borderLeft: `3px solid ${it.bar}`, background: it.bg, color: it.fg, fontWeight: it.weight, fontSize: "12.5px" }} className="hov-nav">
                   <span>{it.label}</span>
                   {it.badge && (<><span style={{ fontSize: "10.5px", fontWeight: "600", padding: "1px 6px", borderRadius: "9px", background: it.badgeBg, color: it.badgeFg }}>{it.badge}</span></>)}
                 </div>
