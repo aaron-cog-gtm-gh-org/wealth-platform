@@ -28,5 +28,5 @@ Ordered by dependency; `[P]` tasks can run in parallel with the previous task. T
 ## Phase 5: Validation
 - [x] T040 `scripts/legacy-parity/compare-settlements.mjs`: both apps in Chrome, all accounts, redirects, Show/switch/Back/detail flows.
 - [x] T041 `npm run typecheck`, `lint`, `build`, `test:unit`; `visual-diff` vs. the base branch.
-- [ ] T042 Recorded side-by-side walkthrough (testing agent) on the final commit.
+- [x] T042 Recorded side-by-side walkthrough (testing agent) on the final commit.
 - [x] T043 `retro.md`.

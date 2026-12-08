@@ -7,11 +7,11 @@ export function SettlementExceptions({ m }: { m: Model }) {
   return (
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <div data-testid="settlements" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 300px", gap: "12px", alignItems: "start" }}>
-          <div style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px", minWidth: "0" }}>
+        <div data-testid="settlements" style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start" }}>
+          <div style={{ flex: "1 1 560px", background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px", minWidth: "0" }}>
             <div style={{ padding: "8px 12px", borderBottom: "1px solid #eef0f3", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
               <span style={{ fontWeight: "600" }}>Settlements <span style={{ fontWeight: "400", color: "rgba(25,25,25,.56)" }}>· Acct No <span data-testid="settle-acct-no">{sx.acctNo}</span> · <span data-testid="settle-client">{sx.client}</span> · Safe code <span data-testid="settle-safe-code">{sx.safeCode}</span></span></span>
-              <form key={`${sx.acctId}|${sx.from}|${sx.to}`} onSubmit={sx.onShow} style={{ display: "flex", alignItems: "center", gap: "6px", color: "rgba(25,25,25,.56)" }}>
+              <form key={`${sx.acctId}|${sx.from}|${sx.to}`} onSubmit={sx.onShow} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px", color: "rgba(25,25,25,.56)" }}>
                 <select aria-label="Account" value={String(sx.acctId)} onChange={sx.onAcct} style={{ font: "inherit", padding: "3px 6px", border: "1px solid #d5dbe3", borderRadius: "4px", color: "#191919", maxWidth: "220px" }}>
                   {sx.accounts.map(a => <option key={a.value} value={a.value}>{a.label}</option>)}
                 </select>
@@ -40,7 +40,7 @@ export function SettlementExceptions({ m }: { m: Model }) {
               ))}
             </div></div>}
           </div>
-          {sx.detail && <div data-testid="settle-detail" style={{ background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
+          {sx.detail && <div data-testid="settle-detail" style={{ flex: "0 0 300px", maxWidth: "100%", background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px" }}>
             <div style={{ padding: "10px 12px", borderBottom: "1px solid #eef0f3", display: "flex", flexDirection: "column", gap: "2px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}><span data-testid="settle-detail-ref" style={{ fontFamily: "'IBM Plex Mono',monospace", fontWeight: "600" }}>{sx.detail.ref}</span><span>{sx.detail.msg} {sx.detail.dir}</span></div>
               <span style={{ font: "600 14px Inter,sans-serif" }}>{sx.detail.instrument}</span>

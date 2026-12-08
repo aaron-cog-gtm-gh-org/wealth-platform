@@ -33,7 +33,10 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
    005 lands).
 5. **`TryParseUkDate` location.** Ported locally in `settlements.ts`; it moves to 002's `src/model/pv/webutil.ts`
    when that lands.
-6. **Golden size.** `fixtures/legacy/golden/settlements.json` is ~3 MB (240 pages, full rows).
+6. **Narrow pane (fixed).** The recorded walkthrough (legacy and modern side by side, modern pane 708 CSS px)
+   found the confirmation detail covering the From/To boxes and Show. The card and detail now wrap (the detail
+   drops below the grid under ~880 px of content width) instead of sharing a fixed two-column grid.
+7. **Golden size.** `fixtures/legacy/golden/settlements.json` is ~3 MB (240 pages, full rows).
 
 No data discrepancy was found: every date, type, direction, ISIN, name (including `UNKNOWN INSTRUMENT <isin>`),
 quantity, amount, currency, reference, label and message matched.
