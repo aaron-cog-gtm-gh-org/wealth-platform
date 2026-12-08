@@ -14,6 +14,7 @@ import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
+import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -25,6 +26,7 @@ interface Location {
 }
 
 function readLocation(): Location {
+  if (settlementsRedirect()) window.history.replaceState(null, '', '?screen=c360');
   const q = new URLSearchParams(window.location.search);
   const screen = SCREENS.find(s => s === q.get('screen')) ?? 'c360';
   const dataState = DATA_STATES.find(s => s === q.get('state')) ?? null;
@@ -41,7 +43,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -57,7 +59,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams() })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);

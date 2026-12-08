@@ -21,6 +21,13 @@ export interface UiState {
   /** Portfolio custody holdings: legacy ACCT_ID and `stmt` (yyyyMMdd), from `?acct=&stmt=`. */
   custodyAcct: number | null;
   custodyStmt: string | null;
+  /** Settlements (003): `?from=&to=` as typed (the applied window; account is `custodyAcct`). */
+  settleFrom: string | null;
+  settleTo: string | null;
+  /** Settlements (003): the From/To text after a Show whose dates did not parse (legacy keeps the old grid). */
+  settleTyped: { from: string; to: string } | null;
+  /** Settlements (003): file name of the confirmation open in the detail panel. */
+  settleSel: string | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -36,6 +43,10 @@ export const INITIAL_UI_STATE: UiState = {
   rail: 'Wire',
   custodyAcct: null,
   custodyStmt: null,
+  settleFrom: null,
+  settleTo: null,
+  settleTyped: null,
+  settleSel: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;
