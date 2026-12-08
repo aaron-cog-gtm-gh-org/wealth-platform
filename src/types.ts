@@ -18,6 +18,9 @@ export interface UiState {
   amount: string;
   bene: number;
   rail: Rail;
+  /** Portfolio custody holdings: legacy ACCT_ID and `stmt` (yyyyMMdd), from `?acct=&stmt=`. */
+  custodyAcct: number | null;
+  custodyStmt: string | null;
 }
 
 export const INITIAL_UI_STATE: UiState = {
@@ -31,6 +34,8 @@ export const INITIAL_UI_STATE: UiState = {
   amount: '40000',
   bene: 0,
   rail: 'Wire',
+  custodyAcct: null,
+  custodyStmt: null,
 };
 
 export type SetUiState = (patch: Partial<UiState> | ((s: UiState) => Partial<UiState>)) => void;

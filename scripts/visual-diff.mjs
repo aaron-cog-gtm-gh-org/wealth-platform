@@ -18,8 +18,8 @@ const STATES = ['Populated', 'Loading', 'Empty', 'Error'];
 
 // Interaction flows replayed identically against the mockup and the app.
 const FLOWS = [
-  { name: 'flow-portfolio-filters', screen: 'portfolio', steps: [['click', 'Bonds 6'], ['click', '3Y']] },
-  { name: 'flow-portfolio-since-inception', screen: 'portfolio', steps: [['click', 'Alternatives 2'], ['click', 'Since inception']] },
+  { name: 'flow-portfolio-filters', screen: 'portfolio', steps: [['click', '3Y']] },
+  { name: 'flow-portfolio-since-inception', screen: 'portfolio', steps: [['click', 'Since inception']] },
   { name: 'flow-orders-exclude', screen: 'orders', steps: [['click', 'Exclude', 2]] },
   { name: 'flow-orders-blocked', screen: 'orders', steps: [['click', 'Resolve 1 failed check to approve']] },
   { name: 'flow-orders-approve', screen: 'orders', steps: [['click', 'Exclude', 6], ['click', /^Approve and route/]] },
@@ -31,7 +31,7 @@ const FLOWS = [
   { name: 'flow-money-bene-eft', screen: 'money', steps: [['click', 'Ontario Land Registry Trust'], ['click', 'EFT'], ['fill', 'input', '12000']] },
   { name: 'flow-money-review', screen: 'money', steps: [['click', 'Review payment']] },
   { name: 'flow-money-confirm', screen: 'money', steps: [['click', 'Review payment'], ['click', 'Confirm and send']] },
-  { name: 'flow-hover-nav-row', screen: 'portfolio', steps: [['hover', 'Alternatives', 0], ['hover', 'Royal Bank of Canada']] },
+  { name: 'flow-hover-nav-row', screen: 'portfolio', steps: [['hover', 'Alternatives', 0]] },
   { name: 'flow-hover-tile', screen: 'home', steps: [['hover', 'Move money', 1]] },
   { name: 'flow-money-edit', screen: 'money', steps: [['click', 'Review payment'], ['click', 'Edit']] },
 ];

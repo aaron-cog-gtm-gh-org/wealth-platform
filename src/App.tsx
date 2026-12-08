@@ -12,6 +12,7 @@ import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
+import { readCustodyParams } from './model/custody';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -39,7 +40,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(INITIAL_UI_STATE);
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams() }));
   const [data, setData] = useState<Data>(legacyData);
 
   const load = useCallback(() => {
@@ -47,7 +48,7 @@ function LegacyApp() {
   }, []);
 
   useEffect(() => {
-    const onPop = () => setLoc(readLocation());
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
