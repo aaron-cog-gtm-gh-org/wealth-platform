@@ -15,7 +15,7 @@ screen (`src/screens/MessageBrowser.tsx`).
 - Filters: type (`All`/`MT535`/`MT54x`), date (`dd/MM/yyyy` exact on the date in the name), safe (leading zeros
   ignored on both sides, so `16558`, `0016558` are equal). List: File Name (link `?file=<name>`), Msg Type, Date
   (`dd/MM/yyyy`), Size; 50 per page with pager. Empty → `No files match.`; bad date → `Enter date as dd/MM/yyyy.`
-  (no grid).
+  and the grid is not rebound (none on first load; after a List the previous grid stays).
 - Query string on first load: `type=535` / `type=54x` select the type (any other value → `All`); `?file=` shows the
   file and stops; `date` fills the date box; list runs if `date` or `type` is present. `?date=bad` → date message.
 - View file: looked up **by exact file name in the index** (never a path from input); not found, blank, or outside
@@ -55,7 +55,8 @@ screen (`src/screens/MessageBrowser.tsx`).
 - The safe filter uses the code in the **file name**, not `97A`: `MT544_11397_20260916_001.txt` (whose `97A::SAFE` is
   8 digits, invisible on Settlements) is found by `11397`.
 - Raw text is rendered as text (React escaping), never as HTML; `<`, `&` in messages display literally.
-- Paging uses the last list result (legacy session); changing filters resets to page 1.
+- Paging uses the last list result (legacy session). Listing again keeps the GridView page index, clamped to the
+  new page count (legacy, confirmed live: page 3 of All then safe `16558` shows page 2), it does not reset to page 1.
 - Date filter compares the date in the file name, not the message content.
 
 ## Requirements
