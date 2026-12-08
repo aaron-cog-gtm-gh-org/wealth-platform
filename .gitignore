@@ -12,3 +12,4 @@ playwright-report/
 .venv/
 __pycache__/
 .pgdata/
+coverage/
