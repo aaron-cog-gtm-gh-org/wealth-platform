@@ -1,12 +1,28 @@
 import { CLASS_COLORS } from '../data';
 import type { Data } from '../data';
 import type { ChangeEvent } from 'react';
-import { AMBER as amber, GREEN as green, MUTE as mute, RED as red, dayMonth, dayMonthYear, fmt, money, pct as pc, pill, signedMoney as sgn, signedPts, yearsBetween } from '../format';
+import { AMBER as amber, GREEN as green, MUTE as mute, RED as red, dayMonth, dayMonthYear, fmt, money, pct as pc, pill, signedMoney as sgn, signedPts } from '../format';
 import type { PillKind } from '../format';
 import type { Period, Rail, Screen, SetUiState, UiState } from '../types';
-import { CUSTODY_ACCOUNTS, INSTRUMENT_NAMES, custodyIndex, pushCustodyParams } from './custody';
+import { buildClientSearchPage, onGet, onPage, onSearch } from './clientSearch';
+import type { ClientSearchState } from './clientSearch';
+import { buildClientSummary } from './clientSummary';
+import { pushClientParams, saveLastSearch, setAcctParam } from './clients';
+import { CUSTODY_ACCOUNTS, DEFAULT_CUSTODY_ACCT, INSTRUMENT_NAMES, PV_SEED, custodyIndex, pushCustodyParams } from './custody';
 import { buildHoldingsPage } from './holdings';
-import { AS_OF, totalSource } from './shell';
+import { SETTLEMENT_ACCOUNTS, pushSettlementParams, settlementsAccount, settlementsSource, todayYmd } from './settlementSource';
+import { buildSettlementsPage, parseUkDate, showSettlements } from './settlements';
+import { buildPositionCheckPage, saveReconNote } from './pv/positionCheck';
+import { currentSession } from './pv/session';
+import { browserStore } from './pv/store';
+import { pushReconParams } from './reconSource';
+import type { FormEvent, MouseEvent } from 'react';
+import { ADMIN_RELOADED, ADMIN_RELOAD_CONFIRM, buildAdminPage } from './admin';
+import { adminIndex, adminUsers, reloadAdminIndex } from './adminSource';
+import { totalSource } from './shell';
+import { buildMessageBrowserPage, listMessages, loadMessages, pageMessages } from './messageBrowser';
+import type { TypeValue } from './messageBrowser';
+import { messageFiles, pushMessages, replaceMessages } from './messages';
 
 export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) => void, data: Data) {
   const D = { holdings: data.holdings, total: data.totalValue, accounts: data.accounts, alloc: data.allocation, SRC: data.PRICE_SOURCE, COLORS: CLASS_COLORS, classes: data.ASSET_CLASSES };
@@ -19,15 +35,29 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     // Client 360
     const accounts = D.accounts.map(a => ({ ...a, mvFmt: money(a.mv) }));
     const alloc = D.alloc.map(a => { const d = a.a - a.t; return { cls: a.cls, color: a.color, mvFmt: money(a.mv), actual: a.a.toFixed(1) + '%', target: a.t.toFixed(1) + '%', actualW: (a.a * 100 / 35).toFixed(1) + '%', targetW: (a.t * 100 / 35).toFixed(1) + '%', drift: (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1), driftColor: Math.abs(d) > 2 ? red : Math.abs(d) > 1 ? amber : mute, src: `${D.holdings.filter(h => h.cls === a.cls).length} positions · ${D.SRC[a.cls]}` }; });
-    const profile = ([['Legal name', C.legalName], ['Client ID', C.id], ['Born', `${dayMonthYear(C.dateOfBirth)} (${yearsBetween(C.dateOfBirth, AS_OF)})`], ['Tax residency', C.taxResidency], ['Occupation', C.occupation], ['Risk profile', `${C.riskProfile} · ${C.riskScore}/10`], ['Time horizon', C.timeHorizon], ['KYC / AML', `${C.kycStatus} · next refresh ${dayMonthYear(C.kycNextRefreshDate)}`, green], ['Suitability', 'Signed ' + dayMonthYear(C.suitabilitySignedDate)], ['Preferred contact', C.preferredContact], ['Power of attorney', C.powerOfAttorney]] as [string, string, string?][]).map(([k, v, c]) => ({ k, v, color: c || '#191919' }));
-    const household = HH.members.map(x => ({ n: x.name, r: x.relationship, a: x.accounts }));
     const PRIORITY = { HIGH: [red, red], MEDIUM: [amber, amber], NORMAL: ['#005daa', mute], LOW: ['#8a94a3', mute] };
     const tasks = HH.tasks.map(x => ({ t: x.title, next: x.nextStep, due: x.due, color: PRIORITY[x.priority][0], dueColor: PRIORITY[x.priority][1] }));
     const comms = HH.communications.map(x => ({ t: x.channel, d: dayMonth(x.date), s: x.summary }));
     const docs = HH.documents.map(x => ({ n: x.title, d: dayMonthYear(x.date) }));
 
+    // 002 Client search + Client 360 summary (ClientSearch.aspx, ClientSummary.aspx), shared with the portal home
+    const searchState: ClientSearchState = { lastSearch: st.pvSearch, pageIndex: st.pvSearchPage };
+    const pvSummary = st.pvClientId == null ? null : buildClientSummary(st.pvClientId, PV_SEED, custodyIndex());
+    const openClient = (cid: number | null) => { pushClientParams({ cid }); setState({ pvClientId: cid }); };
+    const openAcct = (screen: Screen, acctId: number) => { setAcctParam(acctId); setState({ custodyAcct: acctId, custodyStmt: null }); go(screen); };
+    const c360 = {
+      search: buildClientSearchPage(PV_SEED, { err: new URLSearchParams(window.location.search).get('err'), lastSearch: st.pvSearch, pageIndex: st.pvSearchPage, txtSearch: '' }),
+      summary: pvSummary && { ...pvSummary, rows: pvSummary.rows.map(r => ({ ...r, onHoldings: r.stmtYmd ? () => openAcct('portfolio', r.acctId) : null, onSettlements: () => openAcct('exceptions', r.acctId) })) },
+      onEnter: () => setState(s => ({ pvSearchPage: onGet({ lastSearch: s.pvSearch, pageIndex: s.pvSearchPage }).pageIndex })),
+      onSearch: (text: string) => { saveLastSearch(text); pushClientParams({ q: text }); const next = onSearch(searchState, text, PV_SEED); setState({ pvSearch: next.lastSearch, pvSearchPage: next.pageIndex }); },
+      onPage: (pageIndex: number) => setState({ pvSearchPage: onPage(searchState, pageIndex).pageIndex }),
+      openClient,
+      closeClient: () => openClient(null),
+    };
+    const homePv = c360.summary;
+
     // Portfolio
-    const custodyAcct = CUSTODY_ACCOUNTS.find(a => a.acctId === st.custodyAcct) ?? CUSTODY_ACCOUNTS[0];
+    const custodyAcct = CUSTODY_ACCOUNTS.find(a => a.acctId === st.custodyAcct) ?? CUSTODY_ACCOUNTS.find(a => a.acctId === DEFAULT_CUSTODY_ACCT)!;
     const custodyPage = buildHoldingsPage(custodyIndex(), INSTRUMENT_NAMES, custodyAcct, st.custodyStmt);
     const selectCustody = (acctId: number, stmt: string | null) => { pushCustodyParams(acctId, stmt); setState({ custodyAcct: acctId, custodyStmt: stmt }); };
     const custody = {
@@ -95,6 +125,20 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     const calls = R.alternatives.capitalCalls.map(c => [c.due, c.description, money(c.amount), c.status, c.status === 'Estimate' ? 'mute' : 'info']).map(([d, f, a, s, k]) => { const p = pill(k as PillKind); return { d, f, a, s, bg: p[0], fg: p[1] }; });
     const dists = R.alternatives.distributions.map(x => [dayMonthYear(x.date), x.fund, x.type, money(x.amount)]).map(([d, f, t, a]) => ({ d, f, t, a }));
 
+    // Message browser (MessageBrowser.aspx, slice 005)
+    const msgFiles = messageFiles();
+    const msgForm = { type: st.msgType ?? '', date: st.msgDate, safe: st.msgSafe };
+    const messages = {
+      ...buildMessageBrowserPage(msgFiles, st),
+      typeValue: msgForm.type,
+      onType: (e: ChangeEvent<HTMLSelectElement>) => setState({ msgType: e.target.value as TypeValue }),
+      onDate: (e: ChangeEvent<HTMLInputElement>) => setState({ msgDate: e.target.value }),
+      onSafe: (e: ChangeEvent<HTMLInputElement>) => setState({ msgSafe: e.target.value }),
+      onList: () => { const next = listMessages(msgFiles, st, msgForm); pushMessages(next, { type: msgForm.type, date: msgForm.date }); setState(next); },
+      onPage: (page: number) => { const next = pageMessages(msgFiles, st, msgForm, page); replaceMessages(next); setState(next); },
+      openFile: (name: string) => { const next = loadMessages(msgFiles, '?file=' + encodeURIComponent(name)); pushMessages(next, { file: name }); setState(next); },
+    };
+
     // Exceptions
     const E = data.settlementExceptions;
     const rows = E.rows.filter(r => st.exCause === 'All' || r.cause === st.exCause);
@@ -107,6 +151,82 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     const exSel = { ...sel, ageColor: ageC(sel.age), ageLong: sel.age === 0 ? 'Opened today' : `Open ${sel.age} business day${sel.age > 1 ? 's' : ''}`,
       fields: [['Value', money(sel.val)], ['Instrument', sel.inst], ['Direction', sel.side], ['Account', sel.acct], ['Counterparty', sel.cpty], ['Intended settle', sel.age ? `${sel.age}d ago` : 'Today'], ['Owner', sel.owner], ['Linked trade', 'TR-' + sel.id.slice(3) + '-01']].map(([k, v]) => ({ k, v })),
       timeline: [['Fail reported by ' + sel.cpty, sel.age ? `${sel.age}d ago · 09:12 ET` : 'Today · 09:12 ET', red], ['Exception created, cause classified', 'auto · rule SET-FAIL-04', '#8a94a3'], [sel.owner === 'Unassigned' ? 'Awaiting owner' : 'Assigned to ' + sel.owner, sel.owner === 'Unassigned' ? `auto-assign ${E.queue.autoAssignTime} ET` : 'Wealth Ops – Toronto', sel.owner === 'Unassigned' ? amber : '#8a94a3'], ['Next: ' + sel.actionShort, 'suggested', '#005daa']].map(([t, d, color]) => ({ t, d, color })) };
+
+    // Admin (007): Admin.aspx archive stats, Reload archive (OnClientClick confirm) and the read-only users grid;
+    // a thunk so the archive index is only built when the admin screen renders
+    const admin = () => ({
+      ...buildAdminPage(adminIndex(), adminUsers(), st.adminMsg ?? ''),
+      onReload: () => {
+        if (typeof window !== 'undefined' && !window.confirm(ADMIN_RELOAD_CONFIRM)) return;
+        reloadAdminIndex();
+        setState({ adminMsg: ADMIN_RELOADED });
+      },
+    });
+
+    // Settlements (003): Settlements.aspx for `custodyAcct` → exceptions (grid, Show, detail) and activity (same list)
+    const settleAcct = settlementsAccount(st.custodyAcct == null ? null : String(st.custodyAcct)) ?? SETTLEMENT_ACCOUNTS.find(a => a.acctId === CUSTODY_ACCOUNTS[0].acctId)!;
+    const settleSrc = settlementsSource();
+    const settleBase = buildSettlementsPage(settleSrc, settleAcct, st.settleFrom, st.settleTo, todayYmd());
+    const settlePage = st.settleTyped ? showSettlements(settleSrc, settleAcct, settleBase, st.settleTyped.from, st.settleTyped.to) : settleBase;
+    const settleConf = settlePage.confirms.find(c => c.fileName === st.settleSel) ?? settlePage.confirms[0] ?? null;
+    const settleSelRow = settleConf ? settlePage.rows[settlePage.confirms.indexOf(settleConf)] : null;
+    const settlements = {
+      ...settlePage,
+      acctId: settleAcct.acctId,
+      accounts: SETTLEMENT_ACCOUNTS.map(a => ({ value: String(a.acctId), label: `${a.acctNo} · ${a.clientName}` })),
+      onAcct: (e: ChangeEvent<HTMLSelectElement>) => { const id = Number(e.target.value); pushSettlementParams(id, null, null); setState({ custodyAcct: id, settleFrom: null, settleTo: null, settleTyped: null, settleSel: null }); },
+      onShow: (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget), from = String(f.get('from') ?? ''), to = String(f.get('to') ?? '');
+        if (parseUkDate(from) == null || parseUkDate(to) == null) { setState({ settleTyped: { from, to } }); return; }
+        pushSettlementParams(settleAcct.acctId, from.trim(), to.trim());
+        setState({ custodyAcct: settleAcct.acctId, settleFrom: from.trim(), settleTo: to.trim(), settleTyped: null, settleSel: null });
+      },
+      rows: settlePage.rows.map((r, i) => { const c = settlePage.confirms[i]; return { ...r, key: c.fileName ?? String(i), selected: c === settleConf, onClick: () => setState({ settleSel: c.fileName }) }; }),
+      detail: settleConf && settleSelRow ? {
+        ...settleSelRow,
+        fields: [['Trade date', settleSelRow.tradeDate], ['Settle date', settleSelRow.settleDate], ['ISIN', settleSelRow.isin], ['Quantity', settleSelRow.qty], ['Amount', `${settleSelRow.amount} ${settleSelRow.ccy}`.trim()], ['Function', settleConf.fn ?? ''], ['Previous ref', settleConf.prev ?? ''], ['Day folder', settleConf.folder ?? ''], ['File', settleConf.fileName ?? ''], ['Raw amount (19A::ESTT)', settleConf.amountRaw ?? ''], ['Safekeeping (97A)', settleConf.custAcct ?? '']].map(([k, v]) => ({ k, v, id: k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') })),
+        messageHref: '?screen=messages&file=' + encodeURIComponent(settleConf.fileName ?? ''),
+      } : null,
+    };
+
+    // Position check (004): PositionCheck.aspx → recon (account/date check, Check All, inline RECON_NOTE edit)
+    const reconStore = browserStore();
+    const reconPage = buildPositionCheckPage(settleSrc, SETTLEMENT_ACCOUNTS, reconStore, { acct: st.reconAcct, stmt: st.reconStmt, allDate: st.reconAllDate, edit: st.reconEdit, saved: st.reconSaved });
+    const reconShow = (acct: string | null, stmt: string | null, allDate: string | null = null) => setState({ reconAcct: acct, reconStmt: stmt, reconAllDate: allDate, reconEdit: null, reconSaved: false, ...(acct != null && /^\d+$/.test(acct) ? { custodyAcct: Number(acct) } : {}) });
+    const reconRun = reconPage.run;
+    const recon = {
+      ...reconPage,
+      formKey: `${reconPage.acct}|${reconPage.date}|${reconPage.allDate}|${st.reconAllDate}`,
+      onAcct: (e: ChangeEvent<HTMLSelectElement>) => { pushReconParams(e.target.value, null); reconShow(e.target.value, null); },
+      onSubmit: (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget), stmt = String(f.get('stmt') ?? '');
+        if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute('name') === 'all') { reconShow(reconPage.acct, stmt, String(f.get('allDate') ?? '')); return; }
+        pushReconParams(reconPage.acct, stmt || null);
+        reconShow(reconPage.acct, stmt);
+      },
+      rows: reconPage.rows?.map((r, i) => ({
+        ...r,
+        key: r.isin,
+        onEdit: () => setState({ reconEdit: i, reconSaved: false }),
+        onCancel: () => setState({ reconEdit: null, reconSaved: false }),
+        onUpdate: (e: FormEvent<HTMLFormElement>) => {
+          e.preventDefault();
+          if (!reconRun) return;
+          const f = new FormData(e.currentTarget);
+          // the WebForms post sends textarea line breaks as CRLF
+          saveReconNote(reconStore, reconRun.acctId, r.isin, reconRun.stmt, String(f.get('status') ?? 'OPEN'), String(f.get('note') ?? '').replace(/\r?\n/g, '\r\n'), currentSession().userName, new Date());
+          setState({ reconEdit: null, reconSaved: true });
+        },
+      })) ?? null,
+      allRows: reconPage.allRows?.map(r => ({
+        ...r,
+        key: String(r.acctId),
+        href: `?screen=recon&acct=${r.acctId}&stmt=${r.stmt}`,
+        onView: (e: MouseEvent<HTMLAnchorElement>) => { e.preventDefault(); pushReconParams(String(r.acctId), r.stmt); reconShow(String(r.acctId), r.stmt); },
+      })) ?? null,
+    };
 
     // Client home / activity
     const recent = R.activity.feed.map(x => [dayMonth(x.date), x.description, x.account, x.amount] as [string, string, string, number]).map(([date, desc, acct, amt]) => ({ date, desc, acct, amtFmt: sgn(amt, 2), amtColor: amt > 0 ? green : '#191919' }));
@@ -143,12 +263,16 @@ export function buildScreens(st: UiState, setState: SetUiState, go: (s: Screen) 
     goMoney,
     accounts,
     alloc,
-    profile,
-    household,
+    c360,
+    homePv,
     tasks,
     comms,
     docs,
     custody,
+    settlements,
+    recon,
+    admin,
+    messages,
     dayChg,
     ytdChg,
     kpis,

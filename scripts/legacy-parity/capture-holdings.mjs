@@ -58,7 +58,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const ai = args.indexOf('--all-accounts');
   const ids = ai >= 0
     ? readFileSync(args[ai + 1] + '/db/seed/03_ACCOUNT.sql', 'utf8').match(/VALUES \((\d+),/g).map(m => Number(m.match(/\d+/)[0]))
-    : JSON.parse(readFileSync('fixtures/legacy/reference/accounts.json', 'utf8')).map(a => a.acctId);
+    : JSON.parse(readFileSync('fixtures/legacy/golden/holdings.json', 'utf8')).accounts.map(a => a.acctId);
   const accounts = [];
   for (const id of ids) { accounts.push(await captureAccount(id)); process.stdout.write('.'); }
   mkdirSync(dirname(OUT), { recursive: true });

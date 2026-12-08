@@ -12,8 +12,15 @@ import { SettlementExceptions } from './screens/SettlementExceptions';
 import { ClientHome } from './screens/ClientHome';
 import { ActivityStatus } from './screens/ActivityStatus';
 import { MoveMoney } from './screens/MoveMoney';
+import { Reconciliation } from './screens/Reconciliation';
+import { Admin } from './screens/Admin';
+import { MessageBrowser } from './screens/MessageBrowser';
 import { DATA_STATES, INITIAL_UI_STATE, SCREENS } from './types';
 import { readCustodyParams } from './model/custody';
+import { readSettlementParams, settlementsRedirect } from './model/settlementSource';
+import { readReconParams } from './model/reconSource';
+import { readClientParams } from './model/clients';
+import { readMessageParams, stripMessageParams } from './model/messages';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
@@ -25,6 +32,7 @@ interface Location {
 }
 
 function readLocation(): Location {
+  if (settlementsRedirect()) window.history.replaceState(null, '', '?screen=c360');
   const q = new URLSearchParams(window.location.search);
   const screen = SCREENS.find(s => s === q.get('screen')) ?? 'c360';
   const dataState = DATA_STATES.find(s => s === q.get('state')) ?? null;
@@ -41,7 +49,7 @@ export function App() {
 
 function LegacyApp() {
   const [loc, setLoc] = useState(readLocation);
-  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams() }));
+  const [ui, setUi] = useState(() => ({ ...INITIAL_UI_STATE, ...readCustodyParams(), ...readSettlementParams(), ...readReconParams(), ...readClientParams(), ...readMessageParams() }));
   const [data, setData] = useState<Data | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -57,7 +65,7 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams() })); };
+    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false, adminMsg: null, ...readClientParams(), ...readMessageParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -65,10 +73,12 @@ function LegacyApp() {
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
 
   const go = useCallback((screen: Screen) => {
-    const q = new URLSearchParams(window.location.search);
+    const q = stripMessageParams(new URLSearchParams(window.location.search));
     q.set('screen', screen);
     window.history.pushState(null, '', '?' + q.toString());
     setLoc(l => ({ ...l, screen }));
+    setUi(s => (s.adminMsg == null ? s : { ...s, adminMsg: null }));
+    setUi(s => ({ ...s, ...readMessageParams() }));
   }, []);
 
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
@@ -119,7 +129,7 @@ function LegacyApp() {
         <main style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" }}>
           {isClientView && (<>
             <div style={{ background: "#fff8d6", borderBottom: "1px solid #f0dd8a", padding: "7px 20px", fontSize: "12px", color: "#5c4a00", display: "flex", justifyContent: "space-between" }}>
-              <span><strong>Client portal preview</strong> — you are viewing what Eleanor Whitfield sees. Actions are simulated and nothing is submitted.</span>
+              <span><strong>Client portal preview</strong> — you are viewing what {m.portalClientName} sees. Actions are simulated and nothing is submitted.</span>
               <span>WCAG 2.2 AA layout</span>
             </div>
           </>)}
@@ -190,6 +200,12 @@ function LegacyApp() {
             {show.activity && <ActivityStatus m={m} />}
 
             {show.money && <MoveMoney m={m} />}
+
+            {show.recon && <Reconciliation m={m} />}
+
+            {show.admin && <Admin m={m} />}
+
+            {show.messages && <MessageBrowser m={m} />}
           </div>
         </main>
       </div>
