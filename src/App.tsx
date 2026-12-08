@@ -18,26 +18,41 @@ import { loadBundledArchive } from './model/pv/bundled-archive';
 import { Workspace } from './workspace/Workspace';
 import { isWorkspaceLocation, workspaceHref } from './workspace/model';
 import type { DataState, Screen, SetUiState } from './types';
+import { LOGIN_MESSAGES, submitLogin } from './model/login';
+import { PV_LANDING, abandonSession, accessDenied, pvNavScreens, resolvePvRoute } from './model/pv/session';
+import type { Route } from './model/pv/session';
+import { createLocalStorageStore } from './model/pv/store';
+import { AccessDenied, PvUser } from './screens/PvChrome';
+import { PvError, PvErrorBoundary } from './screens/PvError';
+import { SignIn } from './screens/SignIn';
 
 interface Location {
-  screen: Screen;
+  route: Route;
   /** Forced via `?state=` for design review; otherwise derived from the API request. */
   dataState: DataState | null;
 }
 
+/** Resolves the URL through the PV gate (src/model/pv/session.ts); a gate redirect replaces the URL like a 302. */
 function readLocation(): Location {
-  const q = new URLSearchParams(window.location.search);
-  const screen = SCREENS.find(s => s === q.get('screen')) ?? 'c360';
-  const dataState = DATA_STATES.find(s => s === q.get('state')) ?? null;
-  return { screen, dataState };
+  const route = resolvePvRoute(window.location.search, SCREENS, window.sessionStorage, new Date());
+  if (route.redirect) window.history.replaceState(null, '', route.redirect);
+  const dataState = DATA_STATES.find(s => s === new URLSearchParams(window.location.search).get('state')) ?? null;
+  return { route, dataState };
 }
+
+const pvStore = () => createLocalStorageStore(undefined, window.localStorage);
 
 function preventHashLinks(e: MouseEvent) {
   if ((e.target as HTMLElement).closest('a[href="#"]')) e.preventDefault();
 }
 
 export function App() {
-  return isWorkspaceLocation() ? <Workspace /> : <LegacyApp />;
+  if (isWorkspaceLocation()) return <Workspace />;
+  return (
+    <PvErrorBoundary onError={() => window.history.replaceState(null, '', '?screen=error')}>
+      <LegacyApp />
+    </PvErrorBoundary>
+  );
 }
 
 function LegacyApp() {
@@ -65,16 +80,42 @@ function LegacyApp() {
 
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
 
+  const open = useCallback((search: string) => {
+    window.history.pushState(null, '', search);
+    setLoc(readLocation());
+    setUi(s => ({ ...s, ...readCustodyParams() }));
+  }, []);
+
   const go = useCallback((screen: Screen) => {
     const q = new URLSearchParams(window.location.search);
     q.set('screen', screen);
-    window.history.pushState(null, '', '?' + q.toString());
-    setLoc(l => ({ ...l, screen }));
-  }, []);
+    q.delete('err');
+    open('?' + q.toString());
+  }, [open]);
 
+  const signIn = useCallback(async (user: string, pwd: string) => {
+    const r = await submitLogin(pvStore(), window.sessionStorage, user, pwd, new Date());
+    if (r.kind === 'message') return r.message;
+    open(r.redirect);
+    return null;
+  }, [open]);
+
+  const logOut = useCallback(() => {
+    abandonSession(window.sessionStorage);
+    open('?screen=login');
+  }, [open]);
+
+  const { route } = loc;
+  const screen = route.view === 'screen' ? route.screen : PV_LANDING;
   const fetched: DataState = loadFailed ? 'Error' : data ? 'Populated' : 'Loading';
   const dataState = loc.dataState && loc.dataState !== 'Populated' ? loc.dataState : fetched;
-  const m = buildModel(loc.screen, dataState, ui, setState, go, data, load);
+  const m = buildModel(screen, dataState, ui, setState, go, data, load);
+
+  if (route.view === 'login') return <SignIn key={window.location.search} submit={signIn} />;
+  if (route.view === 'error') return <PvError />;
+
+  const session = route.session;
+  const pvNav = pvNavScreens(session).map(n => ({ label: n.label, onClick: () => go(n.screen), active: n.screen === screen }));
   const { nav, crumb, title, subtitle, ctx, isClientView, showCtx, userInitials, userName, userRole, show, isLoading, isEmpty, isError, loadingMsg, skeleton, emptyTitle, emptyBody, emptyCta, errTitle, errBody, errAction, errRef } = m;
 
   return (
@@ -92,10 +133,12 @@ function LegacyApp() {
         <div style={{ flex: "0 1 auto", minWidth: "0", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "14px", fontSize: "11px", color: "rgba(255,255,255,.9)", marginLeft: "auto" }}>
           <span style={{ minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>TSX open · data as of 14:47 ET · Mon 12-Oct-2026</span>
           <a href={workspaceHref('clients')} style={{ flex: "none", padding: "5px 10px", background: "#ffd200", color: "#002d62", borderRadius: "6px", fontWeight: "700", fontSize: "12px", textDecoration: "none" }}>Wealth workspace</a>
+          {session ? <PvUser userName={session.UserName} onLogout={logOut} /> : (<>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flex: "none" }}>
             <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#ffd200", color: "#002d62", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700", fontSize: "11px" }}>{userInitials}</div>
             <div style={{ display: "flex", flexDirection: "column", lineHeight: "13px", whiteSpace: "nowrap" }}><span style={{ fontWeight: "600", color: "#fff" }}>{userName}</span><span>{userRole}</span></div>
           </div>
+          </>)}
         </div>
       </header>
       <div style={{ flex: "1", display: "flex", minHeight: "0" }}>
@@ -111,6 +154,14 @@ function LegacyApp() {
               </Fragment>))}
             </div>
           </Fragment>))}
+          {pvNav.length > 0 && (<>
+            <div data-testid="pv-nav" style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
+              <div style={{ font: "500 10.5px 'IBM Plex Mono',monospace", letterSpacing: ".04em", textTransform: "uppercase", color: "rgba(25,25,25,.5)", padding: "0 16px 6px" }}>Portfolio Viewer</div>
+              {pvNav.map(n => (
+                <div key={n.label} onClick={n.onClick} style={{ padding: "7px 16px 7px 13px", cursor: "pointer", borderLeft: `3px solid ${n.active ? "#005daa" : "transparent"}`, background: n.active ? "#eaf1fa" : "transparent", color: n.active ? "#00427a" : "#191919", fontWeight: n.active ? 600 : 500, fontSize: "12.5px" }} className="hov-nav">{n.label}</div>
+              ))}
+            </div>
+          </>)}
           <div style={{ flex: "1" }}></div>
           <div style={{ padding: "10px 16px", borderTop: "1px solid #eef0f3", fontSize: "11px", color: "rgba(25,25,25,.56)", display: "flex", flexDirection: "column", gap: "3px" }}>
             <span>Hover any figure with a dotted underline to see its source.</span>
@@ -131,6 +182,7 @@ function LegacyApp() {
             </div>
             <div style={{ fontSize: "11.5px", color: "rgba(25,25,25,.56)" }}>{subtitle}</div>
           </div>
+          {session && screen === PV_LANDING && accessDenied(window.location.search) && <AccessDenied message={LOGIN_MESSAGES.denied} />}
           {showCtx && (<>
             <div style={{ margin: "12px 20px 0", background: "#fff", border: "1px solid #e1e5eb", borderRadius: "6px", display: "flex", flexWrap: "wrap" }}>
               {ctx.map((c, c_i) => (<Fragment key={c_i}>
