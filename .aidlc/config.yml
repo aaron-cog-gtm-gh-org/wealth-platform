@@ -1,0 +1,4 @@
+base_branch: main
+ticket_pattern: "[A-Z][A-Z0-9]+-\\d+"
+coverage:
+  changed_lines_min: 80
