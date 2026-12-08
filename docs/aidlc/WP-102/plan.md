@@ -188,7 +188,7 @@ Assumptions (accepted with the plan approval, "approved", Aaron):
 
 ## Tasks
 - [x] 1. `specs/002-auth/` spec, plan, tasks (FRs above, answers to Q1–Q7).
-- [ ] 2. Golden capture `capture-auth.mjs` + `fixtures/legacy/golden/auth.json` (incl. A1 disabled override, last-login check).
+- [x] 2. Golden capture `capture-auth.mjs` + `fixtures/legacy/golden/auth.json` (incl. A1 disabled override, last-login check).
 - [ ] 3. `users.ts` (lookup, hash, request validation) test-first.
 - [ ] 4. `session.ts` (session store, expiry, `requirePvPage`, `PV_PAGES`, `siteMaster`) test-first.
 - [ ] 5. `login.ts` (`submitLogin`, Error message, last-login write) test-first; `auth.parity.test.ts` green.

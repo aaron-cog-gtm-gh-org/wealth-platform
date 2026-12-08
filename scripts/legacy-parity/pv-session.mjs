@@ -65,6 +65,8 @@ export function createPvSession({ url = PV_URL, fetchImpl = fetch } = {}) {
     get: path => request(path),
     /** POST raw form fields. */
     post: (path, fields) => request(path, form(fields)),
+    /** POST an already URL-encoded form body (e.g. what a browser sends from a windows-1252 page). */
+    postBody: (path, body) => request(path, { method: 'POST', body, headers: { 'content-type': 'application/x-www-form-urlencoded' } }),
     /** Postback of a page already fetched: its hidden fields plus `fields` (control names -> values). */
     postBack: (path, page, fields) => request(path, form({ ...hiddenFields(page.html), ...fields })),
     /** Signs in through Login.aspx; resolves to the redirect target, rejects when legacy shows the form again. */
