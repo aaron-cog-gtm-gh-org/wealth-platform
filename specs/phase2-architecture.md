@@ -109,6 +109,9 @@ SQL column names. Typed access is `src/model/pv/seed.ts` (`APP_USER`, `CLIENT`, 
   `src/pv-archive.d.ts`): `{ path, name, size, text }[]` sorted by path, `path` relative to the archive root
   (`mt535/MT535_16558_20261009_001.txt`, `mt54x/20260715/MT545_16056_20260715_002.txt`), `size` the byte length on
   disk (Message Browser's Size column). Phase 1's `custodyIndex()` now reads MT535 from it.
+  In `vite build` the module inlines the archive as `JSON.parse("…")`. Under `vite` dev it is a top-level
+  `await fetch('/@pv-archive.json')` served by the plugin's middleware, because the dev transform pipeline runs out of
+  Node's default heap on a ~60 MB module. Consumers import it the same way in both modes.
 - Node tests read `fixtures/legacy/archive/` directly with `fs` (as `mt535.test.ts` does).
 - Slices must not import archive files individually (`import.meta.glob`) — one module, one copy in the bundle
   (≈10 MB, 1.2 MB gzip). A slice that needs lazy loading changes the plugin, not its callers.
