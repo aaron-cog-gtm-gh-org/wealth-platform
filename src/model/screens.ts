@@ -19,7 +19,7 @@ import { pushReconParams } from './reconSource';
 import type { FormEvent, MouseEvent } from 'react';
 import { ADMIN_RELOADED, ADMIN_RELOAD_CONFIRM, buildAdminPage } from './admin';
 import { adminIndex, adminUsers, reloadAdminIndex } from './adminSource';
-import { AS_OF, totalSource } from './shell';
+import { totalSource } from './shell';
 import { buildMessageBrowserPage, listMessages, loadMessages, pageMessages } from './messageBrowser';
 import type { TypeValue } from './messageBrowser';
 import { messageFiles, pushMessages, replaceMessages } from './messages';
