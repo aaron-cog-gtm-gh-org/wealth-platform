@@ -1,10 +1,10 @@
 ---
 ticket: WP-102
 title: "Auth: login, session, role gating, navigation and logout (legacy Portfolio Viewer → wealth-platform)"
-status: draft
+status: approved
 author: Devin (AI-assisted)
-approved_by:
-approved_at:
+approved_by: Aaron Diamond-Reivich (aarondr77)
+approved_at: 2026-12-08T20:44:00+05:30
 risk: medium
 ---
 
@@ -106,15 +106,15 @@ differ), no Jira, ticket key. Open decisions, each with my recommendation:
 
 | # | Question | Recommended answer | Answer | Answered by |
 |---|---|---|---|---|
-| 1 | **Gate scope.** Legacy gates every PV page; the modern app also has mockup screens (c360, orders, alts, exceptions, client portal) and the Workspace that are not PV pages. Which screens require a PV sign-in? | Only PV-migrated screens: today the `portfolio` screen (slice-001 holdings), later each slice's screen. Mockup screens and Workspace stay open, so `qa/` suites keep working; `visual-diff.mjs` and `compare-rendered.mjs` sign in first for `portfolio`. | | |
-| 2 | **Landing / access-denied target.** Legacy sends successful sign-ins and `?err=1` to `ClientSearch.aspx`, which arrives in WP-103. Where should they go until then? | One `PV_LANDING` constant = `portfolio` (the only gated screen), with the access-denied message as a banner there; WP-103 changes the constant to client search and moves the message into it. | | |
-| 3 | **Nav entries for screens not migrated yet** (Client Search, Position Check, Message Browser, Admin don't exist yet). | The nav model is complete and golden-tested for all roles now; an entry renders once its screen exists (each slice switches its own on). Until then the missing links are listed as *intentional (pending slice)* in the discrepancy table. Alternative: render all four now as links that open the legacy PV. | | |
-| 4 | **Session expiry.** Legacy InProc session expires after 20 min idle (and on browser close). `sessionStorage` ends with the tab but never times out, and is per tab (legacy cookie is shared by tabs). | Add the 20-min sliding idle expiry; accept per-tab sessions (record as intentional). | | |
-| 5 | **Legacy defect: re-sign-in keeps the previous user's session data** (probed: JSMITH sees PVADMIN's last client search). Keep or fix? | Fix: a successful sign-in replaces the whole PV session (classed *legacy defect*, legacy behaviour recorded in the harness). | | |
-| 6 | **Request-validation rule.** The running PV (Mono) accepts `</` and `<?`; IIS/.NET 4.8 (the production runtime, `targetFramework 4.8`) rejects them. Which wins? | .NET 4.8 rule (`<` followed by a letter, `!`, `/`, `?`; or `&#`); the two Mono-only inputs are recorded as *legacy runtime artifact*. Alternative: match Mono exactly. | | |
-| 7 | **Header identity.** The modern header shows a mock persona (Aaron Diamond / A. Nguyen). | When a PV session exists, the header shows `Logged in as: <USERNAME>` and `Log out` on every screen; with no session, today's persona stays (ungated screens unchanged in visual-diff). | | |
+| 1 | **Gate scope.** Legacy gates every PV page; the modern app also has mockup screens (c360, orders, alts, exceptions, client portal) and the Workspace that are not PV pages. Which screens require a PV sign-in? | Only PV-migrated screens: today the `portfolio` screen (slice-001 holdings), later each slice's screen. Mockup screens and Workspace stay open, so `qa/` suites keep working; `visual-diff.mjs` and `compare-rendered.mjs` sign in first for `portfolio`. | Recommended answer accepted: "approved" | Aaron |
+| 2 | **Landing / access-denied target.** Legacy sends successful sign-ins and `?err=1` to `ClientSearch.aspx`, which arrives in WP-103. Where should they go until then? | One `PV_LANDING` constant = `portfolio` (the only gated screen), with the access-denied message as a banner there; WP-103 changes the constant to client search and moves the message into it. | Recommended answer accepted: "approved" | Aaron |
+| 3 | **Nav entries for screens not migrated yet** (Client Search, Position Check, Message Browser, Admin don't exist yet). | The nav model is complete and golden-tested for all roles now; an entry renders once its screen exists (each slice switches its own on). Until then the missing links are listed as *intentional (pending slice)* in the discrepancy table. Alternative: render all four now as links that open the legacy PV. | Recommended answer accepted: "approved" | Aaron |
+| 4 | **Session expiry.** Legacy InProc session expires after 20 min idle (and on browser close). `sessionStorage` ends with the tab but never times out, and is per tab (legacy cookie is shared by tabs). | Add the 20-min sliding idle expiry; accept per-tab sessions (record as intentional). | Recommended answer accepted: "approved" | Aaron |
+| 5 | **Legacy defect: re-sign-in keeps the previous user's session data** (probed: JSMITH sees PVADMIN's last client search). Keep or fix? | Fix: a successful sign-in replaces the whole PV session (classed *legacy defect*, legacy behaviour recorded in the harness). | Recommended answer accepted: "approved" | Aaron |
+| 6 | **Request-validation rule.** The running PV (Mono) accepts `</` and `<?`; IIS/.NET 4.8 (the production runtime, `targetFramework 4.8`) rejects them. Which wins? | .NET 4.8 rule (`<` followed by a letter, `!`, `/`, `?`; or `&#`); the two Mono-only inputs are recorded as *legacy runtime artifact*. Alternative: match Mono exactly. | Recommended answer accepted: "approved" | Aaron |
+| 7 | **Header identity.** The modern header shows a mock persona (Aaron Diamond / A. Nguyen). | When a PV session exists, the header shows `Logged in as: <USERNAME>` and `Log out` on every screen; with no session, today's persona stays (ungated screens unchanged in visual-diff). | Recommended answer accepted: "approved" | Aaron |
 
-Assumptions (approve or correct with this plan):
+Assumptions (accepted with the plan approval, "approved", Aaron):
 - A1 Disabled-account branch: no password is known for the disabled seed users, so the capture temporarily sets
   JSMITH `ACTIVE_FLG='N'` in the disposable `pvsql` container, captures, then resets the DB (`pv-down.sh` + `pv-up.sh`).
   Modern tests use the same override through a test `PvStore` seed.
