@@ -32,7 +32,9 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
    constant harness user. `visual-diff` pre-seeds a PVADMIN session.
 7. **Wealth workspace not gated (scope).** `?screen=workspace` is the separate Phase 1 workspace app, not a
    migrated PV screen; it stays reachable signed out. Gating it belongs to the production auth follow-up.
-8. **Login card style.** Modern shell styling (same fields, button text and messages), not a pixel copy of the
+8. **Back after Log out (fixed).** The recorded run found that Chrome's back/forward cache could restore the
+   signed-in admin page after Log out. `pageshow` (persisted) and `popstate` now re-read the session and the gate.
+9. **Login card style.** Modern shell styling (same fields, button text and messages), not a pixel copy of the
    legacy page.
 
 ## Security note for the Stage C report (FR-006)

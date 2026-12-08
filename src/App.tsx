@@ -78,9 +78,16 @@ function LegacyApp() {
   useEffect(load, [load]);
 
   useEffect(() => {
-    const onPop = () => { setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false, adminMsg: null, ...readClientParams(), ...readMessageParams() })); };
+    const onPop = () => { setSession(currentSession()); setLoc(readLocation()); setUi(s => ({ ...s, ...readCustodyParams(), ...readSettlementParams(), settleTyped: null, ...readReconParams(), reconAllDate: null, reconEdit: null, reconSaved: false, adminMsg: null, ...readClientParams(), ...readMessageParams() })); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // 006: a back/forward-cache restore can bring back a page from before Log out; re-read the session and the gate
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) { setSession(currentSession()); setLoc(readLocation()); } };
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
   }, []);
 
   const setState: SetUiState = useCallback(patch => setUi(s => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })), []);
