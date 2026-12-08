@@ -1,6 +1,8 @@
-import type { AccountKey, AssetClass, WealthData } from './api/types';
+import type { AccountKey, AssetClass, Currency, WealthData } from './api/types';
+import { buildLegacyWealthData, TARGET_WEIGHTS } from './legacy/adapter';
 
-export type { AccountKey, AssetClass };
+export type { AccountKey, AssetClass, Currency };
+export { TARGET_WEIGHTS };
 
 export const CLASS_COLORS: Record<AssetClass, string> = {
   Cash: '#8a94a3',
@@ -22,7 +24,7 @@ export interface Holding {
   mv: number;
   cost: number;
   day: number;
-  ccy: 'CAD' | 'USD';
+  ccy: Currency;
 }
 
 export interface SettlementException {
@@ -96,3 +98,9 @@ export function deriveData(raw: WealthData) {
 }
 
 export type Data = ReturnType<typeof deriveData>;
+
+/** Default client dataset sourced from legacy-wealth-platform SWIFT/SQL fixtures via src/legacy/adapter.ts. */
+export const legacyWealthData: WealthData = buildLegacyWealthData();
+export const legacyData: Data = deriveData(legacyWealthData);
+
+export const { holdings, accounts, allocation, settlementExceptions, PRICE_SOURCE } = legacyData;
