@@ -30,7 +30,9 @@ Spec: [spec.md](spec.md) · Plan: [plan.md](plan.md) · Tasks: [tasks.md](tasks.
    the gate (`modern-sign-in.mjs`, one line each), `compare-admin` expects PVADMIN's own Last Login and clicks nav by
    `data-testid` (the role label "Administrator" matched `text=Admin`), and the two `positionCheck` tests use a
    constant harness user. `visual-diff` pre-seeds a PVADMIN session.
-7. **Login card style.** Modern shell styling (same fields, button text and messages), not a pixel copy of the
+7. **Wealth workspace not gated (scope).** `?screen=workspace` is the separate Phase 1 workspace app, not a
+   migrated PV screen; it stays reachable signed out. Gating it belongs to the production auth follow-up.
+8. **Login card style.** Modern shell styling (same fields, button text and messages), not a pixel copy of the
    legacy page.
 
 ## Security note for the Stage C report (FR-006)

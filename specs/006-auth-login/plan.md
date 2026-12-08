@@ -57,13 +57,15 @@ Shared decisions: [../phase2-architecture.md](../phase2-architecture.md)
 
 - `REQUIRED_ROLES`: `recon` (PositionCheck) and `messages` (MessageBrowser) = `OPS`, `ADMIN`; `admin` = `ADMIN`.
   Every other screen needs only a session (BasePage with no `RequiredRoles`). Roles compared ordinally.
-- No session → the sign-in card replaces the whole app for every screen and every URL (legacy redirects to
+- No session → the sign-in card replaces the legacy-viewer app for every screen and every URL (legacy redirects to
   `Login.aspx?ReturnUrl=…`; the modern gate keeps the URL but ignores it after sign-in, like legacy).
 - Signed in without the role → `?screen=c360&err=1`, so 002's client search shows `You do not have access to that
   page.` (on URL load, nav click and Back/Forward).
 - Nav shows only screens `canOpen` allows (Site.Master hides `navCheck`/`navBrowser` for ADVISER, `navAdmin` for
   non-ADMIN); empty groups are dropped. The shell shows `userName`, the role label and Log out.
 - `?cid=` client home (002) is unchanged: it reads `cid` after the gate.
+- Scope: the gate wraps `LegacyApp` (every `SCREENS` entry). `?screen=workspace` is the separate Wealth workspace
+  (`src/workspace`, Phase 1 connected workflows over the API), not a migrated PV page, and is not gated here.
 
 ### D5. Not reproduced, by design
 
